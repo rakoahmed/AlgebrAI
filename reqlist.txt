@@ -1,0 +1,112 @@
+42 must
+1. The system must be able to effectively test the user on material that was previously taught. (Student)
+2. The system must be able to keep track of material that has already been taught. (Student)
+3. The system must be able to keep track of a user's previous test results. (Student)
+4. The system must be able to provide short exercises based on taught material. (Student)
+5. The system must give real time feedback on exercises after the user answers. (Student)
+6. The system must be able to have several levels of difficulty for exercises.
+7.
+8.
+9.
+10.
+11.
+12.
+13.
+14.
+15.
+16.
+17.
+18.
+19.
+20.
+21.
+22.
+23.
+24.
+25.
+26.
+27.
+28.
+29.
+30.
+31.
+32.
+33.
+34.
+35.
+36.
+37.
+38.
+39.
+40.
+41.
+42.
+
+28 should
+1. The system should 
+2.
+3.
+4.
+5.
+6.
+7.
+8.
+9.
+10.
+11.
+12.
+13.
+14.
+15.
+16.
+17.
+18.
+19.
+20.
+21.
+22.
+23.
+24.
+25.
+26.
+27.
+28.
+
+21 should
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+8.
+9.
+10.
+11.
+12.
+13.
+14.
+15.
+16.
+17.
+18.
+19.
+20.
+21.
+
+14 won’t
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+8.
+9.
+10.
+11.
+12.
+13.
+14.
