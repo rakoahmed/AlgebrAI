@@ -39,8 +39,8 @@
 38. The system must be able to display text. (System)
 39. The system must have linewrapping.  (System)
 40. The system must have a certain margin of error for considering answers to exercises correct. (System)
-41.
-42.
+41. The system must have clear explanations and provide step-by-step reasoning for the responses (System)
+42. The system must have a way to keep the passwords and usernames of users safe and conform to data safety requirements (System)
 
 28 should
 1. The system should be able to gauge the user's level of knowledge on the subject being taught. (Student)
@@ -71,6 +71,8 @@
 26. The system should be able to generate a comprehensive test made up of content from various units. (Student)
 27. The system should keep track of how long a user has been learning in a session. (Student)
 28. The system should remind a user to take breaks if they've been learning for too long in a session. (Student)
+29. The program should have a gamification system, where the user is incentivized to participate in learning (System)
+30. The program should work offline so that users are not restricted to only online study (System)
 
 21 could
 1. The system could be able to accommodate for several methods of learning. (Student)
@@ -93,18 +95,19 @@
 18. The system could give the user the option to upload images of their written answers to questions instead of typing them out. (Student)
 19. The system could give the user the ability to see the scores of other students in their classroom. (Student)
 20. The system could give the user the option to automatically time how long it takes them to answer exercises. (Student)
-21.
+21. The system could connect related problems to real world events/historical need for this kind of knowledge (System)
+22. The system should have a guest mode, in which new users don't need to create an account (System)
 
 14 won’t
 1. The system won't generate diagrams for use in tutoring or exercises.
 2. The system won't generate images for use in tutoring or exercises.
-3.
-4.
-5.
-6.
-7.
-8.
-9.
+3. The program will not have social media integration
+4. The system will not have built-in advance topics in math
+5.  The system will not have live video tutoring.
+6. The system will not allow for users to upload arbitrary files other than supported file types.
+7. The system will not integrate with external grading systems (i.e. courselink, moodle)
+8. The system will not guarantee support across all OS systems 
+9. 
 10.
 11.
 12.
