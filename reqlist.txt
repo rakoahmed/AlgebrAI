@@ -22,17 +22,17 @@
 21. Administrators must be able to manage student and teacher accounts so only authorized users can access the system. (Admin)
 22. The system must be capable of tracking whether an account belongs to a student, a teacher, or an administrator. (System)
 23. The system must be able to authenticate whether a user is logging into the right account with a username and password verification system. (Admin)
-24. The system must be able to create exercises that have solutions based on what is currently being taught. (Student)
-25. The system must be able to create comprehensible word problems as exercises. (Student)
-26. The system must be able to create comprehensive tests out of exercises and word problems at the end of a unit. (Student)
+24. The system must be able to assign exercises that have solutions based on what is currently being taught. (Student)
+25. The system must be able to assign comprehensible word problems as exercises. (Student)
+26. The system must be able to assign comprehensive tests out of exercises and word problems at the end of a unit. (Student)
 27. The system must be capable of determining points of separation between units. (System)
 28. The system must be able to validate its own solutions to its exercises. (Student)
 29. The system must be usable on Linux devices. (Student)
 30. The system must be able to log certain tests or exercises at the press of a button. (Student)
 31. Users must be able to report issues in certain exercises to an administrator. (Student)
 32. The system must have a function to generate a new exercise if a user reports issues with a previous exercise. (Student)
-33. The system must be able to generate multiple choice questions with a correct answer. (Student)
-34. The system must be capable of generating several incorrect answers to multiple choice question that may still seem like valid answers. (Student)
+33. The system must inform the user that they're using an invalid login if they attempt to login with invalid credentials. (System)
+34. The system must provide a logout functionality to maintain user session security. (Student)
 35. The system must have an options menu. (System)
 36. The system must treat exercises as a toggleable feature. (Student)
 37. The system must have give the user the option to skip content they already know. (Student)
@@ -41,6 +41,7 @@
 40. The system must have a certain margin of error for considering answers to exercises correct. (System)
 41. The system must have clear explanations and provide step-by-step reasoning for the responses (System)
 42. The system must have a way to keep the passwords and usernames of users safe and conform to data safety requirements (System)
+
 
 28 should
 1. The system should be able to gauge the user's level of knowledge on the subject being taught. (Student)
@@ -92,24 +93,24 @@
 15. The system could give the user the option to change backgrounds. (Student)
 16. The system could be capable of receiving uploaded images. (System)
 17. The system could scan text from images. (System)
-18. The system could give the user the option to upload images of their written answers to questions instead of typing them out. (Student)
+18. The system should have a guest mode, in which new users don't need to create an account (System)
 19. The system could give the user the ability to see the scores of other students in their classroom. (Student)
 20. The system could give the user the option to automatically time how long it takes them to answer exercises. (Student)
-21. The system could connect related problems to real world events/historical need for this kind of knowledge (System)
-22. The system should have a guest mode, in which new users don't need to create an account (System)
+21. The system could provide keyboard shortcuts for common actions like submitting answers or getting hints. (Student)
 
 14 won’t
 1. The system won't generate diagrams for use in tutoring or exercises.
 2. The system won't generate images for use in tutoring or exercises.
-3. The program will not have social media integration
+3. The system won't support real-time collaborative problem solving between multiple students.
 4. The system will not have built-in advance topics in math
-5.  The system will not have live video tutoring.
+5. The system will not have live video tutoring.
 6. The system will not allow for users to upload arbitrary files other than supported file types.
 7. The system will not integrate with external grading systems (i.e. courselink, moodle)
-8. The system will not guarantee support across all OS systems 
-9. 
-10.
-11.
-12.
-13.
-14.
+8. The system won't integrate with external Learning Management Systems (LMS) like Canvas or Blackboard.
+9. The system won't generate personalized study schedules or calendar integration.
+10. The system won't support handwriting recognition for mathematical expressions.
+11. The system won't support advanced analytics or machine learning beyond Bayesian Knowledge Tracing.
+12. The system won't support multi-language localization or translation features.
+13. The system won't provide automated essay grading or natural language assessment.
+14. The system won't provide real-time messaging or chat features between users.
+
