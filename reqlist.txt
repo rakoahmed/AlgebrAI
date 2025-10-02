@@ -39,8 +39,8 @@
 38. The system must be able to display text. (System)
 39. The system must have linewrapping.  (System)
 40. The system must have a certain margin of error for considering answers to exercises correct. (System)
-41.
-42.
+41. The system must display the current concept being practiced to the student. (Student)
+42. The system must provide a logout functionality to maintain user session security. (Student)
 
 28 should
 1. The system should be able to gauge the user's level of knowledge on the subject being taught. (Student)
@@ -93,20 +93,20 @@
 18. The system could give the user the option to upload images of their written answers to questions instead of typing them out. (Student)
 19. The system could give the user the ability to see the scores of other students in their classroom. (Student)
 20. The system could give the user the option to automatically time how long it takes them to answer exercises. (Student)
-21.
+21. The system could provide keyboard shortcuts for common actions like submitting answers or getting hints. (Student)
 
 14 won’t
 1. The system won't generate diagrams for use in tutoring or exercises.
 2. The system won't generate images for use in tutoring or exercises.
-3.
-4.
-5.
-6.
-7.
-8.
-9.
-10.
-11.
-12.
-13.
-14.
+3. The system won't support real-time collaborative problem solving between multiple students.
+4. The system won't integrate with external Learning Management Systems (LMS) like Canvas or Blackboard.
+5. The system won't support video conferencing or live tutoring sessions.
+6. The system won't generate personalized study schedules or calendar integration.
+7. The system won't support handwriting recognition for mathematical expressions.
+8. The system won't provide automated essay grading or natural language assessment.
+9. The system won't support multi-language localization or translation features.
+10. The system won't integrate with external assessment tools or standardized testing platforms.
+11. The system won't support advanced analytics or machine learning beyond Bayesian Knowledge Tracing.
+12. The system won't provide real-time messaging or chat features between users.
+13. The system won't support offline mode or downloadable content.
+14. The system won't integrate with social media platforms or external sharing features.
