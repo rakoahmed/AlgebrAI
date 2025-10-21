@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        {% if mastery_summary.ready_to_advance %}
+        <div class="alert alert-success">
+            <h5>🎉 Congratulations!</h5>
+            <p>You've mastered all concepts! You're ready to advance to the next level.</p>
+        </div>
+        {% endif %}
+
+        {% if item %}
+        <div class="card">
+            <div class="card-header">
+                <h4>Problem</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="mb-4">{{ item.prompt }}</h5>
+
+                <div id="hint-area" class="mb-3" style="display: none;">
+                    <div class="alert alert-info">
+                        <strong>Hint:</strong> <span id="hint-text"></span>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('main.submit_answer') }}" id="answer-form">
+                    <input type="hidden" name="item_id" value="{{ item.id }}">
+                    <input type="hidden" name="time_sec" id="time_sec" value="0">
+                    <input type="hidden" name="hints_used" id="hints_used" value="0">
+
+                    <div class="mb-3">
+                        <label for="answer" class="form-label">Your Answer:</label>
+                        <input type="text" class="form-control" id="answer" name="answer"
+                            placeholder="Enter your answer" required autofocus>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Submit Answer</button>
+                        <button type="button" class="btn btn-outline-info" id="hint-btn" onclick="getHint()">Get
+                            Hint</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            <h5>No problems available</h5>
+            <p>Please contact your instructor.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6>Your Progress</h6>
+            </div>
+            <div class="card-body">
+                {% if mastery %}
+                {% for concept, p_mastery in mastery.items() %}
+                <div class="mb-2">
+                    <div class="d-flex justify-content-between">
+                        <small>{{ concept.replace('_', ' ').title() }}</small>
+                        <small>{{ "%.0f"|format(p_mastery * 100) }}%</small>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar 
+                                {% if p_mastery >= 0.8 %}bg-success
+                                {% elif p_mastery >= 0.6 %}bg-warning
+                                {% else %}bg-danger{% endif %}" style="width: {{ p_mastery * 100 }}%"></div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <hr>
+                <div class="text-center">
+                    <small class="text-muted">
+                        {{ mastery_summary.mastered }}/{{ mastery_summary.total_concepts }} concepts mastered
+                    </small>
+                </div>
+                {% else %}
+                <p class="text-muted">No progress data yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let startTime = new Date().getTime();
+    let hintsUsed = 0;
+
+    function getHint() {
+        const itemId = document.querySelector('input[name="item_id"]').value;
+
+        fetch('{{ url_for("main.get_hint") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({
+                'item_id': itemId,
+                'hints_used': hintsUsed
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.hint) {
+                    document.getElementById('hint-text').textContent = data.hint;
+                    document.getElementById('hint-area').style.display = 'block';
+                    hintsUsed++;
+                    document.getElementById('hints_used').value = hintsUsed;
+
+                    // Update button text
+                    const hintBtn = document.getElementById('hint-btn');
+                    if (hintsUsed === 1) {
+                        hintBtn.textContent = 'Get Another Hint';
+                    } else if (hintsUsed >= 2) {
+                        hintBtn.textContent = 'Show Solution';
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error getting hint. Please try again.');
+            });
+    }
+
+    // Update time when form is submitted
+    document.getElementById('answer-form').addEventListener('submit', function () {
+        const elapsed = (new Date().getTime() - startTime) / 1000;
+        document.getElementById('time_sec').value = elapsed;
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Panel</h2>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Upload Items CSV</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Upload a CSV file with practice problems.</p>
+
+                <form method="POST" action="{{ url_for('main.admin_upload') }}" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">CSV File</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".csv" required>
+                        <div class="form-text">
+                            File must be in CSV format with required headers.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Upload Items</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>CSV Format Requirements</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Required headers (exact):</strong></p>
+                <code>id,prompt,answer,concepts,prereqs,difficulty,hint1,hint2,solution</code>
+
+                <p class="mt-3"><strong>Field descriptions:</strong></p>
+                <ul class="small">
+                    <li><strong>id:</strong> Unique integer identifier</li>
+                    <li><strong>prompt:</strong> Problem statement</li>
+                    <li><strong>answer:</strong> Correct answer</li>
+                    <li><strong>concepts:</strong> Comma-separated concept tags</li>
+                    <li><strong>prereqs:</strong> Comma-separated prerequisite concepts</li>
+                    <li><strong>difficulty:</strong> Number between 0 and 1</li>
+                    <li><strong>hint1:</strong> First hint text</li>
+                    <li><strong>hint2:</strong> Second hint text</li>
+                    <li><strong>solution:</strong> Complete solution explanation</li>
+                </ul>
+
+                <p class="mt-3"><strong>Your existing data:</strong></p>
+                <p class="small text-muted">The system will automatically load from <code>data/items.csv</code> on
+                    startup.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

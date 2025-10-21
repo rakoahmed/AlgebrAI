@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Your Learning Dashboard</h2>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Concept Mastery</h5>
+                {% if mastery_summary.ready_to_advance %}
+                <span class="badge bg-success">Ready to Advance!</span>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                {% if mastery %}
+                {% for concept, p_mastery in mastery.items() %}
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>{{ concept.replace('_', ' ').title() }}</span>
+                        <span class="badge 
+                                {% if p_mastery >= 0.8 %}bg-success
+                                {% elif p_mastery >= 0.6 %}bg-warning
+                                {% else %}bg-danger{% endif %}">
+                            {{ "%.0f"|format(p_mastery * 100) }}%
+                        </span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar 
+                                {% if p_mastery >= 0.8 %}bg-success
+                                {% elif p_mastery >= 0.6 %}bg-warning
+                                {% else %}bg-danger{% endif %}" style="width: {{ p_mastery * 100 }}%"
+                            aria-valuenow="{{ p_mastery * 100 }}" aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <hr>
+                <div class="row text-center">
+                    <div class="col">
+                        <h6>{{ mastery_summary.mastered }}</h6>
+                        <small class="text-muted">Mastered</small>
+                    </div>
+                    <div class="col">
+                        <h6>{{ mastery_summary.total_concepts }}</h6>
+                        <small class="text-muted">Total Concepts</small>
+                    </div>
+                    <div class="col">
+                        <h6>{{ "%.0f"|format(mastery_summary.avg_mastery * 100) }}%</h6>
+                        <small class="text-muted">Average</small>
+                    </div>
+                </div>
+                {% else %}
+                <p class="text-muted">No mastery data available yet. Start practicing!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Recent Practice</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_attempts %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Problem</th>
+                                <th>Result</th>
+                                <th>Time</th>
+                                <th>Hints</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in recent_attempts %}
+                            <tr>
+                                <td>
+                                    <small>{{ item.item.prompt[:30] }}{% if item.item.prompt|length > 30 %}...{% endif
+                                        %}</small>
+                                </td>
+                                <td>
+                                    {% if item.attempt.correct %}
+                                    <span class="badge bg-success">✓</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">✗</span>
+                                    {% endif %}
+                                </td>
+                                <td><small>{{ "%.1f"|format(item.attempt.time_sec) }}s</small></td>
+                                <td><small>{{ item.attempt.hints_used }}</small></td>
+                                <td><small>{{ item.attempt.ts.strftime('%m/%d %H:%M') }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">No practice attempts yet. <a href="{{ url_for('main.practice') }}">Start
+                        practicing!</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 text-center">
+    <a href="{{ url_for('main.practice') }}" class="btn btn-primary btn-lg">Continue Practicing</a>
+</div>
+{% endblock %}
