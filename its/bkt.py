@@ -2,10 +2,10 @@
 Bayesian Knowledge Tracing (BKT) implementation
 """
 
-# BKT parameters
-GUESS = 0.20  # P(correct | not knowing)
-SLIP = 0.10   # P(incorrect | knowing)
-LEARN = 0.15  # Learning rate per practice
+# BKT parameters - More realistic learning progression
+GUESS = 0.15  # P(correct | not knowing) - reduced to minimize posterior jumps
+SLIP = 0.10   # P(incorrect | knowing) - reduced for more stable updates
+LEARN = 0.003  # Learning rate per practice - ultra conservative for minimal increments
 
 def bkt_update(p_know: float, correct: bool, g: float = GUESS, s: float = SLIP, t: float = LEARN) -> float:
     """
@@ -41,6 +41,15 @@ def bkt_update(p_know: float, correct: bool, g: float = GUESS, s: float = SLIP, 
     # P(know_next) = P(know_now) + (1 - P(know_now)) * learning_rate
     updated_p_know = posterior + (1 - posterior) * t
     
+    # Cap maximum change per update to prevent dramatic jumps
+    MAX_CHANGE_PER_UPDATE = 0.05  # Maximum 5% change per problem
+    change = updated_p_know - p_know
+    if abs(change) > MAX_CHANGE_PER_UPDATE:
+        if change > 0:
+            updated_p_know = p_know + MAX_CHANGE_PER_UPDATE
+        else:
+            updated_p_know = p_know - MAX_CHANGE_PER_UPDATE
+    
     # Ensure result is within [0, 1]
     return max(0.0, min(1.0, updated_p_know))
 
@@ -59,7 +68,7 @@ def update_mastery_from_attempt(current_mastery: dict, item_concepts: list, corr
     updated_mastery = current_mastery.copy()
     
     for concept in item_concepts:
-        old_p = current_mastery.get(concept, 0.30)  # Default initial mastery
+        old_p = current_mastery.get(concept, 0.45)  # Default initial mastery - higher baseline
         new_p = bkt_update(old_p, correct)
         updated_mastery[concept] = new_p
     

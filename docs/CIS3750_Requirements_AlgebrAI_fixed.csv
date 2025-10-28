@@ -1,0 +1,106 @@
+ReqID,Category,User,Requirement,Dependencies,Priority,TimeEstimate
+1,Must,System,The system must be able to display text.,N/A,10,1
+2,Must,System,The system must have an easily understandable UI.,1,10,1
+3,Must,System,The system must have linewrapping.,1,10,1
+4,Must,System,The system must be usable on Linux devices.,N/A,10,1
+5,Must,System,The system must have the feature of setting up 'accounts' to allow different users to log in to the same application.,N/A,10,7
+6,Must,System,The system must have different features available to different types of users.,"5, 16",10,5
+7,Must,Admin,The admin must be able to manage non-administrator accounts so only authorized users can access the system.,"5, 6",10,7
+8,Must,User,The user must be able to logout to maintain session security.,5,10,1
+9,Must,System,The system must have a way to keep the login information of users safe.,5,10,3
+10,Must,Teacher,The teacher must be able to set up a clear chain of knowledge for the system to teach sequentially.,N/A,10,5
+11,Must,Teacher,The teacher must be able to set specific preset lessons for the system to teach a user at certain points in their learning.,N/A,10,20
+12,Must,Admin,The admin must be able to upload knowledge to the system for it to derive quizzes from.,N/A,10,35
+13,Must,System,The system must have several categories for problems based on concept prerequisites and difficulty.,N/A,10,1
+14,Must,Teacher,The teacher must be able to upload exercises to specific categories.,13,10,3
+15,Must,Teacher,The teacher must be able to set specific quizzes for the system to assign a user at certain points in their learning.,10,10,20
+16,Must,System,The system must be capable of tracking whether an account belongs to a student a teacher or an administrator.,N/A,10,2
+17,Must,Admin,The admin must be able to authenticate whether a user is logging into the right account with a username/password verification system.,5,10,1
+18,Must,System,The system must be able to track what unit/topic a piece of information that it's teaching belongs to.,N/A,10,1
+19,Must,Student,The student must be able to see which unit/topic they are being tutored on.,18,10,1
+20,Must,Student,The student must be able to receive exercises that have solutions based on what is currently being taught.,18,10,1
+21,Must,Student,The student must be able to receive comprehensible word problems as exercises.,18,10,35
+22,Must,Student,The student must be able to receive comprehensive tests made up of exercises/word problems at the end of a unit.,"18, 20, 21",10,14
+23,Must,Student,The student must be able to be effectively tested on material that was previously taught.,N/A,10,1
+24,Must,Student,The student must have their previously taught material tracked by the system.,N/A,10,1
+25,Must,Student,The student must have their previous test results tracked by the system.,22,20,1
+26,Must,Student,The student must be able to receive short exercises based on previously taught material.,24,10,1
+27,Must,Student,The student must receive real time feedback on exercises after answering given questions.,"20, 21",20,1
+28,Must,Student,The student must be able to receive exercises with several levels of difficulty.,"13, 20, 21",20,1
+29,Must,Student,The student must be taught subjects in the order they should be understood in.,10,10,5
+30,Must,Student,The student must have their progress in overarching subjects tracked by the system.,N/A,10,1
+31,Must,Student,The student must be able to see their progress in learning a certain topic.,N/A,10,1
+32,Must,System,The system must be capable of determining points of separation between units.,N/A,10,7
+33,Must,System,The system must be able to validate its own solutions to its exercises.,N/A,10,3
+34,Must,System,The system must be able to log certain given questions on-demand.,N/A,10,1
+35,Must,Student,The student must be able to report issues in certain exercises to an administrator/teacher with the press of a button.,N/A,10,5
+36,Must,Student,The student must be able to receive a new exercise if they report issues with a previous exercise.,35,10,14
+37,Must,System,The system must inform the user that they're using an invalid login if they attempt to login with invalid credentials.,9,20,1
+38,Must,System,The system must have an options menu.,N/A,10,1
+39,Must,Student,The student must have the option to toggle exercises off.,38,10,1
+40,Must,Student,The student must have the option to skip content they already know.,N/A,10,3
+41,Must,Student,The student must have exercises graded with a certain margin of error for considering answers correct.,"20, 21",20,1
+42,Must,System,The system must provide step-by-step reasoning for the given answers.,"21, 27",10,20
+43,Must,Student,The student must have their level of knowledge on the subject being taught gauged by the system.,N/A,10,1
+44,Must,Student,The student must receive different tests based on their estimated knowledge level in a given subject.,"22, 43",10,5
+45,Must,Student,The student must have their progress in learning a subject saved so they can learn a topic in several sessions.,5,10,1
+46,Must,Student,The student must have the option to be tutored on a topic they already learned again.,"18, 24",10,2
+47,Should,Student,The student should be able to receive several different exercises for a single piece of knowledge.,20,20,20
+48,Must,Student,The student must receive exercises that become progressively more difficult when they consistently perform well on exercises of a lower difficulty.,"20, 43",10,5
+49,Should,Student,The student should be able to use the application alongside several different users from one application.,"5, 8",20,1
+50,Should,Student,The student should have their learning needs tracked without mixing up questions with other users.,"4, 8, 49",20,1
+51,Should,Teacher,The teacher should be able to manually change the difficulty of exercises for a user.,"6, 28",30,5
+52,Should,Teacher,The teacher should have the capacity to access the specific sources of information used by the system to tutor users.,N/A,30,3
+53,Should,Teacher,The teacher should be able to apply to add whole information sources to the system to give the system knowledge to teach in bulk.,N/A,40,20
+54,Must,Student,The student must receive tiered hints that give more information towards the answer of an exercise that they aren't answering correctly.,"20, 21",10,1
+55,Must,Student,The student must be able to see a worked solution to a question after answering correctly or giving up on answering.,"20, 21",10,1
+56,Must,Student,The student must have the system determine when they have learned a concept sufficiently to progress to be tested.,43,10,1
+57,Must,Student,The student must have the system move onto teaching another concept when they have learned the previous one sufficiently.,56,10,2
+58,Should,System,The system should keep track of user understanding in the form of 'scores' for each unit.,N/A,20,1
+59,Should,System,The system should be able to transfer information to a central classroom 'node' managed by a teacher linked in advance by the student.,N/A,40,35
+60,Should,Teacher,The teacher should be able to access the scores of all of the students linked to them.,"58, 59",40,7
+61,Should,System,The system should be able to keep track of how often a user is utilizing it.,N/A,20,1
+62,Should,Parent,The parent should be able to check how often a user is using the system.,61,40,14
+63,Should,Parent,The parent should be able to receive notifications when a specific student completes a milestone.,N/A,40,35
+64,Should,Teacher,The teacher should be able to see an average score on subjects based on all of the students linked to them.,"58, 59",40,5
+65,Should,Parent,The parent should be able to see how a specific user's score compares to the average.,64,40,7
+66,Should,System,The system should be usable on Windows devices.,N/A,20,1
+67,Should,Student,The student should have the option to change font sizes.,38,30,1
+68,Should,Student,The student should be able to receive a comprehensive test made up of content from various units.,22,30,14
+69,Should,System,The system should keep track of how long a user has been learning in a session.,N/A,20,1
+70,Should,Student,The student should be reminded to take breaks if they've been learning for too long in a session.,69,40,3
+71,Could,Student,The student could be able to accommodate for several methods of learning.,N/A,50,35
+72,Could,Student,The student could have access to a text-to-speech feature.,38,40,14
+73,Could,Student,The student could have access to a speech-to-text feature.,38,50,35
+74,Could,Student,The student could have access to a high-contrast mode.,38,40,3
+75,Could,Student,The student could have the ability to set personal learning goals independent of the concepts being taught.,N/A,40,14
+76,Could,System,The system could be usable on mobile devices.,N/A,40,20
+77,Could,System,The system could be usable on Mac devices.,N/A,40,1
+78,Could,Student,The student could have the option to explore hints/worked solutions to previously asked questions.,"34, 54, 55",40,5
+79,Could,Student,The student could have the system track what method of learning works best for them.,71,50,35
+80,Could,Teacher,The teacher could be able to manually set thresholds for a student to be considered as having 'mastered' a subject before moving to the next.,N/A,40,3
+81,Could,Student,The student could have access to background music.,N/A,50,3
+82,Could,System,The system could have a slider for music volume in the options menu.,38,50,1
+83,Could,Student,The student could hear various sound effects when completing an exercise with a correct or incorrect answer.,N/A,50,3
+84,Could,Student,The student could have access to a 'points' system that rewards them with arbitrary points for diligently studying.,N/A,40,5
+85,Could,Student,The student could have the option to change backgrounds.,N/A,40,1
+86,Could,System,The system could be capable of receiving uploaded images.,N/A,40,14
+87,Could,Student,The student could have the option to make their background an uploaded image.,"85, 86",50,3
+88,Could,System,The system could have a guest mode in which new users don't need to create an account.,N/A,40,3
+89,Could,Student,The student could have the ability to see the scores of other students in their classroom.,"58, 59",40,7
+90,Could,Student,The student could have the option to automatically time how long it takes them to answer exercises.,38,40,1
+91,Could,System,The system could provide keyboard shortcuts for common actions.,N/A,40,2
+92,Won't,Student,The student won't receive diagrams generated by the system for use in tutoring.,N/A,,N/A
+93,Won't,Student,The student won't receive images generated by the system for use in tutoring.,N/A,,N/A
+94,Won't,Student,The student won't have access to real-time collaborative problem solving with multiple students.,N/A,,N/A
+95,Won't,Teacher,The teacher won't have access to built-in advanced topics in math.,N/A,,N/A
+96,Won't,Teacher,The teacher won't have access to live video tutoring.,N/A,,N/A
+97,Won't,System,The system won't allow for users to upload arbitrary files other than supported file types.,N/A,,N/A
+98,Won't,System,The system won't integrate with external grading systems (i.e. courselink moodle).,N/A,,N/A
+99,Won't,System,The system won't integrate with external Learning Management Systems (LMS) like Canvas.,N/A,,N/A
+100,Won't,System,The system won't generate calendar integration.,N/A,,N/A
+101,Won't,System,The system won't support handwriting recognition for mathematical expressions.,N/A,,N/A
+102,Won't,System,The system won't support machine learning beyond Bayesian Knowledge Tracing.,N/A,,N/A
+103,Won't,System,The system won't support multi-language localization.,N/A,,N/A
+104,Won't,System,The system won't provide automated natural language assessment.,N/A,,N/A
+105,Won't,System,The system won't provide real-time messaging features between users.,N/A,,N/A

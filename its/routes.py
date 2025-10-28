@@ -6,12 +6,13 @@ import csv
 from datetime import datetime, timedelta
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
 from .models import Student, Item, Attempt
-from .db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery
+from .db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery, get_student_attempt_counts, get_student_attempted_items
 from .auth import login_required, login_student, logout_student, get_current_student_id
 from .policy import choose_next_item, check_advancement, get_mastery_summary
 from .bkt import update_mastery_from_attempt
 from .services import get_hint_for_item, rewrite_hint_friendly
 from .csv_loader import load_items_from_csv
+from .feedback import feedback_generator
 
 main_bp = Blueprint('main', __name__)
 
@@ -54,11 +55,13 @@ def logout():
 def practice():
     """Main practice page - shows next problem"""
     student_id = get_current_student_id()
+    print(f"DEBUG Practice: Student ID: {student_id}")
     session_obj = get_db_session()
     
     try:
-        # Get student's current mastery
+        # Get student's current mastery and attempt counts
         mastery = get_student_mastery(student_id)
+        attempt_counts = get_student_attempt_counts(student_id)
         
         # Get all items
         items = session_obj.query(Item).all()
@@ -68,7 +71,7 @@ def practice():
         
         # Use last_item_id from session to avoid repeats
         last_item_id = session.get("last_item_id")
-        next_item = choose_next_item(items, mastery, last_item_id=last_item_id)
+        next_item = choose_next_item(items, mastery, last_item_id=last_item_id, attempt_counts=attempt_counts, student_id=student_id)
         
         # Store the chosen item so we don’t serve it again immediately
         if next_item:
@@ -92,6 +95,7 @@ def practice():
 def submit_answer():
     """Handle answer submission"""
     student_id = get_current_student_id()
+    print(f"DEBUG Submit: Student ID: {student_id}")
     session_obj = get_db_session()
     
     try:
@@ -132,24 +136,65 @@ def submit_answer():
             hints_used=hints_used
         )
         session_obj.add(attempt)
+        print(f"DEBUG Submit: Created attempt for student {student_id}, item {item_id}, correct: {is_correct}")
+        
+        # Flush to ensure the attempt gets an ID and is written to the database
+        session_obj.flush()
+        print(f"DEBUG Submit: Flushed attempt to database, attempt ID: {attempt.id}")
         
         # Update mastery using BKT
         concepts = item.get_concepts_list()
         current_mastery = get_student_mastery(student_id)
         
+        # Track concept mastery changes for milestone detection
+        mastery_changes = {}
+        
         for concept in concepts:
             current_p = current_mastery.get(concept, 0.30)
             from .bkt import bkt_update
             new_p = bkt_update(current_p, is_correct)
-            update_student_mastery(student_id, concept, new_p)
+            update_student_mastery(student_id, concept, new_p, session_obj)
+            
+            # Check for concept mastery milestone (crossed 80% threshold)
+            if current_p < 0.8 and new_p >= 0.8:
+                mastery_changes[concept] = new_p
         
         session_obj.commit()
+        print(f"DEBUG Submit: Committed attempt to database")
         
-        # Flash result
+        # Get updated mastery and attempt counts for smart feedback
+        updated_mastery = get_student_mastery(student_id)
+        updated_attempt_counts = get_student_attempt_counts(student_id)
+        
+        # Flash result with smart feedback
         if is_correct:
-            flash('Correct! Well done.', 'success')
+            smart_message = feedback_generator.get_success_feedback(
+                student_id, item_id, hints_used, time_sec, updated_mastery
+            )
+            flash(smart_message, 'success')
+            
+            # Check for concept mastery milestones
+            for concept, mastery_level in mastery_changes.items():
+                milestone_msg = feedback_generator.get_milestone_feedback(
+                    'concept_mastery', 
+                    concept=concept.replace('_', ' ').title(),
+                    mastery=mastery_level
+                )
+                flash(milestone_msg, 'success')
+            
+            # Check for overall advancement milestone using intelligent criteria
+            if check_advancement(updated_mastery, updated_attempt_counts):
+                milestone_msg = feedback_generator.get_milestone_feedback(
+                    'ready_advance'
+                )
+                flash(milestone_msg, 'info')
         else:
-            flash(f'Not quite right. The correct answer is {item.answer}.', 'info')
+            # Use encouraging feedback for incorrect answers
+            encouraging_feedback = feedback_generator.get_incorrect_answer_feedback(item.answer)
+            flash(encouraging_feedback, 'info')
+            if hints_used > 0:
+                encouragement = feedback_generator.get_encouragement_feedback('hint_used')
+                flash(encouragement, 'info')
         
         return redirect(url_for('main.practice'))
         
@@ -222,6 +267,163 @@ def dashboard():
                              recent_attempts=attempts_with_items)
     finally:
         session_obj.close()
+
+@main_bp.route('/analytics')
+@login_required
+def analytics():
+    student_id = get_current_student_id()
+    session_obj = get_db_session()
+    
+    try:
+        # Get mastery data
+        mastery = get_student_mastery(student_id)
+        print(f"DEBUG Analytics: Student ID: {student_id}")
+        print(f"DEBUG Analytics: Mastery data: {mastery}")
+        
+        # Get all attempts for analytics
+        all_attempts = session_obj.query(Attempt)\
+            .filter_by(student_id=student_id)\
+            .order_by(Attempt.ts.desc()).all()
+        
+        # Debug: Check total attempts in database for this student
+        total_attempts_count = session_obj.query(Attempt).filter_by(student_id=student_id).count()
+        all_attempts_in_db = session_obj.query(Attempt).filter_by(student_id=student_id).all()
+        
+        print(f"DEBUG Analytics: Found {len(all_attempts)} attempts")
+        print(f"DEBUG Analytics: Total attempts in DB for student {student_id}: {total_attempts_count}")
+        print(f"DEBUG Analytics: All attempts in DB: {[(a.id, a.item_id, a.correct, a.ts) for a in all_attempts_in_db]}")
+        if all_attempts:
+            print(f"DEBUG Analytics: Recent attempts: {[(a.item_id, a.correct, a.ts) for a in all_attempts[:3]]}")
+        
+        # Calculate analytics
+        analytics = calculate_learning_analytics(all_attempts, mastery)
+        print(f"DEBUG Analytics: Calculated analytics: {analytics}")
+        
+        return render_template('analytics.html', 
+                             mastery=mastery,
+                             analytics=analytics,
+                             recent_attempts=all_attempts)
+    finally:
+        session_obj.close()
+
+def calculate_learning_analytics(attempts, mastery):
+    """Calculate comprehensive learning analytics."""
+    if not attempts:
+        return {
+            'overall_accuracy': 0,
+            'total_correct': 0,
+            'total_attempts': 0,
+            'current_streak': 0,
+            'best_streak': 0,
+            'learning_pattern': 'Start practicing to see your learning pattern!',
+            'trend': 'stable',
+            'optimal_time': 'Practice more to determine your optimal study time',
+            'next_recommendation': 'Begin with basic problems to build confidence',
+            'focus_areas': [],
+            'study_tips': ['Start with easier problems', 'Use hints when needed', 'Practice regularly']
+        }
+    
+    total_attempts = len(attempts)
+    total_correct = sum(1 for a in attempts if a.correct)
+    overall_accuracy = total_correct / total_attempts if total_attempts > 0 else 0
+    
+    # Calculate streaks
+    current_streak = 0
+    best_streak = 0
+    temp_streak = 0
+    
+    for attempt in reversed(attempts):  # Start from oldest
+        if attempt.correct:
+            temp_streak += 1
+            best_streak = max(best_streak, temp_streak)
+        else:
+            temp_streak = 0
+    
+    # Current streak (from most recent)
+    for attempt in attempts:
+        if attempt.correct:
+            current_streak += 1
+        else:
+            break
+    
+    # Determine learning pattern
+    if overall_accuracy >= 0.8:
+        learning_pattern = "🌟 Excellent learner! You consistently solve problems correctly."
+    elif overall_accuracy >= 0.6:
+        learning_pattern = "📈 Steady progress! You're building strong understanding."
+    elif current_streak >= 3:
+        learning_pattern = "🔥 Hot streak! You're in the zone right now."
+    else:
+        learning_pattern = "🌱 Growing learner! Keep practicing to build momentum."
+    
+    # Determine trend
+    if len(attempts) >= 10:
+        recent_5 = attempts[:5]
+        older_5 = attempts[5:10]
+        recent_acc = sum(1 for a in recent_5 if a.correct) / len(recent_5)
+        older_acc = sum(1 for a in older_5 if a.correct) / len(older_5)
+        
+        if recent_acc > older_acc + 0.1:
+            trend = 'improving'
+        elif recent_acc < older_acc - 0.1:
+            trend = 'declining'
+        else:
+            trend = 'stable'
+    else:
+        trend = 'stable'
+    
+    # Calculate average response time
+    avg_time = sum(a.time_sec for a in attempts if a.time_sec > 0) / len([a for a in attempts if a.time_sec > 0]) if attempts else 0
+    
+    if avg_time < 20:
+        optimal_time = "⚡ You work quickly! Consider slowing down to double-check answers."
+    elif avg_time < 60:
+        optimal_time = "🎯 Great pacing! You balance speed with accuracy well."
+    else:
+        optimal_time = "🤔 Take your time to think through problems carefully."
+    
+    # Focus areas (concepts with lowest mastery)
+    focus_areas = []
+    if mastery:
+        sorted_mastery = sorted(mastery.items(), key=lambda x: x[1])
+        focus_areas = [concept for concept, level in sorted_mastery[:3] if level < 0.7]
+    
+    # Next recommendation
+    if overall_accuracy >= 0.8:
+        next_recommendation = "🚀 Ready for advanced challenges! Try harder problems."
+    elif current_streak >= 3:
+        next_recommendation = "🔥 Keep the momentum! Continue with similar difficulty."
+    elif overall_accuracy < 0.5:
+        next_recommendation = "🌱 Focus on fundamentals. Use hints liberally."
+    else:
+        next_recommendation = "📈 You're improving! Mix easy and medium problems."
+    
+    # Study tips
+    study_tips = []
+    if overall_accuracy < 0.6:
+        study_tips.append("Use hints to understand problem-solving steps")
+        study_tips.append("Review incorrect answers to learn from mistakes")
+    if avg_time > 90:
+        study_tips.append("Practice mental math to improve speed")
+    if current_streak == 0:
+        study_tips.append("Start with easier problems to build confidence")
+    
+    if not study_tips:
+        study_tips = ["Keep up the excellent work!", "Challenge yourself with harder problems"]
+    
+    return {
+        'overall_accuracy': overall_accuracy,
+        'total_correct': total_correct,
+        'total_attempts': total_attempts,
+        'current_streak': current_streak,
+        'best_streak': best_streak,
+        'learning_pattern': learning_pattern,
+        'trend': trend,
+        'optimal_time': optimal_time,
+        'next_recommendation': next_recommendation,
+        'focus_areas': focus_areas,
+        'study_tips': study_tips
+    }
 
 @main_bp.route('/admin')
 def admin():

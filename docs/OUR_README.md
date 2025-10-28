@@ -26,7 +26,7 @@ pip install -r dependecies.txt
 2. **Configure environment (optional):**
 ```
 cp .env.example .env
-# Edit .env to add LLM API keys if desired
+# Edit .env to add LLM API keys if confirmed later by the team
 ```
 
 3. **Run the application:**
