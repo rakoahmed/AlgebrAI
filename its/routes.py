@@ -16,6 +16,17 @@ from .feedback import feedback_generator
 
 main_bp = Blueprint('main', __name__)
 
+@main_bp.app_context_processor
+def inject_user():
+    """Make current user info available in all templates"""
+    student_id = get_current_student_id()
+    if student_id:
+        with get_db_session() as db:
+            student = db.query(Student).filter_by(id=student_id).first()
+            if student:
+                return {'current_username': student.username}
+    return {'current_username': None}
+
 @main_bp.route('/')
 def index():
     """Home page - redirect to practice or login"""

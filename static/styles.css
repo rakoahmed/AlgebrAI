@@ -145,6 +145,54 @@ body::before {
     color: #ffffff !important;
 }
 
+.nav-username {
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem !important;
+    margin: 0 0.25rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff8a50 0%, #ff6b35 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-username::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.nav-username:hover::before {
+    left: 100%;
+}
+
+.nav-username:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+    background: linear-gradient(135deg, #ff9560 0%, #ff7645 100%);
+}
+
+.nav-username .nav-icon {
+    margin-right: 0.5rem;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.nav-username:hover .nav-icon {
+    transform: scale(1.05);
+}
+
 .navbar-toggler {
     border: none;
     padding: 0.25rem 0.5rem;
