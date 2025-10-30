@@ -14,8 +14,8 @@
 ---
 
 ## Team information
-- Team name: 
-- Team members:
+- Team name: AlgebrAI
+- Team members: Mann Modi (modim@uoguelph.ca)
 
 ## Project management setup
 - With your assigned group, set-up a Team Project website on Trello(trello.com) to manage your project.
