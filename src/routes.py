@@ -10,6 +10,7 @@ from .db import get_db_session, get_or_create_student, get_student_mastery, upda
 from .auth import login_required, login_student, logout_student, get_current_student_id
 from .policy import choose_next_item, check_advancement, get_mastery_summary
 from .bkt import update_mastery_from_attempt
+from .constants import DEFAULT_INITIAL_MASTERY
 from .services import get_hint_for_item, rewrite_hint_friendly
 from .csv_loader import load_items_from_csv
 from .feedback import feedback_generator
@@ -161,7 +162,7 @@ def submit_answer():
         mastery_changes = {}
         
         for concept in concepts:
-            current_p = current_mastery.get(concept, 0.30)
+            current_p = current_mastery.get(concept, DEFAULT_INITIAL_MASTERY)
             from .bkt import bkt_update
             new_p = bkt_update(current_p, is_correct)
             update_student_mastery(student_id, concept, new_p, session_obj)
