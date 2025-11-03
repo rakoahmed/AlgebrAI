@@ -481,3 +481,21 @@ def admin_create_sample():
     """Create sample CSV file"""
     flash('Sample CSV creation removed. Use your existing data/items.csv file.', 'info')
     return redirect(url_for('main.admin'))
+
+@main_bp.route('/concepts')
+@login_required
+def concepts():
+    """Concepts overview page showing all concepts organized by mastery level"""
+    student_id = get_current_student_id()
+    session_obj = get_db_session()
+    
+    try:
+        # Get mastery data
+        mastery = get_student_mastery(student_id)
+        mastery_summary = get_mastery_summary(mastery)
+        
+        return render_template('concepts.html',
+                             mastery=mastery,
+                             mastery_summary=mastery_summary)
+    finally:
+        session_obj.close()
