@@ -499,3 +499,156 @@ def concepts():
                              mastery_summary=mastery_summary)
     finally:
         session_obj.close()
+
+@main_bp.route('/admin/problems')
+@login_required
+def admin_problems():
+    """View and manage all problems"""
+    session_obj = get_db_session()
+    try:
+        items = session_obj.query(Item).order_by(Item.id).all()
+        return render_template('admin_problems.html', items=items)
+    finally:
+        session_obj.close()
+
+@main_bp.route('/admin/problem/add', methods=['GET', 'POST'])
+@login_required
+def admin_add_problem():
+    """Add a new problem"""
+    if request.method == 'POST':
+        session_obj = get_db_session()
+        try:
+            difficulty = float(request.form.get('difficulty', 0.5))
+            
+            item = Item(
+                prompt=request.form.get('prompt').strip(),
+                answer=request.form.get('answer').strip(),
+                concepts=request.form.get('concepts', '').strip(),
+                prereqs=request.form.get('prereqs', '').strip(),
+                difficulty=difficulty,
+                hint1=request.form.get('hint1', '').strip(),
+                hint2=request.form.get('hint2', '').strip(),
+                solution=request.form.get('solution', '').strip()
+            )
+            
+            session_obj.add(item)
+            session_obj.commit()
+            
+            # Update CSV file
+            _export_items_to_csv(session_obj)
+            
+            flash('Problem added successfully', 'success')
+            return redirect(url_for('main.admin_problems'))
+        except Exception as e:
+            flash(f'Error adding problem: {str(e)}', 'error')
+            return redirect(url_for('main.admin_add_problem'))
+        finally:
+            session_obj.close()
+    
+    return render_template('admin_problem_form.html', item=None)
+
+@main_bp.route('/admin/problem/<int:item_id>/edit', methods=['GET', 'POST'])
+@login_required
+def admin_edit_problem(item_id):
+    """Edit an existing problem"""
+    session_obj = get_db_session()
+    try:
+        item = session_obj.query(Item).filter_by(id=item_id).first()
+        if not item:
+            flash('Problem not found', 'error')
+            return redirect(url_for('main.admin_problems'))
+        
+        if request.method == 'POST':
+            item.prompt = request.form.get('prompt').strip()
+            item.answer = request.form.get('answer').strip()
+            item.concepts = request.form.get('concepts', '').strip()
+            item.prereqs = request.form.get('prereqs', '').strip()
+            item.difficulty = float(request.form.get('difficulty', 0.5))
+            item.hint1 = request.form.get('hint1', '').strip()
+            item.hint2 = request.form.get('hint2', '').strip()
+            item.solution = request.form.get('solution', '').strip()
+            
+            session_obj.commit()
+            
+            # Update CSV file
+            _export_items_to_csv(session_obj)
+            
+            flash('Problem updated successfully', 'success')
+            return redirect(url_for('main.admin_problems'))
+        
+        return render_template('admin_problem_form.html', item=item)
+    finally:
+        session_obj.close()
+
+@main_bp.route('/admin/problem/<int:item_id>/delete', methods=['POST'])
+@login_required
+def admin_delete_problem(item_id):
+    """Delete a problem"""
+    session_obj = get_db_session()
+    try:
+        item = session_obj.query(Item).filter_by(id=item_id).first()
+        if item:
+            session_obj.delete(item)
+            session_obj.commit()
+            
+            # Update CSV file
+            _export_items_to_csv(session_obj)
+            
+            flash('Problem deleted successfully', 'success')
+        else:
+            flash('Problem not found', 'error')
+    except Exception as e:
+        flash(f'Error deleting problem: {str(e)}', 'error')
+    finally:
+        session_obj.close()
+    
+    return redirect(url_for('main.admin_problems'))
+
+@main_bp.route('/admin/students')
+@login_required
+def admin_students():
+    """View all registered students"""
+    session_obj = get_db_session()
+    try:
+        students = session_obj.query(Student).order_by(Student.created_at.desc()).all()
+        
+        # Get mastery summary for each student
+        students_data = []
+        for student in students:
+            mastery = get_student_mastery(student.id)
+            attempt_count = session_obj.query(Attempt).filter_by(student_id=student.id).count()
+            mastery_summary = get_mastery_summary(mastery)
+            
+            students_data.append({
+                'student': student,
+                'attempt_count': attempt_count,
+                'mastery_summary': mastery_summary
+            })
+        
+        return render_template('admin_students.html', students_data=students_data)
+    finally:
+        session_obj.close()
+
+def _export_items_to_csv(session_obj):
+    """Export all items to CSV file"""
+    csv_path = os.path.join(os.path.dirname(__file__), '..', 'data', 'items.csv')
+    
+    items = session_obj.query(Item).order_by(Item.id).all()
+    
+    with open(csv_path, 'w', newline='', encoding='utf-8') as csvfile:
+        fieldnames = ['id', 'prompt', 'answer', 'concepts', 'prereqs', 'difficulty', 'hint1', 'hint2', 'solution']
+        writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+        
+        writer.writeheader()
+        for item in items:
+            writer.writerow({
+                'id': item.id,
+                'prompt': item.prompt,
+                'answer': item.answer,
+                'concepts': item.concepts or '',
+                'prereqs': item.prereqs or '',
+                'difficulty': item.difficulty,
+                'hint1': item.hint1 or '',
+                'hint2': item.hint2 or '',
+                'solution': item.solution or ''
+            })
