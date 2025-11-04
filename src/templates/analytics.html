@@ -107,9 +107,9 @@
                     </div>
                     <div class="progress" style="height: 6px;">
                         <div class="progress-bar 
-                                {% if p_mastery >= 0.8 %}bg-success
-                                {% elif p_mastery >= 0.6 %}bg-warning
-                                {% else %}bg-danger{% endif %}" 
+                                {% if p_mastery >= 0.8 %}is-high
+                                {% elif p_mastery >= 0.6 %}is-mid
+                                {% else %}is-low{% endif %}" 
                              style="width: {{ p_mastery * 100 }}%"></div>
                     </div>
                     {% if p_mastery >= 0.8 %}
