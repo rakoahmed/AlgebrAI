@@ -203,7 +203,8 @@ def submit_answer():
         else:
             # Use encouraging feedback for incorrect answers
             encouraging_feedback = feedback_generator.get_incorrect_answer_feedback(item.answer)
-            flash(encouraging_feedback, 'info')
+            # Show incorrect feedback in red (error category maps to Bootstrap danger)
+            flash(encouraging_feedback, 'error')
             if hints_used > 0:
                 encouragement = feedback_generator.get_encouragement_feedback('hint_used')
                 flash(encouragement, 'info')

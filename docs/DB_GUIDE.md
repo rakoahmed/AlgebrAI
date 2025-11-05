@@ -71,6 +71,24 @@ Useful commands inside SQLite:
 - `SELECT COUNT(*) FROM items;` — check seed count
 - `SELECT * FROM students LIMIT 5;` — peek at students
 
+Delete a user and everything associated with them:
+
+```
+sqlite3 its.db "DELETE FROM students WHERE username='rako';"
+```
+
+Confirm if user is deleted:
+
+```
+sqlite3 its.db "SELECT * FROM students WHERE username='rako';"
+```
+
+Show the list of all users:
+
+```
+sqlite3 its.db "SELECT * FROM students;"
+```
+
 To exit:
 ```
 .exit
