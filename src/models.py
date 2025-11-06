@@ -1,11 +1,11 @@
 """
 SQLAlchemy database models for the ITS
 """
-from datetime import datetime
-from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, Boolean, Text
+from sqlalchemy import Column, Integer, String, Float, Boolean, DateTime, ForeignKey, Text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import relationship
-
+from datetime import datetime
+from .constants import DEFAULT_INITIAL_MASTERY
 Base = declarative_base()
 
 class Student(Base):
@@ -68,7 +68,7 @@ class Mastery(Base):
     id = Column(Integer, primary_key=True)
     student_id = Column(Integer, ForeignKey('students.id'), nullable=False)
     concept = Column(String(100), nullable=False)
-    p_mastery = Column(Float, default=0.30)  # Initial mastery probability
+    p_mastery = Column(Float, default=DEFAULT_INITIAL_MASTERY)  # Initial mastery probability
     
     # Relationships
     student = relationship("Student", back_populates="masteries")
