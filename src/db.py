@@ -80,61 +80,6 @@ def get_or_create_student(username):
     finally:
         session.close()
 
-def student_exists(username):
-    """Check if student with given username exists."""
-    session = get_db_session()
-    try:
-        student = session.query(Student).filter_by(username=username).first()
-
-        if not student:
-            return False
-        else:
-            return True
-    finally:
-        session.close()
-
-def attempt_login(username, password):
-    """Test if password matches password stored with student in database."""
-    session = get_db_session()
-
-    try:
-        student = session.query(Student).filter_by(username=username).first()
-
-        if student and student.password == password:
-            return True 
-        return False  
-    finally:
-        session.close()
-
-def proper_login(username):
-    """Login to be done after password and username validated."""
-    session = get_db_session()
-    try:
-        student = session.query(Student).filter_by(username=username).first()
-        return student.id
-    finally:
-        session.close()
-
-def create_student(username, password, firstname, lastname):
-    """Creates a new student in database based on signup sheet."""
-    session = get_db_session()
-    # Create new student
-    student = Student(username=username, password=password, firstname=firstname, lastname=lastname)
-    session.add(student)
-    session.commit()
-            
-    # Initialize mastery for all concepts
-    all_concepts = set()
-    items = session.query(Item).all()
-    for item in items:
-        all_concepts.update(item.get_concepts_list())
-            
-    for concept in all_concepts:
-        mastery = Mastery(student_id=student.id, concept=concept, p_mastery=0.30)
-        session.add(mastery)
-            
-        session.commit()
-
 def get_student_mastery(student_id):
     """Get mastery dictionary for student"""
     session = get_db_session()
