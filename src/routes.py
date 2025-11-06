@@ -76,8 +76,7 @@ def register():
         
         # Create or get student id (db helper now returns an int)
         student_id = create_student(username, password, firstname, lastname)
-        login_student(student_id)
-        return redirect(url_for('main.practice'))
+        return redirect(url_for('main.login'))
     
     return render_template('signup.html')
 
