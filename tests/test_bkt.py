@@ -2,7 +2,7 @@
 Tests for Bayesian Knowledge Tracing (BKT) implementation
 """
 import pytest
-from its.bkt import bkt_update, update_mastery_from_attempt
+from src.bkt import bkt_update, update_mastery_from_attempt
 
 def test_bkt_bounds():
     """Test that BKT keeps probabilities in [0, 1] bounds"""

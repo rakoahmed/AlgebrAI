@@ -119,7 +119,7 @@ project-setup-group9/             # Intelligent Tutoring System - AlgebrAI --> p
 ├── data/
 │   └── items.csv                 # Problem bank data (math problems with concepts)
 │
-├── its/                          # Main application package
+├── src/                          # Main application package
 │   ├── __init__.py               # Flask app factory & dotenv configuration
 │   ├── models.py                 # SQLAlchemy database models (Student, Item, Attempt, Mastery)
 │   ├── db.py                     # Database initialization & session management
@@ -136,7 +136,7 @@ project-setup-group9/             # Intelligent Tutoring System - AlgebrAI --> p
 │       ├── dashboard.html        # Student progress dashboard & mastery visualization
 │       └── admin.html            # Admin interface for system management
 ├── static/                       # CSS and static assets
-├── its.db/                       # SQLite database file (created at runtime)
+├── src.db/                       # SQLite database file (created at runtime)
 └── tests/                        # Unit tests
 
 ```

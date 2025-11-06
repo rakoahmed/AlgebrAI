@@ -3,7 +3,7 @@ Tests for tutoring policy and item selection
 """
 import pytest
 from unittest.mock import Mock
-from its.policy import (
+from src.policy import (
     prereqs_ok, need_score, choose_next_item, 
     check_advancement, get_mastery_summary,
     PREREQ_THRESH, ADVANCE_THRESH

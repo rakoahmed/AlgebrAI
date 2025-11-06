@@ -4,7 +4,7 @@ Main Flask application entry point for Adaptive Math ITS
 """
 import os
 from flask import Flask
-from its import create_app
+from src import create_app
 
 if __name__ == '__main__':
     app = create_app()

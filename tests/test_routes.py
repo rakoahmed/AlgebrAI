@@ -4,9 +4,9 @@ Tests for Flask routes and endpoints
 import pytest
 import tempfile
 import os
-from its import create_app
-from its.models import Student, Item, Attempt, Mastery
-from its.db import get_db_session
+from src import create_app
+from src.models import Student, Item, Attempt, Mastery
+from src.db import get_db_session
 
 @pytest.fixture
 def app():

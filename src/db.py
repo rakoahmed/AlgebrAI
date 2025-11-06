@@ -14,7 +14,7 @@ def init_db(app):
     """Initialize database and load seed data"""
     global engine, session_factory
     
-    db_url = app.config.get('DATABASE_URL', 'sqlite:///its.db')
+    db_url = app.config.get('DATABASE_URL', 'sqlite:///src.db')
     # Add connection pooling and timeout settings for SQLite
     engine = create_engine(
         db_url, 

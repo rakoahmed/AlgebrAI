@@ -6,7 +6,7 @@ This project is a an **Adaptive Math Tutoring System** built with Python (Flask)
 
 **Core Application:**
 <mcfile name="app.py" path=".../project-setup-group9/app.py"></mcfile> - Simple Flask entry point using application factory pattern
-<mcfolder name="its/" path=".../project-setup-group9/its"></mcfolder> - Main application package containing all business logic
+<mcfolder name="src/" path=".../project-setup-group9/src"></mcfolder> - Main application package containing all business logic
 
 **Key Dependencies:**
 - Flask 3.0.0 for web framework
@@ -16,18 +16,18 @@ This project is a an **Adaptive Math Tutoring System** built with Python (Flask)
 
 ### **Core Intelligence - Bayesian Knowledge Tracing**
 
-The heart of this system is the <mcfile name="bkt.py" path=".../project-setup-group9/its/bkt.py"></mcfile> module implementing BKT with these parameters:
+The heart of this system is the <mcfile name="bkt.py" path=".../project-setup-group9/src/bkt.py"></mcfile> module implementing BKT with these parameters:
 - **Guess (20%)**: Probability of correct answer without knowing concept
 - **Slip (10%)**: Probability of incorrect answer despite knowing concept  
 - **Learn (15%)**: Learning rate per practice attempt
 
 ***Note: the above percentages are subject to change during experiments and dubugging***
 
-The <mcsymbol name="bkt_update" filename="bkt.py" path=".../project-setup-group9/its/bkt.py" startline="8" type="function"></mcsymbol> function continuously updates student knowledge probabilities based on their responses.
+The <mcsymbol name="bkt_update" filename="bkt.py" path=".../project-setup-group9/src/bkt.py" startline="8" type="function"></mcsymbol> function continuously updates student knowledge probabilities based on their responses.
 
 ### **Adaptive Problem Selection**
 
-The <mcfile name="policy.py" path=".../project-setup-group9/its/policy.py"></mcfile> module implements intelligent tutoring policies:
+The <mcfile name="policy.py" path=".../project-setup-group9/src/policy.py"></mcfile> module implements intelligent tutoring policies:
 
 1. **Prerequisite Checking**: Ensures 60% (percentage is subject to change) mastery of prerequisite concepts
 2. **Need Scoring**: Prioritizes concepts with lower mastery levels
@@ -36,7 +36,7 @@ The <mcfile name="policy.py" path=".../project-setup-group9/its/policy.py"></mcf
 
 ### **Data Models**
 
-<mcfile name="models.py" path=".../project-setup-group9/its/models.py"></mcfile> defines four main entities:
+<mcfile name="models.py" path=".../project-setup-group9/src/models.py"></mcfile> defines four main entities:
 - **Student**: User accounts with relationships to attempts and mastery
 - **Item**: Math problems with concepts, prerequisites, difficulty, and hints
 - **Attempt**: Student responses with timing and hint usage tracking
@@ -44,7 +44,7 @@ The <mcfile name="policy.py" path=".../project-setup-group9/its/policy.py"></mcf
 
 ### **User Interface**
 
-**Templates** (<mcfolder name="templates/" path=".../project-setup-group9/its/templates"></mcfolder>):
+**Templates** (<mcfolder name="templates/" path=".../project-setup-group9/src/templates"></mcfolder>):
 - **Base Template**: Modern Bootstrap design with gradient navbar and SVG icons
 - **Practice Page**: Main learning interface with problem display, hint system, and progress visualization
 - **Analytics (formerly "Dashboard")**: Student progress overview with mastery charts

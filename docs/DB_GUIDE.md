@@ -5,7 +5,7 @@ This guide explains how the project’s SQLite database is structured, created, 
 ## Overview
 
 - Database: SQLite (file-based), managed via SQLAlchemy ORM
-- Default URL: `sqlite:///its.db` (created at project root when the app starts)
+- Default URL: `sqlite:///src.db` (created at project root when the app starts)
 - Configurable via `DATABASE_URL` (can point to any `.db` file or use memory for tests)
 - Tables:
   - `students`: user accounts
@@ -15,8 +15,8 @@ This guide explains how the project’s SQLite database is structured, created, 
 
 ## Where the DB Is Configured
 
-- `its/__init__.py`: sets `app.config['DATABASE_URL']` (defaults to `sqlite:///its.db`)
-- `its/db.py`: creates the engine, session factory, and tables; seeds data from `data/items.csv` if empty
+- `src/__init__.py`: sets `app.config['DATABASE_URL']` (defaults to `sqlite:///src.db`)
+- `src/db.py`: creates the engine, session factory, and tables; seeds data from `data/items.csv` if empty
 
 ## Initialize & Run
 
@@ -35,7 +35,7 @@ python app.py
 - You can override the default DB location using the `DATABASE_URL` environment variable before starting the app.
 
 ```
-export DATABASE_URL=sqlite:///custom_its.db
+export DATABASE_URL=sqlite:///custom_src.db
 ```
 
 - Memory DB (non-persistent; useful for local testing):
@@ -62,7 +62,7 @@ Relationships:
 - Open the DB with the SQLite CLI:
 
 ```
-sqlite3 its.db
+sqlite3 src.db
 ```
 
 Useful commands inside SQLite:
@@ -82,7 +82,7 @@ To exit:
 - You can re-seed manually by calling the loader:
 
 ```
-python -c "from its.csv_loader import load_items_from_csv; from its.db import get_db_session; import os; s=get_db_session(); load_items_from_csv(os.path.join('data','items.csv'), s); s.close()"
+python -c "from src.csv_loader import load_items_from_csv; from src.db import get_db_session; import os; s=get_db_session(); load_items_from_csv(os.path.join('data','items.csv'), s); s.close()"
 ```
 
 - Or use the Admin UI:
@@ -95,9 +95,9 @@ Below are common DB tasks using the app’s session helpers and models.
 
 ### Setup (Python REPL or a small script)
 ```python:examples%2Fdb_examples.py
-from its import create_app
-from its.db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery
-from its.models import Student, Item, Attempt, Mastery
+from src import create_app
+from src.db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery
+from src.models import Student, Item, Attempt, Mastery
 
 app = create_app()
 
@@ -197,26 +197,26 @@ pytest tests/
 
 If you want to start fresh:
 1. Stop the app.
-2. Delete `its.db` (or your custom DB file).
+2. Delete `src.db` (or your custom DB file).
 3. Start the app again to re-create tables and re-seed from `data/items.csv`.
 
 ```
-rm -f its.db
+rm -f src.db
 ```
 
 ## Tips & Good Practices
 
 - Always `close()` sessions when done. In app code, use `try/finally` or request-scoped patterns.
 - Avoid editing the DB file while the app is running.
-- Keep `its.db` out of version control (already in `.gitignore`).
+- Keep `src.db` out of version control (already in `.gitignore`).
 - Use CSV upload for content changes; code modifications for schema changes.
 
 ## Troubleshooting
 
-- “No such table”: Your DB file may be stale. Delete `its.db` and restart the app.
+- “No such table”: Your DB file may be stale. Delete `src.db` and restart the app.
 - Items didn’t load: Check your CSV header. It must match exactly:
   `id,prompt,answer,concepts,prereqs,difficulty,hint1,hint2,solution`
 - Wrong DB path: Verify `DATABASE_URL` and check that the file exists in your working directory.
 
 ---
-We can can adjust the database URL in `.env` or per environment variables. The app defaults to `sqlite:///its.db` at the project root.
+We can can adjust the database URL in `.env` or per environment variables. The app defaults to `sqlite:///src.db` at the project root.

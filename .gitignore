@@ -31,7 +31,7 @@ env/
 
 # Database
 *.db
-its.db
+src.db
 
 # IDE
 .vscode/
