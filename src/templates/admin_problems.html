@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-white">Problem Management</h2>
+
+<div class="mb-3">
+    <a href="{{ url_for('main.admin') }}" class="btn btn-secondary">← Back to Admin Panel</a>
+    <a href="{{ url_for('main.admin_add_problem') }}" class="btn btn-success">+ Add New Problem</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>All Problems ({{ items|length }})</h5>
+    </div>
+    <div class="card-body">
+        {% if items %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Prompt</th>
+                        <th>Answer</th>
+                        <th>Concepts</th>
+                        <th>Difficulty</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.id }}</td>
+                        <td>{{ item.prompt[:50] }}{% if item.prompt|length > 50 %}...{% endif %}</td>
+                        <td>{{ item.answer }}</td>
+                        <td>
+                            {% for concept in item.get_concepts_list() %}
+                            <span class="badge bg-info">{{ concept }}</span>
+                            {% endfor %}
+                        </td>
+                        <td>
+                            <span class="badge 
+                                {% if item.difficulty <= 0.3 %}bg-success
+                                {% elif item.difficulty <= 0.6 %}bg-warning
+                                {% else %}bg-danger{% endif %}">
+                                {{ "%.2f"|format(item.difficulty) }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('main.admin_edit_problem', item_id=item.id) }}" 
+                               class="btn btn-sm btn-primary">Edit</a>
+                            <form method="POST" 
+                                  action="{{ url_for('main.admin_delete_problem', item_id=item.id) }}" 
+                                  style="display: inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete this problem?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted">No problems found. Add problems via CSV upload or the form.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

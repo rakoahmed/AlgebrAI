@@ -1,5 +1,16 @@
 # Project Repo Template & GitHub Classroom Instructions
 
+## Team information
+- Team name: AlgebrAI
+- Team members: 
+    Rako Ahmed (rako@uoguelph.ca) - github: rakoahmed
+    Mann Modi (modim@uoguelph.ca) - github: 
+    
+
+## Trello link:
+https://trello.com/invite/b/68fa65a4813ae1cbd1ce8d0b/ATTIb8ab438015b83c72002bdeddc5dfc71cF3800328/cis3750-project
+
+
 **Purpose:** This repository is the starter *template* for student project repositories. In GitHub Classroom we will use this template so each group gets a well-organized repo with instructions, a design doc, a src folder, etc.
 
 ---
@@ -12,10 +23,6 @@
 5. Put code in `src/`, tests in `tests/`, and update `requirements.txt` if needed.
 
 ---
-
-## Team information
-- Team name: AlgebrAI
-- Team members: Mann Modi (modim@uoguelph.ca)
 
 ## Project management setup
 - With your assigned group, set-up a Team Project website on Trello(trello.com) to manage your project.
