@@ -1,10 +1,29 @@
 # Project Repo Template & GitHub Classroom Instructions
 
 ## Team information
-- Team name: AlgebrAI
-- Team members: 
-    Rako Ahmed (rako@uoguelph.ca) - github: rakoahmed
-    Mann Modi (modim@uoguelph.ca) - github: 
+Team name: AlgebrAI
+Team members: 
+- Rako Ahmed (1296404) 
+    — Discord: rako 
+    — GitHub: rakoahmed
+- Matthew Lawford (1182728) 
+    — Discord: DoritoBear 
+    — GitHub: BBQdoritos
+- Ritwij Gautam (1172115) 
+    — Discord: Ritwij_gautam 
+    — GitHub: ritgaug
+- Mann Modi (1230348) 
+    — Discord: midwxntr. 
+    — GitHub: mann-uofg
+- Cameron Roeland (1191071) 
+    — Discord: svfc2288 
+    — GitHub: svfc2288
+- Ekansh Girdhar (1236480) 
+    — Discord: EGBoii 
+    — GitHub: egirdhar2
+- Daniel Ziak (127049) 
+    — Discord: Daniel
+    — GitHub: dziak05
     
 
 ## Trello link:
