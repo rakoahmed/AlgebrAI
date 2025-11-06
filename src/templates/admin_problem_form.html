@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-white">{% if item %}Edit Problem{% else %}Add New Problem{% endif %}</h2>
+
+<div class="mb-3">
+    <a href="{{ url_for('main.admin_problems') }}" class="btn btn-secondary">← Back to Problems</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="prompt" class="form-label">Problem Statement *</label>
+                <textarea class="form-control" id="prompt" name="prompt" rows="3" required>{% if item %}{{ item.prompt }}{% endif %}</textarea>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="answer" class="form-label">Correct Answer *</label>
+                    <input type="text" class="form-control" id="answer" name="answer" 
+                           value="{% if item %}{{ item.answer }}{% endif %}" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="difficulty" class="form-label">Difficulty (0.0 - 1.0) *</label>
+                    <input type="number" class="form-control" id="difficulty" name="difficulty" 
+                           step="0.1" min="0" max="1" 
+                           value="{% if item %}{{ item.difficulty }}{% else %}0.5{% endif %}" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="concepts" class="form-label">Concepts (comma-separated)</label>
+                    <input type="text" class="form-control" id="concepts" name="concepts" 
+                           value="{% if item %}{{ item.concepts }}{% endif %}"
+                           placeholder="e.g., add_subtract,multiply_divide">
+                    <small class="form-text text-muted">Separate multiple concepts with commas</small>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="prereqs" class="form-label">Prerequisites (comma-separated)</label>
+                    <input type="text" class="form-control" id="prereqs" name="prereqs" 
+                           value="{% if item %}{{ item.prereqs }}{% endif %}"
+                           placeholder="e.g., basic_arithmetic">
+                    <small class="form-text text-muted">Concepts that must be mastered first</small>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="hint1" class="form-label">Hint 1</label>
+                <textarea class="form-control" id="hint1" name="hint1" rows="2">{% if item %}{{ item.hint1 }}{% endif %}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="hint2" class="form-label">Hint 2</label>
+                <textarea class="form-control" id="hint2" name="hint2" rows="2">{% if item %}{{ item.hint2 }}{% endif %}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="solution" class="form-label">Complete Solution</label>
+                <textarea class="form-control" id="solution" name="solution" rows="4">{% if item %}{{ item.solution }}{% endif %}</textarea>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    {% if item %}Update Problem{% else %}Add Problem{% endif %}
+                </button>
+                <a href="{{ url_for('main.admin_problems') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

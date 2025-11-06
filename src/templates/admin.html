@@ -3,6 +3,18 @@
 {% block content %}
 <h2 class="text-white">Admin Panel</h2>
 
+<div class="admin-nav-tabs mb-4">
+    <a class="nav-link{% if request.endpoint == 'main.admin_problems' %} active{% endif %}" href="{{ url_for('main.admin_problems') }}">
+        <i class="fas fa-tasks"></i> Manage Problems
+    </a>
+    <a class="nav-link{% if request.endpoint == 'main.admin_students' %} active{% endif %}" href="{{ url_for('main.admin_students') }}">
+        <i class="fas fa-users"></i> Manage Students
+    </a>
+    <a class="nav-link" href="{{ url_for('main.admin_add_problem') }}">
+        <i class="fas fa-plus-circle"></i> Add Problem
+    </a>
+</div>
+
 <div class="row">
     <div class="col-lg-6">
         <div class="card">
