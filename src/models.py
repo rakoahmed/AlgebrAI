@@ -17,6 +17,7 @@ class Student(Base):
     firstname = Column(String(50), unique=False, nullable=False)
     lastname = Column(String(50), unique=False, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
+    is_admin = Column(Boolean, nullable=False, default=False)
     
     # Relationships
     attempts = relationship("Attempt", back_populates="student")

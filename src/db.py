@@ -39,6 +39,9 @@ def init_db(app):
                 load_items_from_csv(csv_path, session)
                 session.commit()
                 print(f"Loaded seed data from {csv_path}")
+        if session.query(Student).count() == 0:
+            create_admin("admin", "admin123", "John", "Doe")
+            session.commit()
     finally:
         session.close()
 
@@ -134,6 +137,39 @@ def create_student(username, password, firstname, lastname):
         session.add(mastery)
             
         session.commit()
+
+def create_admin(username, password, firstname, lastname):
+    """Creates a new admin in database."""
+    session = get_db_session()
+    # Create new student
+    student = Student(username=username, password=password, firstname=firstname, lastname=lastname, is_admin=True)
+    session.add(student)
+    session.commit()
+            
+    # Initialize mastery for all concepts
+    all_concepts = set()
+    items = session.query(Item).all()
+    for item in items:
+        all_concepts.update(item.get_concepts_list())
+            
+    for concept in all_concepts:
+        mastery = Mastery(student_id=student.id, concept=concept, p_mastery=0.30)
+        session.add(mastery)
+            
+        session.commit()
+
+def is_admin(username):
+    """"Checks if student is an admin. Returns false if not."""
+    session = get_db_session()
+    try:
+        student = session.query(Student).filter_by(username=username).first()
+
+        if not student.is_admin:
+            return False
+        else:
+            return True
+    finally:
+        session.close()
 
 def get_student_mastery(student_id):
     """Get mastery dictionary for student"""
