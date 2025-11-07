@@ -6,7 +6,7 @@ import csv
 from datetime import datetime, timedelta
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
 from .models import Student, Item, Attempt
-from .db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery, get_student_attempt_counts, get_student_attempted_items
+from .db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery, get_student_attempt_counts, student_exists, create_student, attempt_login, proper_login, get_student_attempted_items
 from .auth import login_required, login_student, logout_student, get_current_student_id
 from .policy import choose_next_item, check_advancement, get_mastery_summary
 from .bkt import update_mastery_from_attempt
@@ -35,17 +35,71 @@ def index():
         return redirect(url_for('main.practice'))
     return redirect(url_for('main.login'))
 
+@main_bp.route('/signup')
+def signup():
+    return render_template('signup.html')
+
+@main_bp.route('/register', methods=['GET', 'POST'])
+def register():
+    """"Register page. Requires all fields."""
+    if request.method == 'POST':
+        firstname = request.form.get('firstname', '').strip()
+        if not firstname:
+            flash('Please enter a first name', 'error')
+            return render_template('signup.html')
+        
+        lastname = request.form.get('lastname', '').strip()
+        if not lastname:
+            flash('Please enter a last name', 'error')
+            return render_template('signup.html')
+        
+        username = request.form.get('username', '').strip()
+        if not username:
+            flash('Please enter a username', 'error')
+            return render_template('signup.html')
+        if(student_exists(username)):
+            flash('Username in use, please try another', 'error')
+            return render_template('signup.html')
+        
+        password = request.form.get('password', '').strip()
+        if not password:
+            flash('Please enter a password', 'error')
+            return render_template('signup.html')
+        
+        password2 = request.form.get('password2', '').strip()
+        if not password2:
+            flash('Please confirm your password', 'error')
+            return render_template('signup.html')
+        if password != password2:
+            flash('Please properly confirm your password', 'error')
+            return render_template('signup.html')
+        
+        # Create or get student id (db helper now returns an int)
+        student_id = create_student(username, password, firstname, lastname)
+        return redirect(url_for('main.login'))
+    
+    return render_template('signup.html')
+
 @main_bp.route('/login', methods=['GET', 'POST'])
 def login():
     """Login page - simple username entry"""
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
+        password = request.form.get('password', '').strip()
         if not username:
             flash('Please enter a username', 'error')
             return render_template('login.html')
         
-        # Create or get student id (db helper now returns an int)
-        student_id = get_or_create_student(username)
+        if not student_exists(username):
+            flash('Username not in use. Please register', 'error')
+            return render_template('login.html')
+        
+        if not attempt_login(username, password):
+            flash('Password not valid. Please try again', 'error')
+            return render_template('login.html')
+        
+        # Get student id from validated username
+        student_id = proper_login(username)
         login_student(student_id)
         
         next_page = request.args.get('next')
