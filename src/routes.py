@@ -116,9 +116,10 @@ def logout():
     flash('You have been logged out', 'info')
     return redirect(url_for('main.login'))
 
+@main_bp.route('/practice/<concepts>') 
 @main_bp.route('/practice')
 @login_required
-def practice():
+def practice(concepts=None):
     """Main practice page - shows next problem"""
     student_id = get_current_student_id()
     print(f"DEBUG Practice: Student ID: {student_id}")
@@ -130,7 +131,10 @@ def practice():
         attempt_counts = get_student_attempt_counts(student_id)
         
         # Get all items
-        items = session_obj.query(Item).all()
+        if concepts!=None:
+            items = session_obj.query(Item).filter(Item.concepts==concepts).all()
+        else:
+            items = session_obj.query(Item).all()
         if not items:
             flash('No practice items available. Please contact administrator.', 'error')
             return redirect(url_for('main.dashboard'))
