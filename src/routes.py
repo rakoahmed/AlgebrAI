@@ -165,12 +165,15 @@ def practice(concepts=None):
 
 
 @main_bp.route('/submit', methods=['POST'])
-@main_bp.route('/submit/<concepts>', methods=['POST'])
+@main_bp.route('/submit/<con>', methods=['POST'])
 @login_required
-def submit_answer(concepts=None):
+def submit_answer(con=None):
 	
     """Handle answer submission"""
-    print(url_for('main.practice'))
+    if con==None:
+        con2=""
+    else:
+        con2='/'+con
     student_id = get_current_student_id()
     print(f"DEBUG Submit: Student ID: {student_id}")
     session_obj = get_db_session()
@@ -187,7 +190,7 @@ def submit_answer(concepts=None):
             flash('Invalid problem', 'error')
             if concepts[0]==None:
                 return redirect(url_for('main.practice'))
-            return redirect(url_for('main.practice')+'/'+str(concepts[0]))
+            return redirect(url_for('main.practice')+str(con2))
         
         # Check correctness
         correct_answer = item.answer.strip().lower()
@@ -277,13 +280,13 @@ def submit_answer(concepts=None):
                 flash(encouragement, 'info')     
         if concepts[0]==None:
             return redirect(url_for('main.practice'))
-        return redirect(url_for('main.practice')+'/'+str(concepts[0]))
+        return redirect(url_for('main.practice')+str(con2))
         
     except (ValueError, TypeError) as e:
         flash('Invalid submission', 'error')
         if concepts[0]==None:
             return redirect(url_for('main.practice'))
-        return redirect(url_for('main.practice')+'/'+str(concepts[0]))
+        return redirect(url_for('main.practice')+str(con2))
     finally:
         session_obj.close()
 
