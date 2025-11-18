@@ -45,7 +45,7 @@
                     <span class="encouragement-emoji">🌟</span>
                 </div>
 
-                <form method="POST" action="{{ url_for('main.submit_answer') }}" id="answer-form">
+                <form method="POST" action="{{ url_for('main.submit_answer')+concepts }}" id="answer-form">
                     <input type="hidden" name="item_id" value="{{ item.id }}">
                     <input type="hidden" name="time_sec" id="time_sec" value="0">
                     <input type="hidden" name="hints_used" id="hints_used" value="0">
