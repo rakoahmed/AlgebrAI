@@ -53,22 +53,29 @@ def get_comprehensive_coverage_items(items: list, mastery: dict, student_id=None
     
     # Find concepts with high mastery (80%+) that need comprehensive coverage
     high_mastery_concepts = [concept for concept, prob in mastery.items() if prob >= 0.8]
-    
+    print(high_mastery_concepts)
     coverage_items = []
-    
+    for i in items:
+            print(i)
     for concept in high_mastery_concepts:
         # First priority: completely unseen problems
         unseen_items = get_unseen_items_for_concept(student_id, concept)
-        unseen_items = [item for item in unseen_items if item in items]
+        for i in unseen_items:
+            print(i.id,concept)
+        
+        unseen_items = [item for item in unseen_items for item2 in items if item.id == item2.id]
+        for i in unseen_items:
+            print(i.id,concept)
         if unseen_items:
             coverage_items.extend(unseen_items)
             continue
         
         # Second priority: least attempted problems (for rotation)
         least_attempted = get_least_attempted_items_for_concept(student_id, concept, limit=3)
-        least_attempted = [item for item in least_attempted if item in items]
+        least_attempted = [item for item in least_attempted for item2 in items if item.id == item2.id]
         if least_attempted:
             coverage_items.extend(least_attempted)
+        
     
     # If no high-mastery concepts or no coverage items, return all items
     return coverage_items if coverage_items else items
