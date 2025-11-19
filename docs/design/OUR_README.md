@@ -1,4 +1,5 @@
 # AlgebrAI
+https://github.com/cis3750-f25/project-setup-group9.git
 
 An Intelligent Tutoring System for early algebra that adapts to student learning using Bayesian Knowledge Tracing.
 
