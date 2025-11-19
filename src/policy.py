@@ -59,12 +59,14 @@ def get_comprehensive_coverage_items(items: list, mastery: dict, student_id=None
     for concept in high_mastery_concepts:
         # First priority: completely unseen problems
         unseen_items = get_unseen_items_for_concept(student_id, concept)
+        unseen_items = [item for item in unseen_items if item in items]
         if unseen_items:
             coverage_items.extend(unseen_items)
             continue
         
         # Second priority: least attempted problems (for rotation)
         least_attempted = get_least_attempted_items_for_concept(student_id, concept, limit=3)
+        least_attempted = [item for item in least_attempted if item in items]
         if least_attempted:
             coverage_items.extend(least_attempted)
     
@@ -165,39 +167,46 @@ def choose_next_item(items: list, mastery: dict, last_item_id=None, attempt_coun
         last_item_id: optional, last item served to student
         attempt_counts: dict concept -> number of attempts
     """
+    
     if not items:
         return None
 
     # Filter by prerequisites
     candidates = [item for item in items if prereqs_ok(item, mastery)]
-
+	
     if not candidates:
         # Fallback: easiest item
         return min(items, key=lambda item: item.difficulty or 0.0)
 
-    # COMPREHENSIVE COVERAGE: Prioritize unseen problems for high-mastery concepts
-    coverage_items = get_comprehensive_coverage_items(candidates, mastery, student_id)
-    if coverage_items and len(coverage_items) < len(candidates):
-        candidates = coverage_items
+	
 
     # CRITICAL FIX: Concept-based exclusion for highly mastered concepts
     # Remove items that contain any excluded concepts
     def should_exclude_item(item):
+		
         concepts = item.get_concepts_list()
         if not concepts:
             return False
         # Exclude if ANY concept in the item should be excluded
         return any(should_exclude_concept(c, mastery, attempt_counts) for c in concepts)
-    
+
     candidates = [item for item in candidates if not should_exclude_item(item)]
-    
+	    # COMPREHENSIVE COVERAGE: Prioritize unseen problems for high-mastery concepts
+    if candidates:
+        coverage_items = get_comprehensive_coverage_items(candidates, mastery, student_id)
+        if coverage_items and len(coverage_items) < len(candidates):
+            candidates = coverage_items
     # If all remaining items are excluded, we need to find non-excluded concepts
-    if not candidates:
+    elif not candidates:
         # Find items with concepts that are NOT excluded (ignore prerequisites for now)
         candidates = [item for item in items if not should_exclude_item(item)]
         
         # If still no candidates, this means ALL concepts are highly mastered
         # In this case, find the concept with the LOWEST mastery to continue practice
+        if candidates:
+            coverage_items = get_comprehensive_coverage_items(candidates, mastery, student_id)
+            if coverage_items and len(coverage_items) < len(candidates):
+                candidates = coverage_items
         if not candidates:
             print("DEBUG: All concepts are excluded! Finding lowest mastery concept...")
             # Find the concept with lowest mastery
