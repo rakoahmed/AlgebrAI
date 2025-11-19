@@ -55,17 +55,17 @@ def get_comprehensive_coverage_items(items: list, mastery: dict, student_id=None
     high_mastery_concepts = [concept for concept, prob in mastery.items() if prob >= 0.8]
     print(high_mastery_concepts)
     coverage_items = []
-    for i in items:
-            print(i)
+    #for i in items:
+    #        print(i)
     for concept in high_mastery_concepts:
         # First priority: completely unseen problems
         unseen_items = get_unseen_items_for_concept(student_id, concept)
-        for i in unseen_items:
-            print(i.id,concept)
+        #for i in unseen_items:
+            #print(i.id,concept)
         
         unseen_items = [item for item in unseen_items for item2 in items if item.id == item2.id]
-        for i in unseen_items:
-            print(i.id,concept)
+        #for i in unseen_items:
+        #    print(i.id,concept)
         if unseen_items:
             coverage_items.extend(unseen_items)
             continue
