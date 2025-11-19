@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="d-grid">
+                <a href="{{ url_for('main.login') }}" class="btn btn-primary">
+                    Log In as a Student
+                </a>
+                <a href="{{ url_for('main.adminlogin') }}" class="btn btn-primary">
+                    Log In as an Admin
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
