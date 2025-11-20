@@ -150,10 +150,10 @@ def logout():
     logout_student()
     flash('You have been logged out', 'info')
     return redirect(url_for('main.login'))
-
 @main_bp.route('/practice')
+@main_bp.route('/practice/<concepts>') 
 @login_required
-def practice():
+def practice(concepts=None):
     """Main practice page - shows next problem"""
     student_id = get_current_student_id()
     print(f"DEBUG Practice: Student ID: {student_id}")
@@ -165,7 +165,10 @@ def practice():
         attempt_counts = get_student_attempt_counts(student_id)
         
         # Get all items
-        items = session_obj.query(Item).all()
+        if concepts!=None:
+            items = session_obj.query(Item).filter(Item.concepts==concepts).all()
+        else:
+            items = session_obj.query(Item).all()
         if not items:
             flash('No practice items available. Please contact administrator.', 'error')
             return redirect(url_for('main.dashboard'))
@@ -180,10 +183,14 @@ def practice():
         
         # Check if ready to advance
         mastery_summary = get_mastery_summary(mastery)
-        
+        if concepts==None:
+            concepts2=""
+        else:
+            concepts2='/'+concepts
         return render_template(
             'practice.html', 
-            item=next_item, 
+            item=next_item,
+            concepts=concepts2, 
             mastery=mastery,
             mastery_summary=mastery_summary
         )
@@ -191,10 +198,17 @@ def practice():
         session_obj.close()
 
 
+
 @main_bp.route('/submit', methods=['POST'])
+@main_bp.route('/submit/<con>', methods=['POST'])
 @login_required
-def submit_answer():
+def submit_answer(con=None):
+	
     """Handle answer submission"""
+    if con==None:
+        con2=""
+    else:
+        con2='/'+con
     student_id = get_current_student_id()
     print(f"DEBUG Submit: Student ID: {student_id}")
     session_obj = get_db_session()
@@ -209,7 +223,9 @@ def submit_answer():
         item = session_obj.query(Item).filter_by(id=item_id).first()
         if not item:
             flash('Invalid problem', 'error')
-            return redirect(url_for('main.practice'))
+            if concepts[0]==None:
+                return redirect(url_for('main.practice'))
+            return redirect(url_for('main.practice')+str(con2))
         
         # Check correctness
         correct_answer = item.answer.strip().lower()
@@ -296,13 +312,16 @@ def submit_answer():
             flash(encouraging_feedback, 'error')
             if hints_used > 0:
                 encouragement = feedback_generator.get_encouragement_feedback('hint_used')
-                flash(encouragement, 'info')
-        
-        return redirect(url_for('main.practice'))
+                flash(encouragement, 'info')     
+        if concepts[0]==None:
+            return redirect(url_for('main.practice'))
+        return redirect(url_for('main.practice')+str(con2))
         
     except (ValueError, TypeError) as e:
         flash('Invalid submission', 'error')
-        return redirect(url_for('main.practice'))
+        if concepts[0]==None:
+            return redirect(url_for('main.practice'))
+        return redirect(url_for('main.practice')+str(con2))
     finally:
         session_obj.close()
 
