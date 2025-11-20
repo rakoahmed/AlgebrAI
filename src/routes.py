@@ -33,7 +33,8 @@ def index():
     """Home page - redirect to practice or login"""
     if get_current_student_id():
         return redirect(url_for('main.practice'))
-    return redirect(url_for('main.login'))
+    # For logged-out users, start at the selection page to choose role
+    return redirect(url_for('main.selection'))
 
 @main_bp.route('/signup')
 def signup():
@@ -149,7 +150,8 @@ def logout():
     """Logout and redirect to login"""
     logout_student()
     flash('You have been logged out', 'info')
-    return redirect(url_for('main.login'))
+    # After logout, return to role selection
+    return redirect(url_for('main.selection'))
 
 @main_bp.route('/practice')
 @login_required

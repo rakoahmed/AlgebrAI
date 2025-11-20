@@ -1,15 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-<a href="{{ url_for('main.selection') }}" class="btn btn-primary position-absolute top-0 end-0 m-3">
-    ← Back
-</a>
+{# Removed top-right back button; users now land on selection first #}
 
 <div class="row justify-content-center">
     <div class="col-md-6">
         <div class="card">
-            <div class="card-header">
-                <h3 class="text-center">Welcome to AlgebrAI...</h3>
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h3 class="text-center flex-grow-1 mb-0">Welcome to AlgebrAI...</h3>
+                <a href="{{ url_for('main.selection') }}" class="btn btn-back">← Back</a>
             </div>
             <div class="card-body">
                 <p class="text-center text-muted">Login to start learning</p>

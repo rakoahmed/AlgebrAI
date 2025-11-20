@@ -465,6 +465,21 @@ body::before {
     color: white;
 }
 
+/* Sleek back button for login/admin pages */
+.btn-back {
+    padding: 6px 14px; /* smaller than default .btn */
+    font-size: 0.9rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #bbe6e4 0%, #084b83 100%);
+    color: #fff !important;
+    border: none;
+    box-shadow: 0 2px 10px rgba(8, 75, 131, 0.25);
+}
+.btn-back:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(8, 75, 131, 0.35);
+}
+
 /* Enhanced Difficulty Badges */
 .difficulty-badge {
     padding: 8px 16px;
