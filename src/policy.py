@@ -182,8 +182,8 @@ def choose_next_item(items: list, mastery: dict, last_item_id=None, attempt_coun
     candidates = [item for item in items if prereqs_ok(item, mastery)]
     
     if not candidates:
-        # Fallback: easiest item
-        return min(items, key=lambda item: item.difficulty or 0.0)
+        # Fallback: ignore prerequisites
+        candidates=items
 
     
 
