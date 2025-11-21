@@ -53,19 +53,19 @@ def get_comprehensive_coverage_items(items: list, mastery: dict, student_id=None
     
     # Find concepts with high mastery (80%+) that need comprehensive coverage
     high_mastery_concepts = [concept for concept, prob in mastery.items() if prob >= 0.8]
-    print(high_mastery_concepts)
+    #print(high_mastery_concepts)
     coverage_items = []
     #for i in items:
-    #        print(i)
+         #   print(i)
     for concept in high_mastery_concepts:
         # First priority: completely unseen problems
         unseen_items = get_unseen_items_for_concept(student_id, concept)
         #for i in unseen_items:
-            #print(i.id,concept)
+          #  print(i.id,concept)
         
         unseen_items = [item for item in unseen_items for item2 in items if item.id == item2.id]
         #for i in unseen_items:
-        #    print(i.id,concept)
+         #   print(i.id,concept)
         if unseen_items:
             coverage_items.extend(unseen_items)
             continue
@@ -180,17 +180,17 @@ def choose_next_item(items: list, mastery: dict, last_item_id=None, attempt_coun
 
     # Filter by prerequisites
     candidates = [item for item in items if prereqs_ok(item, mastery)]
-	
+    
     if not candidates:
         # Fallback: easiest item
         return min(items, key=lambda item: item.difficulty or 0.0)
 
-	
+    
 
     # CRITICAL FIX: Concept-based exclusion for highly mastered concepts
     # Remove items that contain any excluded concepts
     def should_exclude_item(item):
-		
+        
         concepts = item.get_concepts_list()
         if not concepts:
             return False
@@ -198,7 +198,7 @@ def choose_next_item(items: list, mastery: dict, last_item_id=None, attempt_coun
         return any(should_exclude_concept(c, mastery, attempt_counts) for c in concepts)
 
     candidates = [item for item in candidates if not should_exclude_item(item)]
-	    # COMPREHENSIVE COVERAGE: Prioritize unseen problems for high-mastery concepts
+        # COMPREHENSIVE COVERAGE: Prioritize unseen problems for high-mastery concepts
     if candidates:
         coverage_items = get_comprehensive_coverage_items(candidates, mastery, student_id)
         if coverage_items and len(coverage_items) < len(candidates):
@@ -226,11 +226,16 @@ def choose_next_item(items: list, mastery: dict, last_item_id=None, attempt_coun
             # Final fallback: just pick any item (this should rarely happen)
             if not candidates:
                 candidates = [items[0]] if items else []
-
+    
     # Exclude last item to prevent immediate repeats
-    if last_item_id is not None:
-        candidates = [it for it in candidates if it.id != last_item_id] or candidates
-
+    if last_item_id is not None and type(last_item_id)==type([]) and len(last_item_id)>=0:
+        tepcandidates=candidates
+        for  i in  range(len(last_item_id)):#reduce the scope of the exclusion until there is one candidates at least
+            tepcandidates = [it for it in candidates if (not (it.id in last_item_id[i:]))]
+            if  len(tepcandidates)>0:
+                break
+        if len(tepcandidates)>0:
+            candidates=tepcandidates
     # Calculate scores for all candidates
     scored_items = [(item, need_score(item, mastery, attempt_counts)) for item in candidates]
     
