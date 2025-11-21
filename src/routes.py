@@ -131,6 +131,10 @@ def practice(concepts=None):
         
         # Get all items
         if concepts!=None:
+            con = [con for con, prob in mastery.items()]#input Sanitation
+            if not concepts in con:
+                flash('No practice items available. Please contact administrator.', 'error')
+                return redirect(url_for('main.dashboard'))
             items = session_obj.query(Item).filter(Item.concepts==concepts).all()
         else:
             items = session_obj.query(Item).all()
