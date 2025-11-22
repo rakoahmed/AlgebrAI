@@ -157,7 +157,7 @@ def practice(concepts=None):
         if next_item:
             if type(last_item_id)!=type([]) or len(last_item_id)<=0:
                 session["last_item_id"] =[next_item.id]
-            if len(last_item_id)>number_of_questions_into_repeat:
+            elif len(last_item_id)>number_of_questions_into_repeat:
                 session["last_item_id"] = last_item_id[len(last_item_id)-number_of_questions_into_repeat:]+[next_item.id] 
             else:
                 session["last_item_id"] = last_item_id+[next_item.id]
