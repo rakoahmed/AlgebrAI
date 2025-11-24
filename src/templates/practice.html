@@ -4,9 +4,12 @@
 <div class="row">
     <div class="col-lg-8">
         {% if mastery_summary.ready_to_advance %}
-        <div class="alert alert-success">
-            <h5>🎉 Congratulations!</h5>
-            <p>You've mastered all concepts! You're ready to advance to the next level.</p>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <div class="d-flex align-items-center gap-2">
+                <span class="fw-bold">🎉 Congratulations!</span>
+                <span>You've mastered all concepts! You're ready to advance to the next level.</span>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
         {% endif %}
 
@@ -32,6 +35,15 @@
             <div class="card-body">
                 <h5 class="mb-4">{{ item.prompt }}</h5>
 
+                <!-- Answer Mode Toggle -->
+                <div class="d-flex justify-content-start mb-3 align-items-center gap-3 answer-mode-row">
+                    <span class="answer-mode-label">Answer mode</span>
+                    <div id="answer-mode-toggle" class="mode-toggle" aria-label="Answer mode toggle">
+                        <button type="button" class="toggle-btn" id="mode-mcq-btn" onclick="setAnswerMode('mcq')">MCQ</button>
+                        <button type="button" class="toggle-btn" id="mode-text-btn" onclick="setAnswerMode('text')">Typing</button>
+                    </div>
+                </div>
+
                 <div id="hint-area" class="mb-3" style="display: none;">
                     <div class="alert alert-info">
                         <strong>Hint:</strong> <span id="hint-text"></span>
@@ -49,15 +61,33 @@
                     <input type="hidden" name="item_id" value="{{ item.id }}">
                     <input type="hidden" name="time_sec" id="time_sec" value="0">
                     <input type="hidden" name="hints_used" id="hints_used" value="0">
+                    <input type="hidden" name="mode" id="answer_mode" value="mcq">
 
-                    <div class="mb-3">
-                        <label for="answer" class="form-label">
+                    <!-- MCQ Block -->
+                    <div class="mb-3" id="mcq-block">
+                        <label class="form-label">
+                            <span class="answer-icon">📝</span>
+                            Choose an answer:
+                        </label>
+                        <div class="list-group">
+                            {% for opt in options %}
+                            <label class="list-group-item d-flex align-items-center gap-2">
+                                <input class="form-check-input me-2 mcq-input" type="radio" name="answer" value="{{ opt }}">
+                                <span>{{ opt }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Text Block -->
+                    <div class="mb-3" id="text-block" style="display: none;">
+                        <label for="answer-text" class="form-label">
                             <span class="answer-icon">✏️</span>
                             Your Answer:
                         </label>
                         <div class="answer-input-container">
-                            <input type="text" class="form-control answer-input" id="answer" name="answer"
-                                placeholder="Type your answer here... 🤔" required autofocus>
+                            <input type="text" class="form-control answer-input" id="answer-text" name="answer"
+                                placeholder="Type your answer here... 🤔">
                             <div class="input-decoration"></div>
                         </div>
                     </div>
@@ -204,8 +234,8 @@
                         <div class="progress-bar 
                                 {% if p_mastery >= 0.8 %}bg-success
                                 {% elif p_mastery >= 0.6 %}bg-warning
-                                {% else %}bg-info{% endif %}" 
-                             style="width: {{ p_mastery * 100 }}%"
+                                {% else %}bg-info{% endif %}"
+                             data-width="{{ (p_mastery * 100)|round }}"
                              data-concept="{{ concept }}">
                         </div>
                     </div>
@@ -243,8 +273,64 @@
     let sessionStartTime = new Date().getTime();
     let studyTimeMinutes = 0;
 
+    // Answer mode toggle logic
+    function setAnswerMode(mode) {
+        const mcqBlock = document.getElementById('mcq-block');
+        const textBlock = document.getElementById('text-block');
+        const answerMode = document.getElementById('answer_mode');
+        const textInput = document.getElementById('answer-text');
+        const mcqInputs = document.querySelectorAll('.mcq-input');
+
+        if (!mcqBlock || !textBlock || !answerMode) return;
+
+        answerMode.value = mode;
+
+        if (mode === 'mcq') {
+            mcqBlock.style.display = '';
+            textBlock.style.display = 'none';
+            // Make MCQ required and text not required
+            mcqInputs.forEach((el, idx) => {
+                el.required = idx === 0; // group required by setting on first radio
+            });
+            if (textInput) textInput.required = false;
+            const mcqBtn = document.getElementById('mode-mcq-btn');
+            const textBtn = document.getElementById('mode-text-btn');
+            if (mcqBtn && textBtn) {
+                mcqBtn.classList.add('active');
+                textBtn.classList.remove('active');
+            }
+        } else {
+            mcqBlock.style.display = 'none';
+            textBlock.style.display = '';
+            // Remove required from MCQ radios and set on text input
+            mcqInputs.forEach((el) => { el.required = false; });
+            if (textInput) {
+                textInput.required = true;
+                textInput.focus();
+            }
+            const mcqBtn = document.getElementById('mode-mcq-btn');
+            const textBtn = document.getElementById('mode-text-btn');
+            if (mcqBtn && textBtn) {
+                mcqBtn.classList.remove('active');
+                textBtn.classList.add('active');
+            }
+        }
+    }
+
     // Initialize progress circle animation
     document.addEventListener('DOMContentLoaded', function() {
+        // Initialize default mode to MCQ on load
+        try { setAnswerMode('mcq'); } catch (e) { /* noop */ }
+
+        // Fill concept progress bars based on data-width set via Jinja
+        const progressBars = document.querySelectorAll('.concept-progress .progress-bar');
+        progressBars.forEach(bar => {
+            const pct = bar.getAttribute('data-width');
+            if (pct !== null && pct !== undefined) {
+                bar.style.width = pct + '%';
+            }
+        });
+
         const progressCircle = document.querySelector('.progress-circle');
         if (progressCircle) {
             const percentage = progressCircle.getAttribute('data-percentage');

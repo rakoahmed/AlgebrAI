@@ -285,6 +285,52 @@ body::before {
     }
 }
 
+/* Answer Mode Toggle (segmented control) */
+.answer-mode-row { margin-top: 8px; }
+.answer-mode-label {
+    color: #5b6b7a;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e7eef7 0%, #d8e7f4 100%);
+    border: 1px solid rgba(8, 75, 131, 0.15);
+    box-shadow: 0 6px 16px rgba(8, 75, 131, 0.08);
+}
+
+.mode-toggle .toggle-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #2d3e50;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.mode-toggle .toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.mode-toggle .toggle-btn.active {
+    background: #ffffff;
+    color: #084b83;
+    box-shadow: 0 2px 6px rgba(8, 75, 131, 0.2) inset, 0 1px 3px rgba(8, 75, 131, 0.1);
+}
+
+.mode-toggle .toggle-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(8, 75, 131, 0.25);
+}
+
 /* Add container padding for navbar */
 .navbar > .container-fluid {
     padding-left: 2rem;

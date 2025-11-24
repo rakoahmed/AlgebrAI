@@ -4,7 +4,95 @@ Services for hint generation and LLM integration
 import os
 import requests
 import json
-from typing import Optional
+from typing import Optional, List
+import random
+
+def _format_number(n: float) -> str:
+    """Format numbers nicely for display in options."""
+    if abs(n - round(n)) < 1e-9:
+        return str(int(round(n)))
+    # Limit to at most 3 decimal places
+    return f"{n:.3f}".rstrip('0').rstrip('.')
+
+def generate_multiple_choice_options(item, num_options: int = 4) -> List[str]:
+    """
+    Generate multiple-choice options for an item, including the correct answer
+    and plausible distractors. Returns a shuffled list of option strings.
+
+    Heuristics:
+    - If the correct answer is numeric, produce close numeric distractors.
+    - If the answer contains numbers in text (e.g., "x = 5"), vary those numbers slightly.
+    - Otherwise, provide general-purpose distractors.
+    """
+    correct = (item.answer or "").strip()
+    options: List[str] = []
+
+    # Try pure numeric first
+    is_numeric = False
+    try:
+        correct_num = float(correct)
+        is_numeric = True
+    except ValueError:
+        is_numeric = False
+
+    if is_numeric:
+        base = correct_num
+        # Create distinct numeric distractors near the correct value
+        candidates = set()
+        deltas = [1, -1, 2, -2, 0.5, -0.5]
+        for d in deltas:
+            candidates.add(_format_number(base + d))
+
+        # Ensure we have enough distractors
+        while len(candidates) < max(3, num_options - 1):
+            jitter = random.choice([0.25, 0.75, 1.5, -1.25, 2.5, -2.0])
+            candidates.add(_format_number(base + jitter))
+
+        distractors = [c for c in candidates if c != _format_number(base)]
+        distractors = distractors[: max(3, num_options - 1)]
+        options = [_format_number(base)] + distractors
+    else:
+        # If the answer has embedded numbers, vary them slightly
+        import re
+        numbers = re.findall(r"[-+]?\d+(?:\.\d+)?", correct)
+        variants = set()
+        if numbers:
+            for n in numbers:
+                try:
+                    v = float(n)
+                    variants.add(correct.replace(n, _format_number(v + 1)))
+                    variants.add(correct.replace(n, _format_number(v - 1)))
+                except Exception:
+                    continue
+        
+        # General-purpose textual distractors
+        generic = [
+            "Not enough information",
+            "No solution",
+            "None of the above",
+            "I can't determine"
+        ]
+        for g in generic:
+            if g != correct:
+                variants.add(g)
+
+        # Build options
+        options = [correct] + list(variants)
+        # Trim to desired count, ensure at least 4
+        if len(options) < num_options:
+            # add simple case variations
+            alt1 = correct.upper()
+            alt2 = correct.lower()
+            for alt in [alt1, alt2, correct + "!"]:
+                if alt != correct:
+                    options.append(alt)
+                if len(options) >= num_options:
+                    break
+
+    # Shuffle options so correct isn't always first
+    random.shuffle(options)
+    # Limit to requested number
+    return options[:num_options]
 
 def get_hint_for_item(item, hints_used: int) -> str:
     """

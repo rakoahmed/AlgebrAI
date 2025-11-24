@@ -11,7 +11,7 @@ from .auth import login_required, login_student, logout_student, get_current_stu
 from .policy import choose_next_item, check_advancement, get_mastery_summary
 from .bkt import update_mastery_from_attempt
 from .constants import DEFAULT_INITIAL_MASTERY
-from .services import get_hint_for_item, rewrite_hint_friendly
+from .services import get_hint_for_item, rewrite_hint_friendly, generate_multiple_choice_options
 from .csv_loader import load_items_from_csv
 from .feedback import feedback_generator
 
@@ -183,11 +183,15 @@ def practice():
         # Check if ready to advance
         mastery_summary = get_mastery_summary(mastery)
         
+        # Prepare multiple-choice options for the current item
+        options = generate_multiple_choice_options(next_item) if next_item else []
+
         return render_template(
             'practice.html', 
             item=next_item, 
             mastery=mastery,
-            mastery_summary=mastery_summary
+            mastery_summary=mastery_summary,
+            options=options
         )
     finally:
         session_obj.close()
