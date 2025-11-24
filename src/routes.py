@@ -749,3 +749,21 @@ def _export_items_to_csv(session_obj):
                 'hint2': item.hint2 or '',
                 'solution': item.solution or ''
             })
+
+@main_bp.route('/tutorials')
+@login_required
+def tutorials():
+    """Tutorials page showing guided learning for each concept"""
+    student_id = get_current_student_id()
+    session_obj = get_db_session()
+    
+    try:
+        # Get mastery data to show progress
+        mastery = get_student_mastery(student_id)
+        mastery_summary = get_mastery_summary(mastery)
+        
+        return render_template('tutorials.html',
+                             mastery=mastery,
+                             mastery_summary=mastery_summary)
+    finally:
+        session_obj.close()
