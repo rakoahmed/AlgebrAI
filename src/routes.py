@@ -753,17 +753,47 @@ def _export_items_to_csv(session_obj):
 @main_bp.route('/tutorials')
 @login_required
 def tutorials():
-    """Tutorials page showing guided learning for each concept"""
+    """Landing page for tutorials"""
     student_id = get_current_student_id()
-    session_obj = get_db_session()
-    
-    try:
-        # Get mastery data to show progress
-        mastery = get_student_mastery(student_id)
-        mastery_summary = get_mastery_summary(mastery)
-        
-        return render_template('tutorials.html',
-                             mastery=mastery,
-                             mastery_summary=mastery_summary)
-    finally:
-        session_obj.close()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorials.html', mastery=mastery)
+
+@main_bp.route('/tutorials/addition')
+@login_required
+def tutorial_addition():
+    """Addition tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_addition.html', mastery=mastery)
+
+@main_bp.route('/tutorials/subtraction')
+@login_required
+def tutorial_subtraction():
+    """Subtraction tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_subtraction.html', mastery=mastery)
+
+@main_bp.route('/tutorials/multiplication')
+@login_required
+def tutorial_multiplication():
+    """Multiplication tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_multiplication.html', mastery=mastery)
+
+@main_bp.route('/tutorials/division')
+@login_required
+def tutorial_division():
+    """Division tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_division.html', mastery=mastery)
+
+@main_bp.route('/tutorials/equations')
+@login_required
+def tutorial_equations():
+    """Equations tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_equations.html', mastery=mastery)

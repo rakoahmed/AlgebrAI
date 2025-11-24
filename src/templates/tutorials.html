@@ -4,590 +4,197 @@
 <div class="row">
     <div class="col-12">
         <h2 class="text-white">📖 Interactive Tutorials</h2>
-        <p class="text-white">Learn math concepts step-by-step with guided lessons</p>
+        <p class="text-white">Choose a math concept to learn step-by-step with guided lessons and practice problems</p>
     </div>
 </div>
 
-<!-- Tutorial Navigation -->
-<div class="row mb-4">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-body">
-                <h5 class="mb-3">Choose Your Tutorial</h5>
-                <div class="tutorial-nav-grid">
-                    <a href="#addition-tutorial" class="tutorial-nav-btn">
-                        <span class="tutorial-icon">➕</span>
-                        <span>Addition Tutorial</span>
-                        {% if mastery and mastery.get('add_subtract', 0) >= 0.8 %}
-                        <span class="badge bg-success">✓</span>
-                        {% endif %}
-                    </a>
-                    <a href="#subtraction-tutorial" class="tutorial-nav-btn">
-                        <span class="tutorial-icon">➖</span>
-                        <span>Subtraction Tutorial</span>
-                        {% if mastery and mastery.get('add_subtract', 0) >= 0.8 %}
-                        <span class="badge bg-success">✓</span>
-                        {% endif %}
-                    </a>
-                    <a href="#multiplication-tutorial" class="tutorial-nav-btn">
-                        <span class="tutorial-icon">✖️</span>
-                        <span>Multiplication Tutorial</span>
-                        {% if mastery and mastery.get('multiply_divide', 0) >= 0.8 %}
-                        <span class="badge bg-success">✓</span>
-                        {% endif %}
-                    </a>
-                    <a href="#division-tutorial" class="tutorial-nav-btn">
-                        <span class="tutorial-icon">➗</span>
-                        <span>Division Tutorial</span>
-                        {% if mastery and mastery.get('multiply_divide', 0) >= 0.8 %}
-                        <span class="badge bg-success">✓</span>
-                        {% endif %}
-                    </a>
-                    <a href="#equations-tutorial" class="tutorial-nav-btn">
-                        <span class="tutorial-icon">📐</span>
-                        <span>Equations Tutorial</span>
-                        {% if mastery and mastery.get('linear_equations', 0) >= 0.8 %}
-                        <span class="badge bg-success">✓</span>
-                        {% endif %}
-                    </a>
+<!-- Tutorial Cards Grid -->
+<div class="row mt-4">
+    <!-- Addition Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_addition') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-primary text-white text-center">
+                    <div class="tutorial-icon-large">➕</div>
+                    <h4 class="mb-0">Addition</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Learn how to add numbers together, from simple single digits to complex multi-digit problems with carrying.</p>
+                    <ul class="tutorial-topics">
+                        <li>Understanding addition basics</li>
+                        <li>Single-digit addition</li>
+                        <li>Multi-digit addition with carrying</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('add_subtract', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
-</div>
 
-<!-- Addition Tutorial -->
-<div class="row mb-4" id="addition-tutorial">
-    <div class="col-12">
-        <div class="card tutorial-card">
-            <div class="card-header bg-primary text-white">
-                <h4>➕ Addition Tutorial - Step by Step</h4>
-            </div>
-            <div class="card-body">
-                <!-- Interactive Lesson -->
-                <div class="tutorial-section">
-                    <h5>🎯 Lesson 1: Understanding Addition</h5>
-                    <p>Addition means <strong>combining</strong> or <strong>putting together</strong> numbers.</p>
-                    
-                    <div class="interactive-example">
-                        <div class="example-visual">
-                            <div class="number-circles">
-                                <span class="circle">🍎</span>
-                                <span class="circle">🍎</span>
-                                <span class="circle">🍎</span>
-                            </div>
-                            <span class="plus-sign">+</span>
-                            <div class="number-circles">
-                                <span class="circle">🍎</span>
-                                <span class="circle">🍎</span>
-                            </div>
-                            <span class="equals-sign">=</span>
-                            <div class="number-circles">
-                                <span class="circle">🍎</span>
-                                <span class="circle">🍎</span>
-                                <span class="circle">🍎</span>
-                                <span class="circle">🍎</span>
-                                <span class="circle">🍎</span>
-                            </div>
-                        </div>
-                        <p class="text-center mt-3"><strong>3 + 2 = 5</strong></p>
-                    </div>
+    <!-- Subtraction Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_subtraction') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-danger text-white text-center">
+                    <div class="tutorial-icon-large">➖</div>
+                    <h4 class="mb-0">Subtraction</h4>
                 </div>
-
-                <div class="tutorial-section">
-                    <h5>📝 Lesson 2: Single-Digit Addition</h5>
-                    <div class="step-guide">
-                        <div class="step">
-                            <span class="step-num">1</span>
-                            <div class="step-content">
-                                <p><strong>Start with the first number:</strong> 4</p>
-                                <div class="example-box">🔵🔵🔵🔵</div>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">2</span>
-                            <div class="step-content">
-                                <p><strong>Add the second number:</strong> + 3</p>
-                                <div class="example-box">🟢🟢🟢</div>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">3</span>
-                            <div class="step-content">
-                                <p><strong>Count all together:</strong> 4 + 3 = 7</p>
-                                <div class="example-box">🔵🔵🔵🔵🟢🟢🟢</div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="card-body">
+                    <p class="card-text">Master the art of taking away and finding differences between numbers, including borrowing techniques.</p>
+                    <ul class="tutorial-topics">
+                        <li>Understanding subtraction</li>
+                        <li>Simple subtraction</li>
+                        <li>Borrowing technique</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('add_subtract', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
                 </div>
-
-                <div class="tutorial-section">
-                    <h5>🚀 Lesson 3: Multi-Digit Addition</h5>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="technique-card">
-                                <h6>Column Method</h6>
-                                <pre class="math-pre">
-  23
-+ 45
-----
-  68
-</pre>
-                                <p class="small">Add ones place: 3 + 5 = 8<br>Add tens place: 2 + 4 = 6</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="technique-card">
-                                <h6>With Carrying</h6>
-                                <pre class="math-pre">
-  ¹
-  37
-+ 48
-----
-  85
-</pre>
-                                <p class="small">7 + 8 = 15 (write 5, carry 1)<br>1 + 3 + 4 = 8</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Practice Problems for Addition -->
-                <div class="tutorial-section">
-                    <h5>✏️ Practice What You Learned!</h5>
-                    <p>Try these problems to test your addition skills:</p>
-                    
-                    <!-- Problem 1 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 1</span>
-                            <span class="problem-difficulty">Easy</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 7 + 5?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="add-q1" placeholder="Your answer">
-                                <button class="btn btn-primary check-btn" onclick="checkAnswer('add-q1', 12, 'add-feedback-1')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="add-feedback-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Problem 2 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 2</span>
-                            <span class="problem-difficulty">Medium</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 34 + 29?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="add-q2" placeholder="Your answer">
-                                <button class="btn btn-primary check-btn" onclick="checkAnswer('add-q2', 63, 'add-feedback-2')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="add-feedback-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="practice-prompt">
-                    <p>Ready for more practice?</p>
-                    <a href="{{ url_for('main.practice') }}" class="btn btn-primary">Start Full Practice</a>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
-</div>
 
-<!-- Subtraction Tutorial -->
-<div class="row mb-4" id="subtraction-tutorial">
-    <div class="col-12">
-        <div class="card tutorial-card">
-            <div class="card-header bg-danger text-white">
-                <h4>➖ Subtraction Tutorial - Step by Step</h4>
-            </div>
-            <div class="card-body">
-                <div class="tutorial-section">
-                    <h5>🎯 Lesson 1: Understanding Subtraction</h5>
-                    <p>Subtraction means <strong>taking away</strong> or finding the <strong>difference</strong>.</p>
-                    
-                    <div class="interactive-example">
-                        <div class="example-visual">
-                            <div class="number-circles">
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                            </div>
-                            <span class="minus-sign">−</span>
-                            <div class="number-circles">
-                                <span class="circle crossed">🍪</span>
-                                <span class="circle crossed">🍪</span>
-                            </div>
-                            <span class="equals-sign">=</span>
-                            <div class="number-circles">
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                            </div>
-                        </div>
-                        <p class="text-center mt-3"><strong>5 − 2 = 3</strong></p>
-                    </div>
+    <!-- Multiplication Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_multiplication') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-success text-white text-center">
+                    <div class="tutorial-icon-large">✖️</div>
+                    <h4 class="mb-0">Multiplication</h4>
                 </div>
-
-                <div class="tutorial-section">
-                    <h5>📝 Lesson 2: Borrowing Technique</h5>
-                    <div class="technique-card">
-                        <h6>When you need to borrow:</h6>
-                        <pre class="math-pre">
-  ³1̸2
-  42
-- 17
-----
-  25
-</pre>
-                        <ol class="tutorial-steps">
-                            <li>Can't subtract 7 from 2</li>
-                            <li>Borrow 1 from tens place (4 becomes 3)</li>
-                            <li>2 becomes 12</li>
-                            <li>12 − 7 = 5</li>
-                            <li>3 − 1 = 2</li>
-                        </ol>
-                    </div>
+                <div class="card-body">
+                    <p class="card-text">Discover multiplication as repeated addition and learn times tables from 2× through 10×.</p>
+                    <ul class="tutorial-topics">
+                        <li>Multiplication as repeated addition</li>
+                        <li>Times tables (2×, 5×, 10×)</li>
+                        <li>Multiplication strategies</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('multiply_divide', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
                 </div>
-
-                <!-- Practice Problems for Subtraction -->
-                <div class="tutorial-section">
-                    <h5>✏️ Practice What You Learned!</h5>
-                    <p>Try these subtraction problems:</p>
-                    
-                    <!-- Problem 1 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 1</span>
-                            <span class="problem-difficulty">Easy</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 15 − 8?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="sub-q1" placeholder="Your answer">
-                                <button class="btn btn-danger check-btn" onclick="checkAnswer('sub-q1', 7, 'sub-feedback-1')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="sub-feedback-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Problem 2 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 2</span>
-                            <span class="problem-difficulty">Medium</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 52 − 27?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="sub-q2" placeholder="Your answer">
-                                <button class="btn btn-danger check-btn" onclick="checkAnswer('sub-q2', 25, 'sub-feedback-2')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="sub-feedback-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="practice-prompt">
-                    <p>Ready for more practice?</p>
-                    <a href="{{ url_for('main.practice') }}" class="btn btn-danger">Start Full Practice</a>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
-</div>
 
-<!-- Multiplication Tutorial -->
-<div class="row mb-4" id="multiplication-tutorial">
-    <div class="col-12">
-        <div class="card tutorial-card">
-            <div class="card-header bg-success text-white">
-                <h4>✖️ Multiplication Tutorial - Step by Step</h4>
-            </div>
-            <div class="card-body">
-                <div class="tutorial-section">
-                    <h5>🎯 Lesson 1: Multiplication as Repeated Addition</h5>
-                    <div class="interactive-example">
-                        <p><strong>4 × 3</strong> means "4 groups of 3"</p>
-                        <div class="example-visual">
-                            <div class="group-box">🍕🍕🍕</div>
-                            <div class="group-box">🍕🍕🍕</div>
-                            <div class="group-box">🍕🍕🍕</div>
-                            <div class="group-box">🍕🍕🍕</div>
-                        </div>
-                        <p class="text-center mt-3"><strong>3 + 3 + 3 + 3 = 12</strong></p>
-                    </div>
+    <!-- Division Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_division') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-warning text-dark text-center">
+                    <div class="tutorial-icon-large">➗</div>
+                    <h4 class="mb-0">Division</h4>
                 </div>
-
-                <div class="tutorial-section">
-                    <h5>📝 Lesson 2: Times Tables (2× and 5×)</h5>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="times-table-card">
-                                <h6>2× Table (Even Numbers)</h6>
-                                <div class="table-list">
-                                    <span>2×1=2</span>
-                                    <span>2×2=4</span>
-                                    <span>2×3=6</span>
-                                    <span>2×4=8</span>
-                                    <span>2×5=10</span>
-                                </div>
-                                <p class="tip">💡 Doubles everything!</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="times-table-card">
-                                <h6>5× Table (Count by 5s)</h6>
-                                <div class="table-list">
-                                    <span>5×1=5</span>
-                                    <span>5×2=10</span>
-                                    <span>5×3=15</span>
-                                    <span>5×4=20</span>
-                                    <span>5×5=25</span>
-                                </div>
-                                <p class="tip">💡 Always ends in 0 or 5!</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="card-body">
+                    <p class="card-text">Learn division as sharing and understand the relationship between multiplication and division.</p>
+                    <ul class="tutorial-topics">
+                        <li>Division as sharing</li>
+                        <li>Division facts from multiplication</li>
+                        <li>Fact families</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('multiply_divide', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
                 </div>
-
-                <!-- Practice Problems for Multiplication -->
-                <div class="tutorial-section">
-                    <h5>✏️ Practice What You Learned!</h5>
-                    <p>Try these multiplication problems:</p>
-                    
-                    <!-- Problem 1 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 1</span>
-                            <span class="problem-difficulty">Easy</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 6 × 4?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="mult-q1" placeholder="Your answer">
-                                <button class="btn btn-success check-btn" onclick="checkAnswer('mult-q1', 24, 'mult-feedback-1')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="mult-feedback-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Problem 2 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 2</span>
-                            <span class="problem-difficulty">Medium</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 8 × 7?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="mult-q2" placeholder="Your answer">
-                                <button class="btn btn-success check-btn" onclick="checkAnswer('mult-q2', 56, 'mult-feedback-2')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="mult-feedback-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="practice-prompt">
-                    <p>Ready for more practice?</p>
-                    <a href="{{ url_for('main.practice') }}" class="btn btn-success">Start Full Practice</a>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
-</div>
 
-<!-- Division Tutorial -->
-<div class="row mb-4" id="division-tutorial">
-    <div class="col-12">
-        <div class="card tutorial-card">
-            <div class="card-header bg-warning text-dark">
-                <h4>➗ Division Tutorial - Step by Step</h4>
-            </div>
-            <div class="card-body">
-                <div class="tutorial-section">
-                    <h5>🎯 Lesson 1: Division as Sharing</h5>
-                    <div class="interactive-example">
-                        <p><strong>12 ÷ 3</strong> means "Share 12 among 3 groups"</p>
-                        <div class="example-visual">
-                            <div class="share-group">
-                                <p>Group 1:</p>
-                                <div>🎁🎁🎁🎁</div>
-                            </div>
-                            <div class="share-group">
-                                <p>Group 2:</p>
-                                <div>🎁🎁🎁🎁</div>
-                            </div>
-                            <div class="share-group">
-                                <p>Group 3:</p>
-                                <div>🎁🎁🎁🎁</div>
-                            </div>
-                        </div>
-                        <p class="text-center mt-3"><strong>Each group gets 4</strong></p>
-                    </div>
+    <!-- Equations Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_equations') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-info text-white text-center">
+                    <div class="tutorial-icon-large">📐</div>
+                    <h4 class="mb-0">Simple Equations</h4>
                 </div>
-
-                <div class="tutorial-section">
-                    <h5>📝 Lesson 2: Division Facts from Multiplication</h5>
-                    <div class="fact-family-card">
-                        <h6>Fact Family: 3, 4, 12</h6>
-                        <div class="facts">
-                            <span>3 × 4 = 12</span>
-                            <span>4 × 3 = 12</span>
-                            <span>12 ÷ 3 = 4</span>
-                            <span>12 ÷ 4 = 3</span>
-                        </div>
-                        <p class="tip">💡 If you know multiplication, you know division!</p>
-                    </div>
+                <div class="card-body">
+                    <p class="card-text">Understand equations as balanced scales and learn to solve for unknown variables step-by-step.</p>
+                    <ul class="tutorial-topics">
+                        <li>What is an equation?</li>
+                        <li>Balance scale concept</li>
+                        <li>Solving step by step</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('linear_equations', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
                 </div>
-
-                <!-- Practice Problems for Division -->
-                <div class="tutorial-section">
-                    <h5>✏️ Practice What You Learned!</h5>
-                    <p>Try these division problems:</p>
-                    
-                    <!-- Problem 1 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 1</span>
-                            <span class="problem-difficulty">Easy</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 20 ÷ 4?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="div-q1" placeholder="Your answer">
-                                <button class="btn btn-warning check-btn" onclick="checkAnswer('div-q1', 5, 'div-feedback-1')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="div-feedback-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Problem 2 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 2</span>
-                            <span class="problem-difficulty">Medium</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 48 ÷ 6?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="div-q2" placeholder="Your answer">
-                                <button class="btn btn-warning check-btn" onclick="checkAnswer('div-q2', 8, 'div-feedback-2')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="div-feedback-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="practice-prompt">
-                    <p>Ready for more practice?</p>
-                    <a href="{{ url_for('main.practice') }}" class="btn btn-warning">Start Full Practice</a>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
-</div>
 
-<!-- Equations Tutorial -->
-<div class="row mb-4" id="equations-tutorial">
-    <div class="col-12">
-        <div class="card tutorial-card">
-            <div class="card-header bg-info text-white">
-                <h4>📐 Simple Equations Tutorial - Step by Step</h4>
+    <!-- Overview Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card tutorial-overview-card h-100">
+            <div class="card-header bg-secondary text-white text-center">
+                <div class="tutorial-icon-large">📊</div>
+                <h4 class="mb-0">Your Progress</h4>
             </div>
             <div class="card-body">
-                <div class="tutorial-section">
-                    <h5>🎯 Lesson 1: What is an Equation?</h5>
-                    <p>An equation is like a <strong>balance scale</strong> - both sides must be equal!</p>
-                    <div class="balance-visual">
-                        <div class="scale">
-                            <div class="scale-side">
-                                <p>x + 3</p>
-                            </div>
-                            <div class="scale-center">⚖️</div>
-                            <div class="scale-side">
-                                <p>7</p>
+                <p class="card-text">Track your learning journey across all math concepts.</p>
+                <div class="progress-summary">
+                    <div class="progress-item">
+                        <span>Addition & Subtraction</span>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-primary" role="progressbar" 
+                                 style="width: {{ ((mastery.get('add_subtract', 0) * 100) if mastery else 0)|round }}%">
+                                {{ ((mastery.get('add_subtract', 0) * 100) if mastery else 0)|round }}%
                             </div>
                         </div>
-                        <p class="text-center mt-3">What number makes both sides equal?</p>
                     </div>
-                </div>
-
-                <div class="tutorial-section">
-                    <h5>📝 Lesson 2: Solving Step by Step</h5>
-                    <div class="solve-steps">
-                        <div class="solve-step">
-                            <span class="step-label">Problem:</span>
-                            <span class="equation">x + 5 = 12</span>
+                    <div class="progress-item mt-3">
+                        <span>Multiplication & Division</span>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success" role="progressbar" 
+                                 style="width: {{ ((mastery.get('multiply_divide', 0) * 100) if mastery else 0)|round }}%">
+                                {{ ((mastery.get('multiply_divide', 0) * 100) if mastery else 0)|round }}%
+                            </div>
                         </div>
-                        <div class="solve-step">
-                            <span class="step-label">Step 1:</span>
-                            <span class="equation">Subtract 5 from both sides</span>
-                        </div>
-                        <div class="solve-step">
-                            <span class="step-label">Step 2:</span>
-                            <span class="equation">x + 5 − 5 = 12 − 5</span>
-                        </div>
-                        <div class="solve-step">
-                            <span class="step-label">Step 3:</span>
-                            <span class="equation">x = 7</span>
-                        </div>
-                        <div class="solve-step highlight">
-                            <span class="step-label">Check:</span>
-                            <span class="equation">7 + 5 = 12 ✓</span>
+                    </div>
+                    <div class="progress-item mt-3">
+                        <span>Equations</span>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-info" role="progressbar" 
+                                 style="width: {{ ((mastery.get('linear_equations', 0) * 100) if mastery else 0)|round }}%">
+                                {{ ((mastery.get('linear_equations', 0) * 100) if mastery else 0)|round }}%
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Practice Problems for Equations -->
-                <div class="tutorial-section">
-                    <h5>✏️ Practice What You Learned!</h5>
-                    <p>Try these equation problems:</p>
-                    
-                    <!-- Problem 1 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 1</span>
-                            <span class="problem-difficulty">Easy</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>Solve for x: x + 6 = 14</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="eq-q1" placeholder="Your answer">
-                                <button class="btn btn-info check-btn" onclick="checkAnswer('eq-q1', 8, 'eq-feedback-1')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="eq-feedback-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Problem 2 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 2</span>
-                            <span class="problem-difficulty">Medium</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>Solve for x: 3x = 21</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="eq-q2" placeholder="Your answer">
-                                <button class="btn btn-info check-btn" onclick="checkAnswer('eq-q2', 7, 'eq-feedback-2')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="eq-feedback-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="practice-prompt">
-                    <p>Ready for more practice?</p>
-                    <a href="{{ url_for('main.practice') }}" class="btn btn-info">Start Full Practice</a>
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('main.practice') }}" class="btn btn-primary">Continue Practicing</a>
                 </div>
             </div>
         </div>
@@ -595,906 +202,86 @@
 </div>
 
 <style>
-/* Tutorial Navigation Grid */
-.tutorial-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-}
-
-.tutorial-nav-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 12px;
+.tutorial-card-link {
     text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-    position: relative;
+    color: inherit;
 }
 
-.tutorial-nav-btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
-    color: white;
+.tutorial-landing-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-.tutorial-icon {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
+.tutorial-landing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
 }
 
-.tutorial-nav-btn .badge {
+.tutorial-overview-card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.tutorial-icon-large {
+    font-size: 4rem;
+    margin: 10px 0;
+}
+
+.tutorial-topics {
+    list-style: none;
+    padding-left: 0;
+    margin: 20px 0;
+}
+
+.tutorial-topics li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.tutorial-topics li:before {
+    content: "✓ ";
+    color: #28a745;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.mastery-badge {
     position: absolute;
     top: 10px;
     right: 10px;
-}
-
-/* Tutorial Cards */
-.tutorial-card {
-    margin-bottom: 30px;
-}
-
-.tutorial-section {
-    margin-bottom: 30px;
-    padding: 20px;
-    background: #f8f9fa;
-    border-radius: 12px;
-}
-
-/* Interactive Examples */
-.interactive-example {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
-}
-
-.example-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin: 20px 0;
-}
-
-.number-circles {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.circle {
-    font-size: 2rem;
-}
-
-.circle.crossed {
-    text-decoration: line-through;
-    opacity: 0.5;
-}
-
-.plus-sign, .minus-sign, .equals-sign {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #667eea;
-}
-
-/* Step Guide */
-.step-guide {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.step {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-}
-
-.step-num {
-    min-width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    flex-shrink: 0;
-}
-
-.step-content {
-    flex: 1;
-}
-
-.example-box {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    border-left: 4px solid #667eea;
-    margin-top: 10px;
-}
-
-/* Technique Cards */
-.technique-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    height: 100%;
-}
-
-.math-pre {
-    background: #f8f9fa;
-    padding: 15px;
-    border-radius: 8px;
-    font-family: 'Courier New', monospace;
-    font-size: 1.2rem;
-    text-align: center;
-}
-
-.tutorial-steps {
-    margin-left: 20px;
-}
-
-.tutorial-steps li {
-    margin-bottom: 8px;
-}
-
-/* Times Tables */
-.times-table-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.table-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.table-list span {
-    background: #f8f9fa;
-    padding: 8px;
-    border-radius: 6px;
-    font-weight: 600;
-}
-
-.tip {
-    color: #667eea;
-    font-style: italic;
-    margin-top: 10px;
-}
-
-/* Sharing Visual */
-.share-group {
-    text-align: center;
-    padding: 15px;
-    background: white;
-    border-radius: 12px;
-    margin: 10px;
-}
-
-/* Fact Family */
-.fact-family-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.facts {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.facts span {
-    background: #f8f9fa;
-    padding: 12px;
-    border-radius: 8px;
-    text-align: center;
-    font-weight: 600;
-}
-
-/* Balance Visual */
-.balance-visual {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
-}
-
-.scale {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-}
-
-.scale-side {
-    background: #f8f9fa;
-    padding: 20px 30px;
-    border-radius: 12px;
-    font-size: 1.5rem;
-    font-weight: bold;
-}
-
-.scale-center {
-    font-size: 3rem;
-}
-
-/* Solve Steps */
-.solve-steps {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.solve-step {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    margin: 10px 0;
-    background: #f8f9fa;
-    border-radius: 8px;
-}
-
-.solve-step.highlight {
-    background: #d4edda;
-    border: 2px solid #28a745;
-}
-
-.step-label {
-    font-weight: 600;
-    color: #667eea;
-}
-
-.equation {
-    font-family: 'Courier New', monospace;
-    font-size: 1.1rem;
-}
-
-/* Practice Problem Styles */
-.practice-problem {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.practice-problem:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-.problem-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f0f0f0;
-}
-
-.problem-badge {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 600;
     font-size: 0.9rem;
 }
 
-.problem-difficulty {
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    background: #e3f2fd;
-    color: #1976d2;
-}
-
-.problem-content h6 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: #333;
-}
-
-.answer-input-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.practice-input {
-    flex: 1;
-    max-width: 200px;
-    font-size: 1.1rem;
-    padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    transition: border-color 0.2s;
-}
-
-.practice-input:focus {
-    border-color: #667eea;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-}
-
-.check-btn {
-    padding: 10px 25px;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: transform 0.2s;
-}
-
-.check-btn:hover {
-    transform: scale(1.05);
-}
-
-.feedback-area {
-    min-height: 40px;
-    margin-top: 10px;
-    padding: 12px;
-    border-radius: 8px;
-    font-weight: 600;
-    display: none;
-    animation: slideIn 0.3s ease-out;
-}
-
-.feedback-area.show {
-    display: block;
-}
-
-.feedback-correct {
-    background: #d4edda;
-    border: 2px solid #28a745;
-    color: #155724;
-}
-
-.feedback-incorrect {
-    background: #f8d7da;
-    border: 2px solid #dc3545;
-    color: #721c24;
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Tutorial Navigation Grid */
-.tutorial-nav-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-}
-
-.tutorial-nav-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 12px;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-    position: relative;
-}
-
-.tutorial-nav-btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
-    color: white;
-}
-
-.tutorial-icon {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-}
-
-.tutorial-nav-btn .badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-}
-
-/* Tutorial Cards */
-.tutorial-card {
-    margin-bottom: 30px;
-}
-
-.tutorial-section {
-    margin-bottom: 30px;
-    padding: 20px;
+.card-footer {
     background: #f8f9fa;
-    border-radius: 12px;
+    border-top: 2px solid #dee2e6;
 }
 
-/* Interactive Examples */
-.interactive-example {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
-}
-
-.example-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin: 20px 0;
-}
-
-.number-circles {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.circle {
-    font-size: 2rem;
-}
-
-.circle.crossed {
-    text-decoration: line-through;
-    opacity: 0.5;
-}
-
-.plus-sign, .minus-sign, .equals-sign {
-    font-size: 2rem;
-    font-weight: bold;
+.btn-text {
     color: #667eea;
+    font-weight: 600;
+    font-size: 1.1rem;
 }
 
-/* Step Guide */
-.step-guide {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+.tutorial-landing-card:hover .btn-text {
+    color: #764ba2;
 }
 
-.step {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
+.progress-summary {
+    padding: 15px 0;
 }
 
-.step-num {
-    min-width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    flex-shrink: 0;
-}
-
-.step-content {
-    flex: 1;
-}
-
-.example-box {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    border-left: 4px solid #667eea;
-    margin-top: 10px;
-}
-
-/* Technique Cards */
-.technique-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    height: 100%;
-}
-
-.math-pre {
-    background: #f8f9fa;
-    padding: 15px;
-    border-radius: 8px;
-    font-family: 'Courier New', monospace;
-    font-size: 1.2rem;
-    text-align: center;
-}
-
-.tutorial-steps {
-    margin-left: 20px;
-}
-
-.tutorial-steps li {
+.progress-item span {
+    font-weight: 600;
+    display: block;
     margin-bottom: 8px;
 }
 
-/* Times Tables */
-.times-table-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.table-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.table-list span {
-    background: #f8f9fa;
-    padding: 8px;
-    border-radius: 6px;
-    font-weight: 600;
-}
-
-.tip {
-    color: #667eea;
-    font-style: italic;
-    margin-top: 10px;
-}
-
-/* Sharing Visual */
-.share-group {
-    text-align: center;
-    padding: 15px;
-    background: white;
-    border-radius: 12px;
-    margin: 10px;
-}
-
-/* Fact Family */
-.fact-family-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.facts {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.facts span {
-    background: #f8f9fa;
-    padding: 12px;
-    border-radius: 8px;
-    text-align: center;
-    font-weight: 600;
-}
-
-/* Balance Visual */
-.balance-visual {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
-}
-
-.scale {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 30px;
-}
-
-.scale-side {
-    background: #f8f9fa;
-    padding: 20px 30px;
-    border-radius: 12px;
-    font-size: 1.5rem;
-    font-weight: bold;
-}
-
-.scale-center {
-    font-size: 3rem;
-}
-
-/* Solve Steps */
-.solve-steps {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.solve-step {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    margin: 10px 0;
-    background: #f8f9fa;
-    border-radius: 8px;
-}
-
-.solve-step.highlight {
-    background: #d4edda;
-    border: 2px solid #28a745;
-}
-
-.step-label {
-    font-weight: 600;
-    color: #667eea;
-}
-
-.equation {
-    font-family: 'Courier New', monospace;
-    font-size: 1.1rem;
-}
-
-/* Practice Problem Styles */
-.practice-problem {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.practice-problem:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-.problem-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f0f0f0;
-}
-
-.problem-badge {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-
-.problem-difficulty {
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    background: #e3f2fd;
-    color: #1976d2;
-}
-
-.problem-content h6 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: #333;
-}
-
-.answer-input-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.practice-input {
-    flex: 1;
-    max-width: 200px;
-    font-size: 1.1rem;
-    padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    transition: border-color 0.2s;
-}
-
-.practice-input:focus {
-    border-color: #667eea;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-}
-
-.check-btn {
-    padding: 10px 25px;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: transform 0.2s;
-}
-
-.check-btn:hover {
-    transform: scale(1.05);
-}
-
-.feedback-area {
-    min-height: 40px;
-    margin-top: 10px;
-    padding: 12px;
-    border-radius: 8px;
-    font-weight: 600;
-    display: none;
-    animation: slideIn 0.3s ease-out;
-}
-
-.feedback-area.show {
-    display: block;
-}
-
-.feedback-correct {
-    background: #d4edda;
-    border: 2px solid #28a745;
-    color: #155724;
-}
-
-.feedback-incorrect {
-    background: #f8d7da;
-    border: 2px solid #dc3545;
-    color: #721c24;
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-    .tutorial-nav-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .tutorial-icon-large {
+        font-size: 3rem;
     }
-    
-    .example-visual {
-        flex-direction: column;
-    }
-    
-    .facts {
-        grid-template-columns: 1fr;
-    }
-    
-    .answer-input-group {
-        flex-direction: column;
-    }
-    
-    .practice-input {
-        max-width: 100%;
-    }
-}
-
-/* Smooth Scrolling */
-html {
-    scroll-behavior: smooth;
 }
 </style>
-
-<script>
-// Smooth scroll to tutorial sections
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            window.scrollTo({
-                top: target.offsetTop - 80,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// Function to check answer with instant feedback
-function checkAnswer(inputId, correctAnswer, feedbackId) {
-    const input = document.getElementById(inputId);
-    const feedback = document.getElementById(feedbackId);
-    const userAnswer = parseInt(input.value);
-    
-    if (!input.value || isNaN(userAnswer)) {
-        feedback.className = 'feedback-area feedback-incorrect show';
-        feedback.innerHTML = '⚠️ Please enter a number!';
-        return;
-    }
-    
-    if (userAnswer === correctAnswer) {
-        feedback.className = 'feedback-area feedback-correct show';
-        feedback.innerHTML = '🎉 Correct! Great job! You got it right!';
-        
-        // Add celebration effect
-        confetti(input);
-    } else {
-        feedback.className = 'feedback-area feedback-incorrect show';
-        feedback.innerHTML = `❌ Not quite. The correct answer is ${correctAnswer}. Try again!`;
-    }
-}
-
-// Simple confetti effect for correct answers
-function confetti(element) {
-    const rect = element.getBoundingClientRect();
-    for (let i = 0; i < 15; i++) {
-        const particle = document.createElement('div');
-        particle.style.position = 'fixed';
-        particle.style.left = rect.left + rect.width / 2 + 'px';
-        particle.style.top = rect.top + 'px';
-        particle.style.width = '8px';
-        particle.style.height = '8px';
-        particle.style.borderRadius = '50%';
-        particle.style.background = ['#667eea', '#764ba2', '#28a745', '#ffc107', '#dc3545'][Math.floor(Math.random() * 5)];
-        particle.style.pointerEvents = 'none';
-        particle.style.zIndex = '9999';
-        document.body.appendChild(particle);
-        
-        const angle = (Math.random() * 360) * Math.PI / 180;
-        const velocity = 100 + Math.random() * 100;
-        const vx = Math.cos(angle) * velocity;
-        const vy = Math.sin(angle) * velocity - 200;
-        
-        let x = rect.left + rect.width / 2;
-        let y = rect.top;
-        let gravity = 500;
-        let startTime = Date.now();
-        
-        function animate() {
-            const elapsed = (Date.now() - startTime) / 1000;
-            x += vx * elapsed;
-            y += (vy * elapsed + 0.5 * gravity * elapsed * elapsed);
-            
-            particle.style.left = x + 'px';
-            particle.style.top = y + 'px';
-            particle.style.opacity = Math.max(0, 1 - elapsed * 2);
-            
-            if (elapsed < 1) {
-                requestAnimationFrame(animate);
-            } else {
-                particle.remove();
-            }
-            
-            startTime = Date.now();
-        }
-        
-        animate();
-    }
-}
-
-// Allow Enter key to submit answer
-document.addEventListener('DOMContentLoaded', function() {
-    const inputs = document.querySelectorAll('.practice-input');
-    inputs.forEach(input => {
-        input.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                const checkBtn = this.nextElementSibling;
-                if (checkBtn) checkBtn.click();
-            }
-        });
-    });
-});
-</script>
-
 {% endblock %}
