@@ -128,10 +128,11 @@ def practice(concepts=None):
         # Get student's current mastery and attempt counts
         mastery = get_student_mastery(student_id)
         attempt_counts = get_student_attempt_counts(student_id)
-        
+        #print(mastery.items())
         # Get all items
+        
         if concepts!=None:
-            con = [con for con, prob in mastery.items()]#input Sanitation
+            con = [con for con, prob in mastery.items()]
             if not concepts in con:
                 flash('No practice items available. Please contact administrator.', 'error')
                 return redirect(url_for('main.dashboard'))
@@ -145,11 +146,8 @@ def practice(concepts=None):
         # Use last_item_id from session to avoid repeats
         
         last_item_id = session.get("last_item_id")
-        #all_attempts= session_obj.query(Attempt).select(item_id).filter_by(student_id=student_id).order_by(Attempt.ts.desc()).fetch(10).all()
         
         print(f"DEBUG Practice: last_item_id: {last_item_id}")
-        #print(all_attempts)
-        #queue.append(last_item_id)
         next_item = choose_next_item(items, mastery, last_item_id=last_item_id, attempt_counts=attempt_counts, student_id=student_id)
         
         # Store the chosen item so we don’t serve it again immediately
@@ -162,7 +160,6 @@ def practice(concepts=None):
             else:
                 session["last_item_id"] = last_item_id+[next_item.id]
 			
-            #session["last_item_id"] = last_item_id+[next_item.id]
         
         # Check if ready to advance
         mastery_summary = get_mastery_summary(mastery)
@@ -206,7 +203,7 @@ def submit_answer(con=None):
         item = session_obj.query(Item).filter_by(id=item_id).first()
         if not item:
             flash('Invalid problem', 'error')
-            if concepts[0]==None:
+            if con2==None:
                 return redirect(url_for('main.practice'))
             return redirect(url_for('main.practice')+str(con2))
         
@@ -296,13 +293,13 @@ def submit_answer(con=None):
             if hints_used > 0:
                 encouragement = feedback_generator.get_encouragement_feedback('hint_used')
                 flash(encouragement, 'info')     
-        if concepts[0]==None:
+        if con2==None:
             return redirect(url_for('main.practice'))
         return redirect(url_for('main.practice')+str(con2))
         
     except (ValueError, TypeError) as e:
         flash('Invalid submission', 'error')
-        if concepts[0]==None:
+        if con2==None:
             return redirect(url_for('main.practice'))
         return redirect(url_for('main.practice')+str(con2))
     finally:
