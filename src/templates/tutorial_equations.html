@@ -1,0 +1,581 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-12">
+        <a href="{{ url_for('main.tutorials') }}" class="btn btn-outline-light">
+            ← Back to All Tutorials
+        </a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card tutorial-card">
+            <div class="card-header bg-info text-white">
+                <h4>📐 Simple Equations Tutorial - Step by Step</h4>
+            </div>
+            <div class="card-body">
+                <div class="tutorial-section">
+                    <h5>🎯 Lesson 1: What is an Equation?</h5>
+                    <p>An equation is like a <strong>balance scale</strong> - both sides must be equal!</p>
+                    <div class="balance-visual">
+                        <div class="scale">
+                            <div class="scale-side">
+                                <p>x + 3</p>
+                            </div>
+                            <div class="scale-center">⚖️</div>
+                            <div class="scale-side">
+                                <p>7</p>
+                            </div>
+                        </div>
+                        <p class="text-center mt-3">What number makes both sides equal?</p>
+                        <p class="text-center"><strong>If x = 4, then 4 + 3 = 7 ✓</strong></p>
+                    </div>
+                </div>
+
+                <div class="tutorial-section">
+                    <h5>📝 Lesson 2: Solving Simple Addition Equations</h5>
+                    <div class="solve-steps">
+                        <div class="solve-step">
+                            <span class="step-label">Problem:</span>
+                            <span class="equation">x + 5 = 12</span>
+                        </div>
+                        <div class="solve-step">
+                            <span class="step-label">Question:</span>
+                            <span class="equation">What number plus 5 equals 12?</span>
+                        </div>
+                        <div class="solve-step">
+                            <span class="step-label">Strategy:</span>
+                            <span class="equation">Subtract 5 from both sides</span>
+                        </div>
+                        <div class="solve-step">
+                            <span class="step-label">Work:</span>
+                            <span class="equation">x + 5 - 5 = 12 - 5</span>
+                        </div>
+                        <div class="solve-step">
+                            <span class="step-label">Simplify:</span>
+                            <span class="equation">x = 7</span>
+                        </div>
+                        <div class="solve-step highlight">
+                            <span class="step-label">Check:</span>
+                            <span class="equation">7 + 5 = 12 ✓ Correct!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-section">
+                    <h5>🚀 Lesson 3: Solving Multiplication Equations</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="equation-card">
+                                <h6>Example 1: Simple</h6>
+                                <div class="solve-steps">
+                                    <div class="solve-step-small">
+                                        <span class="step-label-sm">Problem:</span>
+                                        <span class="equation-sm">3x = 15</span>
+                                    </div>
+                                    <div class="solve-step-small">
+                                        <span class="step-label-sm">Question:</span>
+                                        <span class="equation-sm">3 times what equals 15?</span>
+                                    </div>
+                                    <div class="solve-step-small">
+                                        <span class="step-label-sm">Strategy:</span>
+                                        <span class="equation-sm">Divide both sides by 3</span>
+                                    </div>
+                                    <div class="solve-step-small">
+                                        <span class="step-label-sm">Work:</span>
+                                        <span class="equation-sm">3x ÷ 3 = 15 ÷ 3</span>
+                                    </div>
+                                    <div class="solve-step-small highlight">
+                                        <span class="step-label-sm">Answer:</span>
+                                        <span class="equation-sm">x = 5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="equation-card">
+                                <h6>Example 2: With Subtraction</h6>
+                                <div class="solve-steps">
+                                    <div class="solve-step-small">
+                                        <span class="step-label-sm">Problem:</span>
+                                        <span class="equation-sm">x - 4 = 9</span>
+                                    </div>
+                                    <div class="solve-step-small">
+                                        <span class="step-label-sm">Question:</span>
+                                        <span class="equation-sm">What minus 4 equals 9?</span>
+                                    </div>
+                                    <div class="solve-step-small">
+                                        <span class="step-label-sm">Strategy:</span>
+                                        <span class="equation-sm">Add 4 to both sides</span>
+                                    </div>
+                                    <div class="solve-step-small">
+                                        <span class="step-label-sm">Work:</span>
+                                        <span class="equation-sm">x - 4 + 4 = 9 + 4</span>
+                                    </div>
+                                    <div class="solve-step-small highlight">
+                                        <span class="step-label-sm">Answer:</span>
+                                        <span class="equation-sm">x = 13</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-section">
+                    <h5>💡 Key Rules to Remember</h5>
+                    <div class="rules-grid">
+                        <div class="rule-card">
+                            <div class="rule-icon">➕➖</div>
+                            <h6>Opposite Operations</h6>
+                            <p>To undo addition, use subtraction<br>To undo subtraction, use addition</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-icon">✖️➗</div>
+                            <h6>Inverse Operations</h6>
+                            <p>To undo multiplication, use division<br>To undo division, use multiplication</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-icon">⚖️</div>
+                            <h6>Balance Rule</h6>
+                            <p>Whatever you do to one side,<br>do the same to the other side!</p>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-icon">✓</div>
+                            <h6>Always Check</h6>
+                            <p>Plug your answer back in<br>to make sure it works!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practice Problems for Equations -->
+                <div class="tutorial-section">
+                    <h5>✏️ Practice What You Learned!</h5>
+                    <p>Try these equation problems:</p>
+                    
+                    <!-- Problem 1 -->
+                    <div class="practice-problem">
+                        <div class="problem-header">
+                            <span class="problem-badge">Problem 1</span>
+                            <span class="problem-difficulty">Easy</span>
+                        </div>
+                        <div class="problem-content">
+                            <h6>Solve for x: x + 6 = 14</h6>
+                            <p class="small text-muted">Hint: Subtract 6 from both sides</p>
+                            <div class="answer-input-group">
+                                <input type="number" class="form-control practice-input" id="eq-q1" placeholder="Your answer">
+                                <button class="btn btn-info check-btn" onclick="checkAnswer('eq-q1', 8, 'eq-feedback-1')">Check</button>
+                            </div>
+                            <div class="feedback-area" id="eq-feedback-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Problem 2 -->
+                    <div class="practice-problem">
+                        <div class="problem-header">
+                            <span class="problem-badge">Problem 2</span>
+                            <span class="problem-difficulty">Medium</span>
+                        </div>
+                        <div class="problem-content">
+                            <h6>Solve for x: 3x = 21</h6>
+                            <p class="small text-muted">Hint: Divide both sides by 3</p>
+                            <div class="answer-input-group">
+                                <input type="number" class="form-control practice-input" id="eq-q2" placeholder="Your answer">
+                                <button class="btn btn-info check-btn" onclick="checkAnswer('eq-q2', 7, 'eq-feedback-2')">Check</button>
+                            </div>
+                            <div class="feedback-area" id="eq-feedback-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-prompt">
+                    <p>Ready for more practice?</p>
+                    <a href="{{ url_for('main.practice') }}" class="btn btn-info">Start Full Practice</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.tutorial-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+.balance-visual {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.scale {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.scale-side {
+    background: #e3f2fd;
+    padding: 20px 30px;
+    border-radius: 12px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 3px solid #17a2b8;
+}
+
+.scale-center {
+    font-size: 3rem;
+}
+
+.solve-steps {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.solve-step {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin: 10px 0;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.solve-step.highlight {
+    background: #d1ecf1;
+    border: 2px solid #17a2b8;
+}
+
+.step-label {
+    font-weight: 600;
+    color: #17a2b8;
+    min-width: 100px;
+}
+
+.equation {
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    flex: 1;
+    text-align: right;
+}
+
+.equation-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.solve-step-small {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    margin: 8px 0;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.solve-step-small.highlight {
+    background: #d1ecf1;
+    border: 2px solid #17a2b8;
+}
+
+.step-label-sm {
+    font-weight: 600;
+    color: #17a2b8;
+    font-size: 0.9rem;
+    min-width: 80px;
+}
+
+.equation-sm {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    flex: 1;
+    text-align: right;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.rule-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid #17a2b8;
+}
+
+.rule-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.rule-card h6 {
+    color: #17a2b8;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.rule-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.practice-problem {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.practice-problem:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.problem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.problem-badge {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.problem-difficulty {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.problem-content h6 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.answer-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.practice-input {
+    flex: 1;
+    max-width: 200px;
+    font-size: 1.1rem;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.practice-input:focus {
+    border-color: #17a2b8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.1);
+}
+
+.check-btn {
+    padding: 10px 25px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.check-btn:hover {
+    transform: scale(1.05);
+}
+
+.feedback-area {
+    min-height: 40px;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: none;
+    animation: slideIn 0.3s ease-out;
+}
+
+.feedback-area.show {
+    display: block;
+}
+
+.feedback-correct {
+    background: #d4edda;
+    border: 2px solid #28a745;
+    color: #155724;
+}
+
+.feedback-incorrect {
+    background: #f8d7da;
+    border: 2px solid #dc3545;
+    color: #721c24;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.practice-prompt {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    border-radius: 12px;
+    color: white;
+}
+
+.practice-prompt p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .answer-input-group {
+        flex-direction: column;
+    }
+    
+    .practice-input {
+        max-width: 100%;
+    }
+    
+    .scale {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .solve-step {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .equation {
+        text-align: center;
+    }
+    
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+function checkAnswer(inputId, correctAnswer, feedbackId) {
+    const input = document.getElementById(inputId);
+    const feedback = document.getElementById(feedbackId);
+    const userAnswer = parseInt(input.value);
+    
+    if (!input.value || isNaN(userAnswer)) {
+        feedback.className = 'feedback-area feedback-incorrect show';
+        feedback.innerHTML = '⚠️ Please enter a number!';
+        return;
+    }
+    
+    if (userAnswer === correctAnswer) {
+        feedback.className = 'feedback-area feedback-correct show';
+        feedback.innerHTML = '🎉 Correct! Great job! You got it right!';
+        confetti(input);
+    } else {
+        feedback.className = 'feedback-area feedback-incorrect show';
+        feedback.innerHTML = `❌ Not quite. The correct answer is ${correctAnswer}. Try again!`;
+    }
+}
+
+function confetti(element) {
+    const rect = element.getBoundingClientRect();
+    for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'fixed';
+        particle.style.left = rect.left + rect.width / 2 + 'px';
+        particle.style.top = rect.top + 'px';
+        particle.style.width = '8px';
+        particle.style.height = '8px';
+        particle.style.borderRadius = '50%';
+        particle.style.background = ['#17a2b8', '#138496', '#28a745', '#ffc107', '#667eea'][Math.floor(Math.random() * 5)];
+        particle.style.pointerEvents = 'none';
+        particle.style.zIndex = '9999';
+        document.body.appendChild(particle);
+        
+        const angle = (Math.random() * 360) * Math.PI / 180;
+        const velocity = 100 + Math.random() * 100;
+        const vx = Math.cos(angle) * velocity;
+        const vy = Math.sin(angle) * velocity - 200;
+        
+        let x = rect.left + rect.width / 2;
+        let y = rect.top;
+        let gravity = 500;
+        let startTime = Date.now();
+        
+        function animate() {
+            const elapsed = (Date.now() - startTime) / 1000;
+            x += vx * elapsed;
+            y += (vy * elapsed + 0.5 * gravity * elapsed * elapsed);
+            
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.opacity = Math.max(0, 1 - elapsed * 2);
+            
+            if (elapsed < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                particle.remove();
+            }
+            
+            startTime = Date.now();
+        }
+        
+        animate();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('.practice-input');
+    inputs.forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const checkBtn = this.nextElementSibling;
+                if (checkBtn) checkBtn.click();
+            }
+        });
+    });
+});
+</script>
+
+{% endblock %}

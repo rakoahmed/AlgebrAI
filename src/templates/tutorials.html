@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-white">📖 Interactive Tutorials</h2>
+        <p class="text-white">Choose a math concept to learn step-by-step with guided lessons and practice problems</p>
+    </div>
+</div>
+
+<!-- Tutorial Cards Grid -->
+<div class="row mt-4">
+    <!-- Addition Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_addition') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-primary text-white text-center">
+                    <div class="tutorial-icon-large">➕</div>
+                    <h4 class="mb-0">Addition</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Learn how to add numbers together, from simple single digits to complex multi-digit problems with carrying.</p>
+                    <ul class="tutorial-topics">
+                        <li>Understanding addition basics</li>
+                        <li>Single-digit addition</li>
+                        <li>Multi-digit addition with carrying</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('add_subtract', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Subtraction Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_subtraction') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-danger text-white text-center">
+                    <div class="tutorial-icon-large">➖</div>
+                    <h4 class="mb-0">Subtraction</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Master the art of taking away and finding differences between numbers, including borrowing techniques.</p>
+                    <ul class="tutorial-topics">
+                        <li>Understanding subtraction</li>
+                        <li>Simple subtraction</li>
+                        <li>Borrowing technique</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('add_subtract', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Multiplication Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_multiplication') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-success text-white text-center">
+                    <div class="tutorial-icon-large">✖️</div>
+                    <h4 class="mb-0">Multiplication</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Discover multiplication as repeated addition and learn times tables from 2× through 10×.</p>
+                    <ul class="tutorial-topics">
+                        <li>Multiplication as repeated addition</li>
+                        <li>Times tables (2×, 5×, 10×)</li>
+                        <li>Multiplication strategies</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('multiply_divide', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Division Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_division') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-warning text-dark text-center">
+                    <div class="tutorial-icon-large">➗</div>
+                    <h4 class="mb-0">Division</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Learn division as sharing and understand the relationship between multiplication and division.</p>
+                    <ul class="tutorial-topics">
+                        <li>Division as sharing</li>
+                        <li>Division facts from multiplication</li>
+                        <li>Fact families</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('multiply_divide', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Equations Tutorial Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <a href="{{ url_for('main.tutorial_equations') }}" class="tutorial-card-link">
+            <div class="card tutorial-landing-card h-100">
+                <div class="card-header bg-info text-white text-center">
+                    <div class="tutorial-icon-large">📐</div>
+                    <h4 class="mb-0">Simple Equations</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Understand equations as balanced scales and learn to solve for unknown variables step-by-step.</p>
+                    <ul class="tutorial-topics">
+                        <li>What is an equation?</li>
+                        <li>Balance scale concept</li>
+                        <li>Solving step by step</li>
+                        <li>Practice problems</li>
+                    </ul>
+                    {% if mastery and mastery.get('linear_equations', 0) >= 0.8 %}
+                    <span class="badge bg-success mastery-badge">✓ Mastered</span>
+                    {% else %}
+                    <span class="badge bg-warning mastery-badge">In Progress</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-center">
+                    <span class="btn-text">Start Learning →</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Overview Card -->
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card tutorial-overview-card h-100">
+            <div class="card-header bg-secondary text-white text-center">
+                <div class="tutorial-icon-large">📊</div>
+                <h4 class="mb-0">Your Progress</h4>
+            </div>
+            <div class="card-body">
+                <p class="card-text">Track your learning journey across all math concepts.</p>
+                <div class="progress-summary">
+                    <div class="progress-item">
+                        <span>Addition & Subtraction</span>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-primary" role="progressbar" 
+                                 style="width: {{ ((mastery.get('add_subtract', 0) * 100) if mastery else 0)|round }}%">
+                                {{ ((mastery.get('add_subtract', 0) * 100) if mastery else 0)|round }}%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-item mt-3">
+                        <span>Multiplication & Division</span>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success" role="progressbar" 
+                                 style="width: {{ ((mastery.get('multiply_divide', 0) * 100) if mastery else 0)|round }}%">
+                                {{ ((mastery.get('multiply_divide', 0) * 100) if mastery else 0)|round }}%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-item mt-3">
+                        <span>Equations</span>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-info" role="progressbar" 
+                                 style="width: {{ ((mastery.get('linear_equations', 0) * 100) if mastery else 0)|round }}%">
+                                {{ ((mastery.get('linear_equations', 0) * 100) if mastery else 0)|round }}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('main.practice') }}" class="btn btn-primary">Continue Practicing</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.tutorial-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.tutorial-landing-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.tutorial-landing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+.tutorial-overview-card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.tutorial-icon-large {
+    font-size: 4rem;
+    margin: 10px 0;
+}
+
+.tutorial-topics {
+    list-style: none;
+    padding-left: 0;
+    margin: 20px 0;
+}
+
+.tutorial-topics li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.tutorial-topics li:before {
+    content: "✓ ";
+    color: #28a745;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.mastery-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.9rem;
+}
+
+.card-footer {
+    background: #f8f9fa;
+    border-top: 2px solid #dee2e6;
+}
+
+.btn-text {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.tutorial-landing-card:hover .btn-text {
+    color: #764ba2;
+}
+
+.progress-summary {
+    padding: 15px 0;
+}
+
+.progress-item span {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .tutorial-icon-large {
+        font-size: 3rem;
+    }
+}
+</style>
+{% endblock %}
