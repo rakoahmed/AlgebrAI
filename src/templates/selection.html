@@ -20,7 +20,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #084b83 0%, #bbe6e4 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
@@ -112,28 +112,6 @@
             font-weight: 800;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-
-        .logo-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 15px;
-        }
-
-        .hero-logo {
-            height: 80px;
-            width: auto;
-            background: white;
-            padding: 12px;
-            border-radius: 16px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-            transition: all 0.3s ease;
-            border: 2px solid rgba(255, 255, 255, 0.9);
-        }
-
-        .hero-logo:hover {
-            transform: scale(1.05) translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
         }
 
         .hero-header p {
@@ -576,11 +554,6 @@
                 font-size: 2.5rem;
             }
 
-            .hero-logo {
-                height: 60px;
-                padding: 10px;
-            }
-
             .hero-header p {
                 font-size: 1.1rem;
             }
@@ -628,9 +601,7 @@
             <a href="/adminlogin" class="quick-login-btn admin">Admin</a>
         </div>
         <div class="hero-header">
-            <div class="logo-container">
-                <img src="{{ url_for('static', filename='logo.png') }}" alt="AlgebrAI Logo" class="hero-logo"/>
-            </div>
+            <h1>🧮 AlgebrAI</h1>
             <p>Your Personal AI Math Tutor | Master Grade 6 Algebra at Your Own Pace</p>
             <div class="scroll-indicator">
                 ↓ Scroll to discover how it works ↓
