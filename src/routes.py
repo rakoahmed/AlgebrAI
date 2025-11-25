@@ -6,12 +6,12 @@ import csv
 from datetime import datetime, timedelta
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
 from .models import Student, Item, Attempt
-from .db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery, get_student_attempt_counts, student_exists, create_student, attempt_login, proper_login, get_student_attempted_items
+from .db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery, get_student_attempt_counts, student_exists, create_student, attempt_login, proper_login, is_admin, get_student_attempted_items
 from .auth import login_required, login_student, logout_student, get_current_student_id
 from .policy import choose_next_item, check_advancement, get_mastery_summary
 from .bkt import update_mastery_from_attempt
 from .constants import DEFAULT_INITIAL_MASTERY
-from .services import get_hint_for_item, rewrite_hint_friendly
+from .services import get_hint_for_item, rewrite_hint_friendly, generate_multiple_choice_options
 from .csv_loader import load_items_from_csv
 from .feedback import feedback_generator
 number_of_questions_into_repeat=6
@@ -25,15 +25,16 @@ def inject_user():
         with get_db_session() as db:
             student = db.query(Student).filter_by(id=student_id).first()
             if student:
-                return {'current_username': student.username}
-    return {'current_username': None}
+                return {'current_username': student.username, 'is_admin': student.is_admin}
+    return {'current_username': None,  'is_admin': False}
 
 @main_bp.route('/')
 def index():
     """Home page - redirect to practice or login"""
     if get_current_student_id():
         return redirect(url_for('main.practice'))
-    return redirect(url_for('main.login'))
+    # For logged-out users, start at the selection page to choose role
+    return redirect(url_for('main.selection'))
 
 @main_bp.route('/signup')
 def signup():
@@ -109,12 +110,49 @@ def login():
     
     return render_template('login.html')
 
+@main_bp.route('/selection')
+def selection():
+    return render_template('selection.html')
+
+@main_bp.route('/adminlogin', methods=['GET', 'POST'])
+def adminlogin():
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '').strip()
+        if not username:
+            flash('Please enter a username', 'error')
+            return render_template('adminlogin.html')
+        
+        if not student_exists(username):
+            flash('No such admin exists.', 'error')
+            return render_template('adminlogin.html')
+        
+        if not is_admin(username):
+            flash('This user is not an admin.', 'error')
+            return render_template('adminlogin.html')
+        
+        if not attempt_login(username, password):
+            flash('Password not valid. Please try again', 'error')
+            return render_template('adminlogin.html')
+        
+        # Get admin id from validated username
+        student_id = proper_login(username)
+        login_student(student_id)
+
+        next_page = request.args.get('next')
+        if next_page:
+            return redirect(next_page)
+        return redirect(url_for('main.admin'))
+    return render_template('adminlogin.html')
+
 @main_bp.route('/logout')
 def logout():
     """Logout and redirect to login"""
     logout_student()
     flash('You have been logged out', 'info')
-    return redirect(url_for('main.login'))
+    # After logout, return to role selection
+    return redirect(url_for('main.selection'))
+
 @main_bp.route('/practice')
 @main_bp.route('/practice/<concepts>') 
 @login_required
@@ -167,12 +205,17 @@ def practice(concepts=None):
             concepts2=""
         else:
             concepts2='/'+concepts
+        
+        # Prepare multiple-choice options for the current item
+        options = generate_multiple_choice_options(next_item) if next_item else []
+
         return render_template(
             'practice.html', 
             item=next_item,
             concepts=concepts2, 
             mastery=mastery,
-            mastery_summary=mastery_summary
+            mastery_summary=mastery_summary,
+            options=options
         )
     finally:
         session_obj.close()
@@ -742,3 +785,51 @@ def _export_items_to_csv(session_obj):
                 'hint2': item.hint2 or '',
                 'solution': item.solution or ''
             })
+
+@main_bp.route('/tutorials')
+@login_required
+def tutorials():
+    """Landing page for tutorials"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorials.html', mastery=mastery)
+
+@main_bp.route('/tutorials/addition')
+@login_required
+def tutorial_addition():
+    """Addition tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_addition.html', mastery=mastery)
+
+@main_bp.route('/tutorials/subtraction')
+@login_required
+def tutorial_subtraction():
+    """Subtraction tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_subtraction.html', mastery=mastery)
+
+@main_bp.route('/tutorials/multiplication')
+@login_required
+def tutorial_multiplication():
+    """Multiplication tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_multiplication.html', mastery=mastery)
+
+@main_bp.route('/tutorials/division')
+@login_required
+def tutorial_division():
+    """Division tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_division.html', mastery=mastery)
+
+@main_bp.route('/tutorials/equations')
+@login_required
+def tutorial_equations():
+    """Equations tutorial page"""
+    student_id = get_current_student_id()
+    mastery = get_student_mastery(student_id)
+    return render_template('tutorial_equations.html', mastery=mastery)

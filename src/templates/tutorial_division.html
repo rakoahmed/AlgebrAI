@@ -1,0 +1,600 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-12">
+        <a href="{{ url_for('main.tutorials') }}" class="btn btn-outline-light">
+            ← Back to All Tutorials
+        </a>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card tutorial-card">
+            <div class="card-header bg-warning text-dark">
+                <h4>➗ Division Tutorial - Step by Step</h4>
+            </div>
+            <div class="card-body">
+                <div class="tutorial-section">
+                    <h5>🎯 Lesson 1: Division as Sharing</h5>
+                    <div class="interactive-example">
+                        <p><strong>12 ÷ 3</strong> means "Share 12 among 3 groups"</p>
+                        <div class="example-visual">
+                            <div class="share-group">
+                                <p>Group 1:</p>
+                                <div>🎁🎁🎁🎁</div>
+                            </div>
+                            <div class="share-group">
+                                <p>Group 2:</p>
+                                <div>🎁🎁🎁🎁</div>
+                            </div>
+                            <div class="share-group">
+                                <p>Group 3:</p>
+                                <div>🎁🎁🎁🎁</div>
+                            </div>
+                        </div>
+                        <p class="text-center mt-3"><strong>Each group gets 4</strong></p>
+                        <p class="text-center"><strong>So, 12 ÷ 3 = 4</strong></p>
+                    </div>
+                </div>
+
+                <div class="tutorial-section">
+                    <h5>📝 Lesson 2: Division Facts from Multiplication</h5>
+                    <div class="fact-family-card">
+                        <h6>Fact Family: 3, 4, 12</h6>
+                        <p class="mb-3">These numbers are related! If you know one fact, you know them all.</p>
+                        <div class="facts">
+                            <span>3 × 4 = 12</span>
+                            <span>4 × 3 = 12</span>
+                            <span>12 ÷ 3 = 4</span>
+                            <span>12 ÷ 4 = 3</span>
+                        </div>
+                        <p class="tip">💡 If you know multiplication, you know division!</p>
+                    </div>
+
+                    <div class="fact-family-card mt-3">
+                        <h6>Another Example: 5, 6, 30</h6>
+                        <div class="facts">
+                            <span>5 × 6 = 30</span>
+                            <span>6 × 5 = 30</span>
+                            <span>30 ÷ 5 = 6</span>
+                            <span>30 ÷ 6 = 5</span>
+                        </div>
+                        <p class="tip">💡 Think: "What times 5 equals 30?" Answer: 6!</p>
+                    </div>
+                </div>
+
+                <div class="tutorial-section">
+                    <h5>🚀 Lesson 3: Division Strategies</h5>
+                    <div class="step-guide">
+                        <div class="step">
+                            <span class="step-num">1</span>
+                            <div class="step-content">
+                                <p><strong>Use Multiplication Facts:</strong> Division is the opposite of multiplication</p>
+                                <div class="example-box">
+                                    <p>Problem: 24 ÷ 4 = ?</p>
+                                    <p>Think: <strong>4 × ? = 24</strong></p>
+                                    <p>You know: 4 × 6 = 24</p>
+                                    <p class="mt-2">Answer: <strong>24 ÷ 4 = 6</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">2</span>
+                            <div class="step-content">
+                                <p><strong>Skip Counting Backwards:</strong> Count down by the divisor</p>
+                                <div class="example-box">
+                                    <p>Problem: 20 ÷ 5 = ?</p>
+                                    <p>Count by 5s backwards from 20:</p>
+                                    <p><strong>20, 15, 10, 5, 0</strong> (4 jumps)</p>
+                                    <p class="mt-2">Answer: <strong>20 ÷ 5 = 4</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-num">3</span>
+                            <div class="step-content">
+                                <p><strong>Equal Groups:</strong> Make equal groups to find the answer</p>
+                                <div class="example-box">
+                                    <p>Problem: 18 ÷ 3 = ?</p>
+                                    <p>Make groups of 3:</p>
+                                    <div class="groups-visual">
+                                        <div class="mini-group">⭐⭐⭐</div>
+                                        <div class="mini-group">⭐⭐⭐</div>
+                                        <div class="mini-group">⭐⭐⭐</div>
+                                        <div class="mini-group">⭐⭐⭐</div>
+                                        <div class="mini-group">⭐⭐⭐</div>
+                                        <div class="mini-group">⭐⭐⭐</div>
+                                    </div>
+                                    <p class="mt-2">Answer: <strong>6 groups, so 18 ÷ 3 = 6</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutorial-section">
+                    <h5>💡 Division Rules to Remember</h5>
+                    <div class="rules-list">
+                        <div class="rule-item">
+                            <span class="rule-number">1</span>
+                            <div class="rule-text">
+                                <strong>Any number ÷ 1 = itself</strong>
+                                <p class="small">Example: 7 ÷ 1 = 7</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-number">2</span>
+                            <div class="rule-text">
+                                <strong>Any number ÷ itself = 1</strong>
+                                <p class="small">Example: 9 ÷ 9 = 1</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-number">3</span>
+                            <div class="rule-text">
+                                <strong>0 ÷ any number = 0</strong>
+                                <p class="small">Example: 0 ÷ 5 = 0</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-number">4</span>
+                            <div class="rule-text">
+                                <strong>You cannot divide by 0!</strong>
+                                <p class="small">Example: 8 ÷ 0 = undefined (not possible)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Practice Problems for Division -->
+                <div class="tutorial-section">
+                    <h5>✏️ Practice What You Learned!</h5>
+                    <p>Try these division problems:</p>
+                    
+                    <!-- Problem 1 -->
+                    <div class="practice-problem">
+                        <div class="problem-header">
+                            <span class="problem-badge">Problem 1</span>
+                            <span class="problem-difficulty">Easy</span>
+                        </div>
+                        <div class="problem-content">
+                            <h6>What is 20 ÷ 4?</h6>
+                            <p class="small text-muted">Hint: Think "4 times what equals 20?"</p>
+                            <div class="answer-input-group">
+                                <input type="number" class="form-control practice-input" id="div-q1" placeholder="Your answer">
+                                <button class="btn btn-warning check-btn" onclick="checkAnswer('div-q1', 5, 'div-feedback-1')">Check</button>
+                            </div>
+                            <div class="feedback-area" id="div-feedback-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Problem 2 -->
+                    <div class="practice-problem">
+                        <div class="problem-header">
+                            <span class="problem-badge">Problem 2</span>
+                            <span class="problem-difficulty">Medium</span>
+                        </div>
+                        <div class="problem-content">
+                            <h6>What is 48 ÷ 6?</h6>
+                            <p class="small text-muted">Hint: Use the multiplication fact family with 6</p>
+                            <div class="answer-input-group">
+                                <input type="number" class="form-control practice-input" id="div-q2" placeholder="Your answer">
+                                <button class="btn btn-warning check-btn" onclick="checkAnswer('div-q2', 8, 'div-feedback-2')">Check</button>
+                            </div>
+                            <div class="feedback-area" id="div-feedback-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-prompt">
+                    <p>Ready for more practice?</p>
+                    <a href="{{ url_for('main.practice') }}" class="btn btn-warning">Start Full Practice</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.tutorial-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+.interactive-example {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.example-visual {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.share-group {
+    text-align: center;
+    padding: 15px;
+    background: #fff3cd;
+    border-radius: 12px;
+    border: 2px solid #ffc107;
+}
+
+.share-group p {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #856404;
+}
+
+.share-group div {
+    font-size: 1.5rem;
+}
+
+.fact-family-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.fact-family-card h6 {
+    color: #856404;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.facts span {
+    background: #fff3cd;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    border: 2px solid #ffc107;
+}
+
+.tip {
+    color: #856404;
+    font-style: italic;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.step-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.step-num {
+    min-width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    color: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.example-box {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+    margin-top: 10px;
+}
+
+.groups-visual {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.mini-group {
+    background: #fff3cd;
+    padding: 8px;
+    border-radius: 6px;
+    border: 2px solid #ffc107;
+}
+
+.rules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px;
+    background: #fff3cd;
+    border-radius: 8px;
+    border-left: 4px solid #ffc107;
+}
+
+.rule-number {
+    min-width: 35px;
+    height: 35px;
+    background: #ffc107;
+    color: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.rule-text {
+    flex: 1;
+}
+
+.rule-text strong {
+    color: #856404;
+}
+
+.practice-problem {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.practice-problem:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.problem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.problem-badge {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    color: #333;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.problem-difficulty {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.problem-content h6 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.answer-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.practice-input {
+    flex: 1;
+    max-width: 200px;
+    font-size: 1.1rem;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.practice-input:focus {
+    border-color: #ffc107;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.1);
+}
+
+.check-btn {
+    padding: 10px 25px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.check-btn:hover {
+    transform: scale(1.05);
+}
+
+.feedback-area {
+    min-height: 40px;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: none;
+    animation: slideIn 0.3s ease-out;
+}
+
+.feedback-area.show {
+    display: block;
+}
+
+.feedback-correct {
+    background: #d4edda;
+    border: 2px solid #28a745;
+    color: #155724;
+}
+
+.feedback-incorrect {
+    background: #f8d7da;
+    border: 2px solid #dc3545;
+    color: #721c24;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.practice-prompt {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    border-radius: 12px;
+    color: #333;
+}
+
+.practice-prompt p {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .answer-input-group {
+        flex-direction: column;
+    }
+    
+    .practice-input {
+        max-width: 100%;
+    }
+    
+    .example-visual {
+        flex-direction: column;
+    }
+    
+    .facts {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+function checkAnswer(inputId, correctAnswer, feedbackId) {
+    const input = document.getElementById(inputId);
+    const feedback = document.getElementById(feedbackId);
+    const userAnswer = parseInt(input.value);
+    
+    if (!input.value || isNaN(userAnswer)) {
+        feedback.className = 'feedback-area feedback-incorrect show';
+        feedback.innerHTML = '⚠️ Please enter a number!';
+        return;
+    }
+    
+    if (userAnswer === correctAnswer) {
+        feedback.className = 'feedback-area feedback-correct show';
+        feedback.innerHTML = '🎉 Correct! Great job! You got it right!';
+        confetti(input);
+    } else {
+        feedback.className = 'feedback-area feedback-incorrect show';
+        feedback.innerHTML = `❌ Not quite. The correct answer is ${correctAnswer}. Try again!`;
+    }
+}
+
+function confetti(element) {
+    const rect = element.getBoundingClientRect();
+    for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'fixed';
+        particle.style.left = rect.left + rect.width / 2 + 'px';
+        particle.style.top = rect.top + 'px';
+        particle.style.width = '8px';
+        particle.style.height = '8px';
+        particle.style.borderRadius = '50%';
+        particle.style.background = ['#ffc107', '#ff9800', '#28a745', '#17a2b8', '#667eea'][Math.floor(Math.random() * 5)];
+        particle.style.pointerEvents = 'none';
+        particle.style.zIndex = '9999';
+        document.body.appendChild(particle);
+        
+        const angle = (Math.random() * 360) * Math.PI / 180;
+        const velocity = 100 + Math.random() * 100;
+        const vx = Math.cos(angle) * velocity;
+        const vy = Math.sin(angle) * velocity - 200;
+        
+        let x = rect.left + rect.width / 2;
+        let y = rect.top;
+        let gravity = 500;
+        let startTime = Date.now();
+        
+        function animate() {
+            const elapsed = (Date.now() - startTime) / 1000;
+            x += vx * elapsed;
+            y += (vy * elapsed + 0.5 * gravity * elapsed * elapsed);
+            
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.opacity = Math.max(0, 1 - elapsed * 2);
+            
+            if (elapsed < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                particle.remove();
+            }
+            
+            startTime = Date.now();
+        }
+        
+        animate();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('.practice-input');
+    inputs.forEach(input => {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const checkBtn = this.nextElementSibling;
+                if (checkBtn) checkBtn.click();
+            }
+        });
+    });
+});
+</script>
+
+{% endblock %}
