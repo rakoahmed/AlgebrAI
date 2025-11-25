@@ -14,7 +14,7 @@ from .constants import DEFAULT_INITIAL_MASTERY
 from .services import get_hint_for_item, rewrite_hint_friendly, generate_multiple_choice_options
 from .csv_loader import load_items_from_csv
 from .feedback import feedback_generator
-
+number_of_questions_into_repeat=6
 main_bp = Blueprint('main', __name__)
 
 @main_bp.app_context_processor
@@ -154,8 +154,9 @@ def logout():
     return redirect(url_for('main.selection'))
 
 @main_bp.route('/practice')
+@main_bp.route('/practice/<concepts>') 
 @login_required
-def practice():
+def practice(concepts=None):
     """Main practice page - shows next problem"""
     student_id = get_current_student_id()
     print(f"DEBUG Practice: Student ID: {student_id}")
@@ -165,30 +166,53 @@ def practice():
         # Get student's current mastery and attempt counts
         mastery = get_student_mastery(student_id)
         attempt_counts = get_student_attempt_counts(student_id)
-        
+        #print(mastery.items())
         # Get all items
-        items = session_obj.query(Item).all()
+        
+        if concepts!=None:
+            con = [con for con, prob in mastery.items()]
+            if not concepts in con:
+                flash('No practice items available. Please contact administrator.', 'error')
+                return redirect(url_for('main.dashboard'))
+            items = session_obj.query(Item).filter(Item.concepts==concepts).all()
+        else:
+            items = session_obj.query(Item).all()
         if not items:
             flash('No practice items available. Please contact administrator.', 'error')
             return redirect(url_for('main.dashboard'))
         
         # Use last_item_id from session to avoid repeats
+        
         last_item_id = session.get("last_item_id")
+        
+        print(f"DEBUG Practice: last_item_id: {last_item_id}")
         next_item = choose_next_item(items, mastery, last_item_id=last_item_id, attempt_counts=attempt_counts, student_id=student_id)
         
         # Store the chosen item so we don’t serve it again immediately
+        
         if next_item:
-            session["last_item_id"] = next_item.id
+            if type(last_item_id)!=type([]) or len(last_item_id)<=0:
+                session["last_item_id"] =[next_item.id]
+            elif len(last_item_id)>number_of_questions_into_repeat:
+                session["last_item_id"] = last_item_id[len(last_item_id)-number_of_questions_into_repeat:]+[next_item.id] 
+            else:
+                session["last_item_id"] = last_item_id+[next_item.id]
+			
         
         # Check if ready to advance
         mastery_summary = get_mastery_summary(mastery)
+        if concepts==None:
+            concepts2=""
+        else:
+            concepts2='/'+concepts
         
         # Prepare multiple-choice options for the current item
         options = generate_multiple_choice_options(next_item) if next_item else []
 
         return render_template(
             'practice.html', 
-            item=next_item, 
+            item=next_item,
+            concepts=concepts2, 
             mastery=mastery,
             mastery_summary=mastery_summary,
             options=options
@@ -197,10 +221,17 @@ def practice():
         session_obj.close()
 
 
+
 @main_bp.route('/submit', methods=['POST'])
+@main_bp.route('/submit/<con>', methods=['POST'])
 @login_required
-def submit_answer():
+def submit_answer(con=None):
+	
     """Handle answer submission"""
+    if con==None:
+        con2=""
+    else:
+        con2='/'+con
     student_id = get_current_student_id()
     print(f"DEBUG Submit: Student ID: {student_id}")
     session_obj = get_db_session()
@@ -215,7 +246,9 @@ def submit_answer():
         item = session_obj.query(Item).filter_by(id=item_id).first()
         if not item:
             flash('Invalid problem', 'error')
-            return redirect(url_for('main.practice'))
+            if con2==None:
+                return redirect(url_for('main.practice'))
+            return redirect(url_for('main.practice')+str(con2))
         
         # Check correctness
         correct_answer = item.answer.strip().lower()
@@ -302,13 +335,16 @@ def submit_answer():
             flash(encouraging_feedback, 'error')
             if hints_used > 0:
                 encouragement = feedback_generator.get_encouragement_feedback('hint_used')
-                flash(encouragement, 'info')
-        
-        return redirect(url_for('main.practice'))
+                flash(encouragement, 'info')     
+        if con2==None:
+            return redirect(url_for('main.practice'))
+        return redirect(url_for('main.practice')+str(con2))
         
     except (ValueError, TypeError) as e:
         flash('Invalid submission', 'error')
-        return redirect(url_for('main.practice'))
+        if con2==None:
+            return redirect(url_for('main.practice'))
+        return redirect(url_for('main.practice')+str(con2))
     finally:
         session_obj.close()
 
