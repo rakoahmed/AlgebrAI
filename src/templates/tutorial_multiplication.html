@@ -9,377 +9,812 @@
     </div>
 </div>
 
+<!-- Tutorial Progress Tracker -->
 <div class="row mb-4">
     <div class="col-12">
-        <div class="card tutorial-card">
-            <div class="card-header bg-success text-white">
-                <h4>✖️ Multiplication Tutorial - Step by Step</h4>
-            </div>
+        <div class="card progress-tracker-card">
             <div class="card-body">
-                <div class="tutorial-section">
-                    <h5>🎯 Lesson 1: Multiplication as Repeated Addition</h5>
-                    <div class="interactive-example">
-                        <p><strong>4 × 3</strong> means "4 groups of 3"</p>
-                        <div class="example-visual">
-                            <div class="group-box">🍕🍕🍕</div>
-                            <div class="group-box">🍕🍕🍕</div>
-                            <div class="group-box">🍕🍕🍕</div>
-                            <div class="group-box">🍕🍕🍕</div>
-                        </div>
-                        <p class="text-center mt-3"><strong>3 + 3 + 3 + 3 = 12</strong></p>
-                        <p class="text-center"><strong>So, 4 × 3 = 12</strong></p>
+                <h5 class="mb-3">📊 Your Progress</h5>
+                <div class="progress" style="height: 30px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" 
+                         role="progressbar" 
+                         id="tutorial-progress-bar"
+                         style="width: 0%;" 
+                         aria-valuenow="0" 
+                         aria-valuemin="0" 
+                         aria-valuemax="100">
                     </div>
                 </div>
-
-                <div class="tutorial-section">
-                    <h5>📝 Lesson 2: Times Tables (2× and 5×)</h5>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="times-table-card">
-                                <h6>2× Table (Even Numbers)</h6>
-                                <div class="table-list">
-                                    <span>2 × 1 = 2</span>
-                                    <span>2 × 2 = 4</span>
-                                    <span>2 × 3 = 6</span>
-                                    <span>2 × 4 = 8</span>
-                                    <span>2 × 5 = 10</span>
-                                    <span>2 × 6 = 12</span>
-                                    <span>2 × 7 = 14</span>
-                                    <span>2 × 8 = 16</span>
-                                    <span>2 × 9 = 18</span>
-                                    <span>2 × 10 = 20</span>
-                                </div>
-                                <p class="tip">💡 Doubles everything!</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="times-table-card">
-                                <h6>5× Table (Count by 5s)</h6>
-                                <div class="table-list">
-                                    <span>5 × 1 = 5</span>
-                                    <span>5 × 2 = 10</span>
-                                    <span>5 × 3 = 15</span>
-                                    <span>5 × 4 = 20</span>
-                                    <span>5 × 5 = 25</span>
-                                    <span>5 × 6 = 30</span>
-                                    <span>5 × 7 = 35</span>
-                                    <span>5 × 8 = 40</span>
-                                    <span>5 × 9 = 45</span>
-                                    <span>5 × 10 = 50</span>
-                                </div>
-                                <p class="tip">💡 Always ends in 0 or 5!</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tutorial-section">
-                    <h5>🚀 Lesson 3: Multiplication Strategies</h5>
-                    <div class="step-guide">
-                        <div class="step">
-                            <span class="step-num">1</span>
-                            <div class="step-content">
-                                <p><strong>Use Arrays:</strong> Arrange objects in rows and columns</p>
-                                <div class="example-box">
-                                    <p>3 × 4 = ?</p>
-                                    <div class="array-visual">
-                                        <div>⭐⭐⭐⭐</div>
-                                        <div>⭐⭐⭐⭐</div>
-                                        <div>⭐⭐⭐⭐</div>
-                                    </div>
-                                    <p class="mt-2">3 rows of 4 = 12</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">2</span>
-                            <div class="step-content">
-                                <p><strong>Skip Counting:</strong> Count by the number you're multiplying</p>
-                                <div class="example-box">
-                                    <p>6 × 3 = ?</p>
-                                    <p>Count by 3s, six times: <strong>3, 6, 9, 12, 15, 18</strong></p>
-                                    <p class="mt-2">Answer: 18</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">3</span>
-                            <div class="step-content">
-                                <p><strong>Break It Apart:</strong> Use easier facts to solve harder ones</p>
-                                <div class="example-box">
-                                    <p>7 × 6 = ?</p>
-                                    <p>Think: (5 × 6) + (2 × 6)</p>
-                                    <p>= 30 + 12 = <strong>42</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Practice Problems for Multiplication -->
-                <div class="tutorial-section">
-                    <h5>✏️ Practice What You Learned!</h5>
-                    <p>Try these multiplication problems:</p>
-                    
-                    <!-- Problem 1 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 1</span>
-                            <span class="problem-difficulty">Easy</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 6 × 4?</h6>
-                            <p class="small text-muted">Hint: Think of 4 groups of 6, or use skip counting!</p>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="mult-q1" placeholder="Your answer">
-                                <button class="btn btn-success check-btn" onclick="checkAnswer('mult-q1', 24, 'mult-feedback-1')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="mult-feedback-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Problem 2 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 2</span>
-                            <span class="problem-difficulty">Medium</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 8 × 7?</h6>
-                            <p class="small text-muted">Hint: Try breaking it apart: (8 × 5) + (8 × 2)</p>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="mult-q2" placeholder="Your answer">
-                                <button class="btn btn-success check-btn" onclick="checkAnswer('mult-q2', 56, 'mult-feedback-2')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="mult-feedback-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="practice-prompt">
-                    <p>Ready for more practice?</p>
-                    <a href="{{ url_for('main.practice') }}" class="btn btn-success">Start Full Practice</a>
-                </div>
+                <p class="text-center mt-2 mb-0" id="tutorial-progress-text">0 / 5 Activities Completed</p>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Main Tutorial Content -->
+<div class="row">
+    <div class="col-12">
+        <div class="card tutorial-main-card">
+            <div class="card-header bg-warning text-dark">
+                <h3>× Interactive Multiplication Tutorial</h3>
+                <p class="mb-0">Learn multiplication through fun, hands-on activities!</p>
+            </div>
+            <div class="card-body">
+                
+                <!-- Activity 1: Array Visualizer -->
+                <div class="activity-card" id="activity-1">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 1</span>
+                        <h4>🔷 Array Visualizer</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>See multiplication as groups arranged in rows!</strong><br>
+                            Change the number of rows and columns to explore different multiplication problems.
+                        </p>
+                        
+                        <div id="array-visualizer"></div>
+                        
+                        <div class="activity-hint">
+                            💡 <strong>Hint:</strong> Try different numbers and see the array change! Update it at least twice to complete.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 2: Skip Counting -->
+                <div class="activity-card" id="activity-2">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 2</span>
+                        <h4>🔢 Skip Counting Explorer</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Watch multiplication as skip counting!</strong><br>
+                            Enter numbers to see skip counting in action on the number line.
+                        </p>
+                        
+                        <div id="skip-counting-activity"></div>
+                        
+                        <div class="activity-hint">
+                            💡 <strong>Did you know?</strong> 3 × 4 means "skip count by 3, four times"!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 3: Multi-Digit Walkthrough -->
+                <div class="activity-card" id="activity-3">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 3</span>
+                        <h4>📐 Multi-Digit Multiplication</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Learn how to multiply bigger numbers!</strong><br>
+                            Follow the step-by-step guide to master multi-digit multiplication.
+                        </p>
+                        
+                        <div id="mult-step-walkthrough-container"></div>
+                    </div>
+                </div>
+
+                <!-- Activity 4: Practice Problems -->
+                <div class="activity-card" id="activity-4">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 4</span>
+                        <h4>⭐ Practice Challenge</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Time to practice multiplication!</strong><br>
+                            Solve these problems to earn stars. Can you get all 5?
+                        </p>
+                        
+                        <div id="mult-practice-container"></div>
+                    </div>
+                </div>
+
+                <!-- Activity 5: Times Table Explorer -->
+                <div class="activity-card" id="activity-5">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 5</span>
+                        <h4>📋 Times Table Reference</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Explore the multiplication table!</strong><br>
+                            Click on any cell to highlight patterns and relationships.
+                        </p>
+                        
+                        <div class="times-table-container">
+                            <table class="times-table">
+                                <thead>
+                                    <tr>
+                                        <th>×</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>3</th>
+                                        <th>4</th>
+                                        <th>5</th>
+                                        <th>6</th>
+                                        <th>7</th>
+                                        <th>8</th>
+                                        <th>9</th>
+                                        <th>10</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th>1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+                                    <tr><th>2</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr>
+                                    <tr><th>3</th><td>3</td><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td><td>21</td><td>24</td><td>27</td><td>30</td></tr>
+                                    <tr><th>4</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td><td>40</td></tr>
+                                    <tr><th>5</th><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr>
+                                    <tr><th>6</th><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr>
+                                    <tr><th>7</th><td>7</td><td>14</td><td>21</td><td>28</td><td>35</td><td>42</td><td>49</td><td>56</td><td>63</td><td>70</td></tr>
+                                    <tr><th>8</th><td>8</td><td>16</td><td>24</td><td>32</td><td>40</td><td>48</td><td>56</td><td>64</td><td>72</td><td>80</td></tr>
+                                    <tr><th>9</th><td>9</td><td>18</td><td>27</td><td>36</td><td>45</td><td>54</td><td>63</td><td>72</td><td>81</td><td>90</td></tr>
+                                    <tr><th>10</th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td><td>100</td></tr>
+                                </tbody>
+                            </table>
+                            
+                            <button class="btn btn-warning mt-3" onclick="MultiplicationTutorialState.completeActivity('times_table', 3); celebrateMultSuccess(3); setTimeout(() => window.location.href = '{{ url_for('main.tutorials') }}', 2000);">
+                                ✓ I've Explored the Times Table!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completion Section -->
+                <div class="completion-section" id="tutorial-completion" style="display: none;">
+                    <div class="completion-content">
+                        <h2>🎊 Congratulations!</h2>
+                        <p>You've completed the Multiplication Tutorial!</p>
+                        <div class="completion-badges">
+                            <span class="badge">🏆 Multiplication Master</span>
+                            <span class="badge">⭐ All Stars Collected</span>
+                            <span class="badge">🎯 Ready for Practice</span>
+                        </div>
+                        <a href="{{ url_for('main.practice', concepts='mult_div') }}" class="btn btn-warning btn-lg mt-3">
+                            🚀 Practice Multiplication Problems
+                        </a>
+                        <a href="{{ url_for('main.tutorials') }}" class="btn btn-outline-light btn-lg mt-3">
+                            📚 Back to Tutorials
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Interactive JavaScript -->
+<script src="{{ url_for('static', filename='tutorial_multiplication_interactive.js') }}"></script>
+
+<!-- Styles -->
 <style>
-.tutorial-section {
-    margin-bottom: 30px;
-    padding: 20px;
-    background: #f8f9fa;
-    border-radius: 12px;
+/* Reuse core styles from previous tutorials */
+.progress-tracker-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px solid #ff9800;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.15);
 }
 
-.interactive-example {
+.progress-tracker-card h5 {
+    color: #ff9800;
+    font-weight: 700;
+}
+
+.activity-card {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
 }
 
-.example-visual {
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 152, 0, 0.2);
+    border-color: #ff9800;
+}
+
+.activity-card.activity-complete {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.activity-number {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.activity-header h4 {
+    margin: 0;
+    flex: 1;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.completion-badge {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #28a745;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    animation: badgePop 0.5s ease;
+}
+
+@keyframes badgePop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.activity-instruction {
+    background: #fff3e0;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 4px solid #ff9800;
+    margin-bottom: 25px;
+}
+
+.activity-hint {
+    background: #fff3cd;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border-left: 4px solid #ffc107;
+    margin-top: 20px;
+}
+
+/* Array Visualizer */
+.array-controls {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 20px;
     flex-wrap: wrap;
-    margin: 20px 0;
-}
-
-.group-box {
-    background: #f8f9fa;
-    padding: 15px;
-    border-radius: 8px;
-    margin: 5px;
-    font-size: 1.5rem;
-    border: 2px solid #28a745;
-}
-
-.times-table-card {
-    background: white;
     padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-    height: 100%;
-}
-
-.table-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.table-list span {
     background: #f8f9fa;
-    padding: 8px;
-    border-radius: 6px;
-    font-weight: 600;
+    border-radius: 12px;
+    margin-bottom: 20px;
 }
 
-.tip {
-    color: #28a745;
-    font-style: italic;
-    margin-top: 10px;
-    font-weight: 600;
-}
-
-.step-guide {
+.array-controls .control-group {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    align-items: center;
+    gap: 8px;
 }
 
-.step {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
+.array-controls label {
+    font-weight: 700;
+    color: #2c3e50;
 }
 
-.step-num {
-    min-width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-    color: white;
-    border-radius: 50%;
+.array-controls .form-control {
+    width: 100px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: 3px solid #ff9800;
+}
+
+.times-symbol {
+    font-size: 2.5rem;
+    color: #ff9800;
+    font-weight: 700;
+}
+
+.array-grid {
+    display: grid;
+    gap: 10px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    margin: 20px auto;
+    max-width: 600px;
+    justify-content: center;
+}
+
+.array-item {
+    font-size: 2.5rem;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.array-equation {
+    text-align: center;
+    font-size: 2rem;
+    color: #ff9800;
+    padding: 20px;
+    background: #fff3e0;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* Skip Counting */
+.skip-controls {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: bold;
-    flex-shrink: 0;
-}
-
-.step-content {
-    flex: 1;
-}
-
-.example-box {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    border-left: 4px solid #28a745;
-    margin-top: 10px;
-}
-
-.array-visual {
-    margin: 10px 0;
-    font-size: 1.5rem;
-    line-height: 1.8;
-}
-
-.practice-problem {
-    background: white;
+    gap: 20px;
+    flex-wrap: wrap;
     padding: 20px;
+    background: #f8f9fa;
     border-radius: 12px;
     margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.practice-problem:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+.skip-controls .control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
 }
 
-.problem-header {
+.skip-controls label {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.skip-controls .form-control {
+    width: 100px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: 3px solid #ff9800;
+}
+
+/* Number Line - Reuse from addition */
+.number-line {
+    position: relative;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent 45%, #ff9800 45%, #ff9800 55%, transparent 55%);
+    margin: 40px 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.number-marker {
+    position: relative;
+    flex: 1;
+    text-align: center;
+}
+
+.number-marker::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3px;
+    height: 20px;
+    background: #ff9800;
+}
+
+.marker-number {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.number-token {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    transition: left 0.3s ease;
+    z-index: 10;
+}
+
+.add-indicator {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff9800;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.result-display {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: #28a745;
+}
+
+/* Step Walkthrough */
+.step-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.step-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
 }
 
-.problem-badge {
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-
-.problem-difficulty {
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    background: #e3f2fd;
-    color: #1976d2;
-}
-
-.problem-content h6 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: #333;
-}
-
-.answer-input-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.practice-input {
-    flex: 1;
-    max-width: 200px;
+.step-number {
+    font-weight: 700;
+    color: #ff9800;
     font-size: 1.1rem;
-    padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    transition: border-color 0.2s;
 }
 
-.practice-input:focus {
-    border-color: #28a745;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+.step-progress-dots {
+    display: flex;
+    gap: 8px;
 }
 
-.check-btn {
-    padding: 10px 25px;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: transform 0.2s;
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e9ecef;
+    transition: all 0.3s ease;
 }
 
-.check-btn:hover {
-    transform: scale(1.05);
+.dot.completed {
+    background: #28a745;
+}
+
+.dot.active {
+    background: #ff9800;
+    transform: scale(1.3);
+}
+
+.step-content h5 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.step-visual {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.math-problem {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.math-problem.highlighted-ones {
+    border: 3px solid #ffc107;
+}
+
+.math-problem.highlighted-tens {
+    border: 3px solid #17a2b8;
+}
+
+.math-problem.complete {
+    border: 3px solid #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.explanation-box {
+    background: #fff3e0;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #ff9800;
+}
+
+.example-visual {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.success-box {
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #28a745;
+    text-align: center;
+}
+
+.success-box h4 {
+    color: #28a745;
+    font-size: 2rem;
+}
+
+.success-message {
+    color: #28a745;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.step-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* Practice Problems */
+.practice-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.problem-counter {
+    font-weight: 700;
+    color: #ff9800;
+    font-size: 1.1rem;
+}
+
+.problem-text {
+    font-size: 2rem;
+    color: #2c3e50;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #fff3e0 0%, #ffffff 100%);
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.answer-section {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.answer-input {
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 15px;
+    border: 3px solid #ff9800;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.hint-area {
+    background: #e3f2fd;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 4px solid #17a2b8;
+    margin-top: 15px;
 }
 
 .feedback-area {
-    min-height: 40px;
-    margin-top: 10px;
-    padding: 12px;
-    border-radius: 8px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-top: 15px;
     font-weight: 600;
-    display: none;
-    animation: slideIn 0.3s ease-out;
+    text-align: center;
 }
 
-.feedback-area.show {
-    display: block;
-}
-
-.feedback-correct {
+.feedback-success {
     background: #d4edda;
     border: 2px solid #28a745;
     color: #155724;
 }
 
-.feedback-incorrect {
+.feedback-error {
     background: #f8d7da;
     border: 2px solid #dc3545;
     color: #721c24;
 }
 
-@keyframes slideIn {
+.feedback-warning {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    color: #856404;
+}
+
+.stars-inline {
+    font-size: 1.3rem;
+}
+
+.completion-card {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+    border: 3px solid #28a745;
+    border-radius: 20px;
+}
+
+.completion-card h3 {
+    color: #28a745;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.completion-stats p {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin: 15px 0;
+}
+
+.stars-display {
+    font-size: 3rem;
+    margin: 20px 0;
+}
+
+.score {
+    font-size: 2rem;
+    color: #ff9800;
+    font-weight: 700;
+}
+
+/* Times Table */
+.times-table-container {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+}
+
+.times-table {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.times-table th,
+.times-table td {
+    padding: 12px;
+    text-align: center;
+    border: 2px solid #e9ecef;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.times-table th {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: white;
+    font-size: 1.1rem;
+}
+
+.times-table td {
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.times-table td:hover {
+    background: #fff3e0;
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+}
+
+.times-table td.highlighted {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: white;
+    transform: scale(1.15);
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.5);
+    z-index: 10;
+    position: relative;
+}
+
+.times-table th.highlighted-row,
+.times-table th.highlighted-col {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    transform: scale(1.1);
+}
+
+.times-table-equation {
+    display: none;
+    text-align: center;
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, #fff3e0 0%, #ffffff 100%);
+    border-radius: 15px;
+    border: 3px solid #ff9800;
+    animation: slideDown 0.3s ease;
+}
+
+.equation-large {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.equation-large .num1,
+.equation-large .num2 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    min-width: 70px;
+    text-align: center;
+}
+
+.equation-large .operator {
+    color: #ff9800;
+}
+
+.equation-large .equals {
+    color: #2c3e50;
+}
+
+.equation-large .result {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    min-width: 70px;
+    text-align: center;
+    animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes slideDown {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-20px);
     }
     to {
         opacity: 1;
@@ -387,115 +822,115 @@
     }
 }
 
-.practice-prompt {
+/* Confetti Animation */
+.confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    z-index: 9999;
+    animation: confettiFall 3s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    0% {
+        top: -10%;
+        opacity: 1;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+        transform: translateX(calc(-50vw + 100vw * var(--random))) rotate(720deg);
+    }
+}
+
+.screen-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 9998;
+    animation: flash 0.5s ease-out;
+    pointer-events: none;
+}
+
+@keyframes flash {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Completion Section */
+.completion-section {
     text-align: center;
-    padding: 30px;
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-    border-radius: 12px;
-    color: white;
+    padding: 60px 30px;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+    border-radius: 20px;
+    border: 3px solid #28a745;
+    margin-top: 40px;
 }
 
-.practice-prompt p {
+.completion-content h2 {
+    font-size: 3rem;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.completion-content p {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+.completion-badges {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.completion-badges .badge {
     font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: white;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
 }
 
+/* Responsive */
 @media (max-width: 768px) {
-    .answer-input-group {
+    .array-controls, .skip-controls {
         flex-direction: column;
     }
     
-    .practice-input {
-        max-width: 100%;
+    .array-grid {
+        gap: 5px;
+        padding: 20px;
     }
     
-    .example-visual {
-        flex-direction: column;
+    .array-item {
+        font-size: 2rem;
+    }
+    
+    .times-table {
+        font-size: 0.9rem;
+    }
+    
+    .times-table th,
+    .times-table td {
+        padding: 8px;
+    }
+    
+    .problem-text {
+        font-size: 1.5rem;
+        padding: 20px;
     }
 }
 </style>
-
-<script>
-function checkAnswer(inputId, correctAnswer, feedbackId) {
-    const input = document.getElementById(inputId);
-    const feedback = document.getElementById(feedbackId);
-    const userAnswer = parseInt(input.value);
-    
-    if (!input.value || isNaN(userAnswer)) {
-        feedback.className = 'feedback-area feedback-incorrect show';
-        feedback.innerHTML = '⚠️ Please enter a number!';
-        return;
-    }
-    
-    if (userAnswer === correctAnswer) {
-        feedback.className = 'feedback-area feedback-correct show';
-        feedback.innerHTML = '🎉 Correct! Great job! You got it right!';
-        confetti(input);
-    } else {
-        feedback.className = 'feedback-area feedback-incorrect show';
-        feedback.innerHTML = `❌ Not quite. The correct answer is ${correctAnswer}. Try again!`;
-    }
-}
-
-function confetti(element) {
-    const rect = element.getBoundingClientRect();
-    for (let i = 0; i < 15; i++) {
-        const particle = document.createElement('div');
-        particle.style.position = 'fixed';
-        particle.style.left = rect.left + rect.width / 2 + 'px';
-        particle.style.top = rect.top + 'px';
-        particle.style.width = '8px';
-        particle.style.height = '8px';
-        particle.style.borderRadius = '50%';
-        particle.style.background = ['#28a745', '#20c997', '#17a2b8', '#ffc107', '#667eea'][Math.floor(Math.random() * 5)];
-        particle.style.pointerEvents = 'none';
-        particle.style.zIndex = '9999';
-        document.body.appendChild(particle);
-        
-        const angle = (Math.random() * 360) * Math.PI / 180;
-        const velocity = 100 + Math.random() * 100;
-        const vx = Math.cos(angle) * velocity;
-        const vy = Math.sin(angle) * velocity - 200;
-        
-        let x = rect.left + rect.width / 2;
-        let y = rect.top;
-        let gravity = 500;
-        let startTime = Date.now();
-        
-        function animate() {
-            const elapsed = (Date.now() - startTime) / 1000;
-            x += vx * elapsed;
-            y += (vy * elapsed + 0.5 * gravity * elapsed * elapsed);
-            
-            particle.style.left = x + 'px';
-            particle.style.top = y + 'px';
-            particle.style.opacity = Math.max(0, 1 - elapsed * 2);
-            
-            if (elapsed < 1) {
-                requestAnimationFrame(animate);
-            } else {
-                particle.remove();
-            }
-            
-            startTime = Date.now();
-        }
-        
-        animate();
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    const inputs = document.querySelectorAll('.practice-input');
-    inputs.forEach(input => {
-        input.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                const checkBtn = this.nextElementSibling;
-                if (checkBtn) checkBtn.click();
-            }
-        });
-    });
-});
-</script>
 
 {% endblock %}

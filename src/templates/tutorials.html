@@ -285,3 +285,52 @@
 }
 </style>
 {% endblock %}
+
+<script>
+// Update tutorial badges based on localStorage progress
+document.addEventListener('DOMContentLoaded', function() {
+    const tutorials = [
+        { name: 'addition', storageKey: 'addition_tutorial_progress', cardIndex: 0 },
+        { name: 'subtraction', storageKey: 'subtraction_tutorial_progress', cardIndex: 1 },
+        { name: 'multiplication', storageKey: 'multiplication_tutorial_progress', cardIndex: 2 },
+        { name: 'division', storageKey: 'division_tutorial_progress', cardIndex: 3 },
+        { name: 'equations', storageKey: 'equations_tutorial_progress', cardIndex: 4 }
+    ];
+    
+    const cards = document.querySelectorAll('.tutorial-landing-card');
+    
+    tutorials.forEach(tutorial => {
+        try {
+            const saved = localStorage.getItem(tutorial.storageKey);
+            if (saved) {
+                const data = JSON.parse(saved);
+                const completedCount = data.completed ? data.completed.length : 0;
+                const totalActivities = 5;
+                
+                // Find the badge in this card
+                const card = cards[tutorial.cardIndex];
+                if (card) {
+                    const badge = card.querySelector('.mastery-badge');
+                    if (badge) {
+                        if (completedCount === 0) {
+                            // Not started
+                            badge.className = 'badge bg-secondary mastery-badge';
+                            badge.textContent = 'Not Started';
+                        } else if (completedCount === totalActivities) {
+                            // Completed all activities
+                            badge.className = 'badge bg-success mastery-badge';
+                            badge.innerHTML = '✓ Completed';
+                        } else {
+                            // In progress
+                            badge.className = 'badge bg-warning mastery-badge';
+                            badge.textContent = `In Progress (${completedCount}/${totalActivities})`;
+                        }
+                    }
+                }
+            }
+        } catch (e) {
+            console.log(`No progress found for ${tutorial.name}`);
+        }
+    });
+});
+</script>

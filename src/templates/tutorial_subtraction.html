@@ -9,487 +9,866 @@
     </div>
 </div>
 
+<!-- Tutorial Progress Tracker -->
 <div class="row mb-4">
     <div class="col-12">
-        <div class="card tutorial-card">
-            <div class="card-header bg-danger text-white">
-                <h4>➖ Subtraction Tutorial - Step by Step</h4>
-            </div>
+        <div class="card progress-tracker-card">
             <div class="card-body">
-                <div class="tutorial-section">
-                    <h5>🎯 Lesson 1: Understanding Subtraction</h5>
-                    <p>Subtraction means <strong>taking away</strong> or finding the <strong>difference</strong>.</p>
-                    
-                    <div class="interactive-example">
-                        <div class="example-visual">
-                            <div class="number-circles">
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                            </div>
-                            <span class="minus-sign">−</span>
-                            <div class="number-circles">
-                                <span class="circle crossed">🍪</span>
-                                <span class="circle crossed">🍪</span>
-                            </div>
-                            <span class="equals-sign">=</span>
-                            <div class="number-circles">
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                                <span class="circle">🍪</span>
-                            </div>
-                        </div>
-                        <p class="text-center mt-3"><strong>5 − 2 = 3</strong></p>
+                <h5 class="mb-3">📉 Your Progress</h5>
+                <div class="progress" style="height: 30px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-danger" 
+                         role="progressbar" 
+                         id="tutorial-progress-bar"
+                         style="width: 0%;" 
+                         aria-valuenow="0" 
+                         aria-valuemin="0" 
+                         aria-valuemax="100">
                     </div>
                 </div>
-
-                <div class="tutorial-section">
-                    <h5>📝 Lesson 2: Simple Subtraction</h5>
-                    <div class="step-guide">
-                        <div class="step">
-                            <span class="step-num">1</span>
-                            <div class="step-content">
-                                <p><strong>Start with the larger number:</strong> 9</p>
-                                <div class="example-box">🔵🔵🔵🔵🔵🔵🔵🔵🔵</div>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">2</span>
-                            <div class="step-content">
-                                <p><strong>Take away the smaller number:</strong> − 4</p>
-                                <div class="example-box">
-                                    <span style="text-decoration: line-through; opacity: 0.5;">🔵🔵🔵🔵</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">3</span>
-                            <div class="step-content">
-                                <p><strong>Count what's left:</strong> 9 − 4 = 5</p>
-                                <div class="example-box">🔵🔵🔵🔵🔵</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tutorial-section">
-                    <h5>🚀 Lesson 3: Borrowing Technique</h5>
-                    <div class="technique-card">
-                        <h6>When you need to borrow:</h6>
-                        <pre class="math-pre">
-  ³1̸2
-  42
-- 17
-----
-  25
-</pre>
-                        <ol class="tutorial-steps">
-                            <li>Look at the ones place: Can't subtract 7 from 2</li>
-                            <li>Borrow 1 from tens place (4 becomes 3)</li>
-                            <li>Add 10 to ones place (2 becomes 12)</li>
-                            <li>Now subtract: 12 − 7 = 5</li>
-                            <li>Subtract tens place: 3 − 1 = 2</li>
-                            <li>Answer: 25</li>
-                        </ol>
-                    </div>
-
-                    <div class="technique-card mt-3">
-                        <h6>Another Example:</h6>
-                        <pre class="math-pre">
-  ⁴1̸3
-  53
-- 28
-----
-  25
-</pre>
-                        <p class="small">
-                            Step 1: 3 − 8? Need to borrow!<br>
-                            Step 2: Borrow from 5 (becomes 4), 3 becomes 13<br>
-                            Step 3: 13 − 8 = 5<br>
-                            Step 4: 4 − 2 = 2<br>
-                            Answer: 25
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Practice Problems for Subtraction -->
-                <div class="tutorial-section">
-                    <h5>✏️ Practice What You Learned!</h5>
-                    <p>Try these subtraction problems:</p>
-                    
-                    <!-- Problem 1 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 1</span>
-                            <span class="problem-difficulty">Easy</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 15 − 8?</h6>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="sub-q1" placeholder="Your answer">
-                                <button class="btn btn-danger check-btn" onclick="checkAnswer('sub-q1', 7, 'sub-feedback-1')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="sub-feedback-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Problem 2 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 2</span>
-                            <span class="problem-difficulty">Medium</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 52 − 27?</h6>
-                            <p class="small text-muted">Hint: You'll need to borrow!</p>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="sub-q2" placeholder="Your answer">
-                                <button class="btn btn-danger check-btn" onclick="checkAnswer('sub-q2', 25, 'sub-feedback-2')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="sub-feedback-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="practice-prompt">
-                    <p>Ready for more practice?</p>
-                    <a href="{{ url_for('main.practice') }}" class="btn btn-danger">Start Full Practice</a>
-                </div>
+                <p class="text-center mt-2 mb-0" id="tutorial-progress-text">0 / 5 Activities Completed</p>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Main Tutorial Content -->
+<div class="row">
+    <div class="col-12">
+        <div class="card tutorial-main-card">
+            <div class="card-header bg-danger text-white">
+                <h3>➖ Interactive Subtraction Tutorial</h3>
+                <p class="mb-0">Learn subtraction through fun, hands-on activities!</p>
+            </div>
+            <div class="card-body">
+                
+                <!-- Activity 1: Taking Away Cookies -->
+                <div class="activity-card" id="activity-1">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 1</span>
+                        <h4>🍪 Taking Away</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Let's learn subtraction by taking away!</strong><br>
+                            You have 8 cookies. Click on 5 cookies to eat them and see how many are left!
+                        </p>
+                        
+                        <div id="taking-away-activity" class="taking-away-container">
+                            <p class="text-center mb-3"><strong>Click on 5 cookies to remove them:</strong></p>
+                            <div class="cookie-group">
+                                <div class="removable-item">🍪</div>
+                                <div class="removable-item">🍪</div>
+                                <div class="removable-item">🍪</div>
+                                <div class="removable-item">🍪</div>
+                                <div class="removable-item">🍪</div>
+                                <div class="removable-item">🍪</div>
+                                <div class="removable-item">🍪</div>
+                                <div class="removable-item">🍪</div>
+                            </div>
+                            <p class="equation-display mt-3">8 − 5 = ?</p>
+                        </div>
+                        
+                        <div class="activity-hint">
+                            💡 <strong>Hint:</strong> Click on each cookie to make it disappear!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 2: Backward Number Line -->
+                <div class="activity-card" id="activity-2">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 2</span>
+                        <h4>📏 Backward Number Line Explorer</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Watch how subtraction works on a number line!</strong><br>
+                            Enter your numbers to see subtraction as moving backward.
+                        </p>
+                        
+                        <div id="sub-number-line-activity"></div>
+                        
+                        <div class="activity-hint">
+                            💡 <strong>Did you know?</strong> Subtraction means "moving backward" on the number line!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 3: Borrowing Walkthrough -->
+                <div class="activity-card" id="activity-3">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 3</span>
+                        <h4>🎯 Borrowing Walkthrough</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Learn how to borrow step by step!</strong><br>
+                            Follow along to master the tricky part of subtraction.
+                        </p>
+                        
+                        <div id="sub-step-walkthrough-container"></div>
+                    </div>
+                </div>
+
+                <!-- Activity 4: Practice Problems -->
+                <div class="activity-card" id="activity-4">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 4</span>
+                        <h4>⭐ Practice Challenge</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Time to practice what you've learned!</strong><br>
+                            Solve these problems to earn stars. Get all 5 correct!
+                        </p>
+                        
+                        <div id="sub-practice-container"></div>
+                    </div>
+                </div>
+
+                <!-- Activity 5: Visual Borrowing Demo -->
+                <div class="activity-card" id="activity-5">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 5</span>
+                        <h4>🎁 Bonus: Borrowing Demo</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>See borrowing in action!</strong><br>
+                            Watch this visual demonstration of the borrowing process.
+                        </p>
+                        
+                        <div class="regrouping-demo">
+                            <div class="demo-problem">
+                                <div class="place-value-columns">
+                                    <div class="column tens-column">
+                                        <div class="column-label">Tens</div>
+                                        <div class="column-content">
+                                            <div class="number-tile borrow-from">5 → 4</div>
+                                            <div class="operator">−</div>
+                                            <div class="number-tile">2</div>
+                                            <div class="line"></div>
+                                            <div class="number-tile answer">2</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="column ones-column">
+                                        <div class="column-label">Ones</div>
+                                        <div class="column-content">
+                                            <div class="number-tile borrow-to">2 → 12</div>
+                                            <div class="operator">−</div>
+                                            <div class="number-tile">8</div>
+                                            <div class="line"></div>
+                                            <div class="number-tile answer">4</div>
+                                            <div class="carry-indicator">↓ borrow 1</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="explanation">
+                                    <p><strong>Step 1:</strong> Can't do 2 − 8, so borrow!</p>
+                                    <p><strong>Step 2:</strong> Borrow 1 from tens (5 → 4), ones becomes 12</p>
+                                    <p><strong>Step 3:</strong> 12 − 8 = 4 (ones place)</p>
+                                    <p><strong>Step 4:</strong> 4 − 2 = 2 (tens place)</p>
+                                    <p class="final-answer">✨ <strong>52 − 28 = 24</strong> ✨</p>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-danger mt-3" onclick="SubtractionTutorialState.completeActivity('borrowing_demo', 3); celebrateSubSuccess(3); setTimeout(() => window.location.href = '{{ url_for('main.tutorials') }}', 2000);">
+                                ✓ I Understand Borrowing!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completion Section -->
+                <div class="completion-section" id="tutorial-completion" style="display: none;">
+                    <div class="completion-content">
+                        <h2>🎊 Congratulations!</h2>
+                        <p>You've completed the Subtraction Tutorial!</p>
+                        <div class="completion-badges">
+                            <span class="badge">🏆 Subtraction Expert</span>
+                            <span class="badge">⭐ All Stars Collected</span>
+                            <span class="badge">🎯 Ready for Practice</span>
+                        </div>
+                        <a href="{{ url_for('main.practice', concepts='add_subtract') }}" class="btn btn-danger btn-lg mt-3">
+                            🚀 Practice Subtraction Problems
+                        </a>
+                        <a href="{{ url_for('main.tutorials') }}" class="btn btn-outline-light btn-lg mt-3">
+                            📚 Back to Tutorials
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Interactive JavaScript -->
+<script src="{{ url_for('static', filename='tutorial_subtraction_interactive.js') }}"></script>
+
+<!-- Reuse Addition styles with subtraction-specific overrides -->
 <style>
-.tutorial-section {
+/* Reuse all the styles from addition tutorial */
+.progress-tracker-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px solid #dc3545;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.15);
+}
+
+.progress-tracker-card h5 {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+.activity-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.2);
+    border-color: #dc3545;
+}
+
+.activity-card.activity-complete {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.activity-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.activity-number {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.activity-header h4 {
+    margin: 0;
+    flex: 1;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.completion-badge {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #28a745;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    animation: badgePop 0.5s ease;
+}
+
+@keyframes badgePop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.activity-instruction {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 4px solid #dc3545;
+    margin-bottom: 25px;
+    font-size: 1.05rem;
+}
+
+.activity-hint {
+    background: #fff3cd;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border-left: 4px solid #ffc107;
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
+/* Taking Away Activity */
+.taking-away-container {
+    padding: 30px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+}
+
+.cookie-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.removable-item {
+    font-size: 4rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.5s ease;
+    user-select: none;
+}
+
+.removable-item:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.equation-display {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #dc3545;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Number Line Styles - Same as addition */
+.number-line-inputs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
     margin-bottom: 30px;
     padding: 20px;
     background: #f8f9fa;
     border-radius: 12px;
 }
 
-.interactive-example {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
-}
-
-.example-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin: 20px 0;
-}
-
-.number-circles {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.circle {
-    font-size: 2rem;
-}
-
-.circle.crossed {
-    text-decoration: line-through;
-    opacity: 0.5;
-}
-
-.minus-sign, .equals-sign {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #dc3545;
-}
-
-.step-guide {
+.number-line-inputs .input-group {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-}
-
-.step {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-}
-
-.step-num {
-    min-width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
-    color: white;
-    border-radius: 50%;
-    display: flex;
     align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    flex-shrink: 0;
+    gap: 8px;
 }
 
-.step-content {
+.number-line-inputs label {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+.number-line-inputs .form-control {
+    width: 120px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border: 3px solid #dc3545;
+    padding: 10px;
+}
+
+.minus-sign-large {
+    font-size: 2.5rem;
+    color: #dc3545;
+    font-weight: 700;
+}
+
+.number-line {
+    position: relative;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent 45%, #dc3545 45%, #dc3545 55%, transparent 55%);
+    margin: 40px 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.number-marker {
+    position: relative;
     flex: 1;
-}
-
-.example-box {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    border-left: 4px solid #dc3545;
-    margin-top: 10px;
-}
-
-.technique-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.math-pre {
-    background: #f8f9fa;
-    padding: 15px;
-    border-radius: 8px;
-    font-family: 'Courier New', monospace;
-    font-size: 1.2rem;
     text-align: center;
 }
 
-.tutorial-steps {
-    margin-left: 20px;
+.number-marker::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3px;
+    height: 20px;
+    background: #dc3545;
 }
 
-.tutorial-steps li {
-    margin-bottom: 10px;
-    padding: 8px;
+.marker-number {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 1.1rem;
 }
 
-.practice-problem {
+.number-token {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    transition: left 0.3s ease;
+    z-index: 10;
+}
+
+.add-indicator {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dc3545;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.result-display {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: #28a745;
+}
+
+/* Step Walkthrough Styles - Reuse from addition */
+.step-card {
     background: white;
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
-.practice-problem:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-.problem-header {
+.step-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
 }
 
-.problem-badge {
-    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
-    color: white;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-
-.problem-difficulty {
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    background: #e3f2fd;
-    color: #1976d2;
-}
-
-.problem-content h6 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: #333;
-}
-
-.answer-input-group {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.practice-input {
-    flex: 1;
-    max-width: 200px;
+.step-number {
+    font-weight: 700;
+    color: #dc3545;
     font-size: 1.1rem;
-    padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    transition: border-color 0.2s;
 }
 
-.practice-input:focus {
-    border-color: #dc3545;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+.step-progress-dots {
+    display: flex;
+    gap: 8px;
 }
 
-.check-btn {
-    padding: 10px 25px;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: transform 0.2s;
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e9ecef;
+    transition: all 0.3s ease;
 }
 
-.check-btn:hover {
-    transform: scale(1.05);
+.dot.completed {
+    background: #28a745;
+}
+
+.dot.active {
+    background: #dc3545;
+    transform: scale(1.3);
+}
+
+.step-content h5 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.step-visual {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.math-problem {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.math-problem.highlighted-ones {
+    border: 3px solid #ffc107;
+}
+
+.math-problem.highlighted-tens {
+    border: 3px solid #17a2b8;
+}
+
+.math-problem.complete {
+    border: 3px solid #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.success-message {
+    color: #28a745;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-top: 15px;
+}
+
+.step-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* Practice Problems - Reuse from addition */
+.practice-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.problem-counter {
+    font-weight: 700;
+    color: #dc3545;
+    font-size: 1.1rem;
+}
+
+.problem-text {
+    font-size: 2rem;
+    color: #2c3e50;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.answer-section {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.answer-input {
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 15px;
+    border: 3px solid #dc3545;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.hint-area {
+    background: #e3f2fd;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 4px solid #17a2b8;
+    margin-top: 15px;
 }
 
 .feedback-area {
-    min-height: 40px;
-    margin-top: 10px;
-    padding: 12px;
-    border-radius: 8px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-top: 15px;
     font-weight: 600;
-    display: none;
-    animation: slideIn 0.3s ease-out;
+    text-align: center;
 }
 
-.feedback-area.show {
-    display: block;
-}
-
-.feedback-correct {
+.feedback-success {
     background: #d4edda;
     border: 2px solid #28a745;
     color: #155724;
 }
 
-.feedback-incorrect {
+.feedback-error {
     background: #f8d7da;
     border: 2px solid #dc3545;
     color: #721c24;
 }
 
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.feedback-warning {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    color: #856404;
 }
 
-.practice-prompt {
+.stars-inline {
+    font-size: 1.3rem;
+}
+
+.completion-card {
     text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+    border: 3px solid #28a745;
+    border-radius: 20px;
+}
+
+.completion-card h3 {
+    color: #28a745;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.completion-stats p {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin: 15px 0;
+}
+
+.stars-display {
+    font-size: 3rem;
+    margin: 20px 0;
+}
+
+.score {
+    font-size: 2rem;
+    color: #dc3545;
+    font-weight: 700;
+}
+
+/* Borrowing Demo */
+.regrouping-demo {
     padding: 30px;
-    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
-    border-radius: 12px;
-    color: white;
+    background: #f8f9fa;
+    border-radius: 15px;
 }
 
-.practice-prompt p {
+.demo-problem {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.place-value-columns {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.column {
+    text-align: center;
+}
+
+.column-label {
+    font-weight: 700;
     font-size: 1.2rem;
+    color: #dc3545;
     margin-bottom: 15px;
-    color: white;
 }
 
+.column-content {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.number-tile {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin: 8px 0;
+    box-shadow: 0 2px 10px rgba(220, 53, 69, 0.3);
+}
+
+.number-tile.borrow-from {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+}
+
+.number-tile.borrow-to {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.number-tile.answer {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.operator {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #6c757d;
+    margin: 5px 0;
+}
+
+.line {
+    height: 3px;
+    background: #2c3e50;
+    margin: 10px 0;
+}
+
+.carry-indicator {
+    font-size: 0.9rem;
+    color: #dc3545;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.explanation {
+    background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #dc3545;
+}
+
+.explanation p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.final-answer {
+    color: #28a745;
+    font-size: 1.4rem !important;
+    margin-top: 20px !important;
+    text-align: center;
+}
+
+/* Confetti Animation - Reuse from addition */
+.confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    z-index: 9999;
+    animation: confettiFall 3s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    0% {
+        top: -10%;
+        opacity: 1;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+        transform: translateX(calc(-50vw + 100vw * var(--random))) rotate(720deg);
+    }
+}
+
+.screen-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 9998;
+    animation: flash 0.5s ease-out;
+    pointer-events: none;
+}
+
+@keyframes flash {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Completion Section */
+.completion-section {
+    text-align: center;
+    padding: 60px 30px;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+    border-radius: 20px;
+    border: 3px solid #28a745;
+    margin-top: 40px;
+}
+
+.completion-content h2 {
+    font-size: 3rem;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.completion-content p {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+.completion-badges {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.completion-badges .badge {
+    font-size: 1.2rem;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-    .answer-input-group {
-        flex-direction: column;
+    .cookie-group {
+        gap: 10px;
     }
     
-    .practice-input {
-        max-width: 100%;
+    .removable-item {
+        font-size: 3rem;
+    }
+    
+    .place-value-columns {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .problem-text {
+        font-size: 1.5rem;
+        padding: 20px;
     }
 }
 </style>
-
-<script>
-function checkAnswer(inputId, correctAnswer, feedbackId) {
-    const input = document.getElementById(inputId);
-    const feedback = document.getElementById(feedbackId);
-    const userAnswer = parseInt(input.value);
-    
-    if (!input.value || isNaN(userAnswer)) {
-        feedback.className = 'feedback-area feedback-incorrect show';
-        feedback.innerHTML = '⚠️ Please enter a number!';
-        return;
-    }
-    
-    if (userAnswer === correctAnswer) {
-        feedback.className = 'feedback-area feedback-correct show';
-        feedback.innerHTML = '🎉 Correct! Great job! You got it right!';
-        confetti(input);
-    } else {
-        feedback.className = 'feedback-area feedback-incorrect show';
-        feedback.innerHTML = `❌ Not quite. The correct answer is ${correctAnswer}. Try again!`;
-    }
-}
-
-function confetti(element) {
-    const rect = element.getBoundingClientRect();
-    for (let i = 0; i < 15; i++) {
-        const particle = document.createElement('div');
-        particle.style.position = 'fixed';
-        particle.style.left = rect.left + rect.width / 2 + 'px';
-        particle.style.top = rect.top + 'px';
-        particle.style.width = '8px';
-        particle.style.height = '8px';
-        particle.style.borderRadius = '50%';
-        particle.style.background = ['#dc3545', '#c82333', '#28a745', '#ffc107', '#17a2b8'][Math.floor(Math.random() * 5)];
-        particle.style.pointerEvents = 'none';
-        particle.style.zIndex = '9999';
-        document.body.appendChild(particle);
-        
-        const angle = (Math.random() * 360) * Math.PI / 180;
-        const velocity = 100 + Math.random() * 100;
-        const vx = Math.cos(angle) * velocity;
-        const vy = Math.sin(angle) * velocity - 200;
-        
-        let x = rect.left + rect.width / 2;
-        let y = rect.top;
-        let gravity = 500;
-        let startTime = Date.now();
-        
-        function animate() {
-            const elapsed = (Date.now() - startTime) / 1000;
-            x += vx * elapsed;
-            y += (vy * elapsed + 0.5 * gravity * elapsed * elapsed);
-            
-            particle.style.left = x + 'px';
-            particle.style.top = y + 'px';
-            particle.style.opacity = Math.max(0, 1 - elapsed * 2);
-            
-            if (elapsed < 1) {
-                requestAnimationFrame(animate);
-            } else {
-                particle.remove();
-            }
-            
-            startTime = Date.now();
-        }
-        
-        animate();
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    const inputs = document.querySelectorAll('.practice-input');
-    inputs.forEach(input => {
-        input.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                const checkBtn = this.nextElementSibling;
-                if (checkBtn) checkBtn.click();
-            }
-        });
-    });
-});
-</script>
 
 {% endblock %}

@@ -215,12 +215,14 @@
                 <div class="concept-progress-item mb-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <span class="concept-name">
-                            {% if 'addition' in concept.lower() %}🔢
-                            {% elif 'subtraction' in concept.lower() %}➖
-                            {% elif 'multiplication' in concept.lower() %}✖️
-                            {% elif 'division' in concept.lower() %}➗
-                            {% elif 'equation' in concept.lower() %}📐
-                            {% else %}🧮{% endif %}
+                            {% set c = concept.lower() %}
+                            {% set emoji = '🧮' %}
+                            {% if 'add' in c %}{% set emoji = '➕' %}
+                            {% elif 'sub' in c or 'minus' in c %}{% set emoji = '➖' %}
+                            {% elif 'mul' in c or 'times' in c %}{% set emoji = '✖️' %}
+                            {% elif 'div' in c or '÷' in c %}{% set emoji = '➗' %}
+                            {% elif 'eq' in c or 'equation' in c %}{% set emoji = '📐' %}{% endif %}
+                            {{ emoji }}
                             <span class="concept-emoji">{{ concept.replace('_', ' ').title() }}</span>
                         </span>
                         <span class="mastery-badge 
@@ -230,22 +232,24 @@
                             {{ "%.0f"|format(p_mastery * 100) }}%
                         </span>
                     </div>
-                    <div class="progress concept-progress">
-                        <div class="progress-bar 
-                                {% if p_mastery >= 0.8 %}bg-success
-                                {% elif p_mastery >= 0.6 %}bg-warning
-                                {% else %}bg-info{% endif %}"
-                             data-width="{{ (p_mastery * 100)|round }}"
-                             data-concept="{{ concept }}">
+                    <div class="concept-details">
+                        <div class="progress concept-progress">
+                            <div class="progress-bar 
+                                    {% if p_mastery >= 0.8 %}bg-success
+                                    {% elif p_mastery >= 0.6 %}bg-warning
+                                    {% else %}bg-info{% endif %}"
+                                 data-width="{{ (p_mastery * 100)|round }}"
+                                 data-concept="{{ concept }}">
+                            </div>
                         </div>
+                        {% if p_mastery >= 0.8 %}
+                        <small class="mastery-status">✅ Mastered!</small>
+                        {% elif p_mastery >= 0.6 %}
+                        <small class="mastery-status">📈 Almost there!</small>
+                        {% else %}
+                        <small class="mastery-status">💪 Keep practicing!</small>
+                        {% endif %}
                     </div>
-                    {% if p_mastery >= 0.8 %}
-                    <small class="mastery-status">✅ Mastered!</small>
-                    {% elif p_mastery >= 0.6 %}
-                    <small class="mastery-status">📈 Almost there!</small>
-                    {% else %}
-                    <small class="mastery-status">💪 Keep practicing!</small>
-                    {% endif %}
                 </div>
                 {% endfor %}
                 </div>

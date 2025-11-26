@@ -1,7 +1,7 @@
 /* Custom styles for AlgebrAI */
 
 body {
-    background: linear-gradient(135deg, #084b83 0%, #bbe6e4 100%);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
     background-attachment: fixed;
     min-height: 100vh;
     position: relative;
@@ -15,10 +15,10 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: 
-        radial-gradient(circle at 20% 80%, rgba(8, 75, 131, 0.3) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(187, 230, 228, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 40% 40%, rgba(240, 246, 246, 0.15) 0%, transparent 50%);
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(118, 75, 162, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(240, 147, 251, 0.12) 0%, transparent 50%);
     z-index: -1;
     pointer-events: none;
 }
@@ -352,17 +352,13 @@ body::before {
 
 /* Enhanced Card Styles for Grade 6 Students */
 .card {
-    border: none;
-    border-radius: 20px;
-    box-shadow: 
-        8px 8px 0px rgba(240, 246, 246, 0.6),
-        12px 12px 0px rgba(240, 246, 246, 0.4),
-        16px 16px 0px rgba(240, 246, 246, 0.1);
-    transition: all 0.3s ease;
-    background: linear-gradient(145deg, #ffffff 0%, #f8f9ff 100%);
+    border: 1px solid rgba(118, 75, 162, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #ffffff;
     overflow: hidden;
     position: relative;
-    border: 3px solid #084b83;
 }
 
 .card::before {
@@ -371,7 +367,7 @@ body::before {
     top: 0;
     left: 0;
     right: 0;
-    height: 4px;
+    height: 2px;
     background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
     background-size: 300% 100%;
     animation: rainbow 3s ease infinite;
@@ -383,11 +379,8 @@ body::before {
 }
 
 .card:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 
-        12px 12px 0px rgba(8, 75, 131, 0.3),
-        16px 16px 0px rgba(8, 75, 131, 0.2),
-        20px 20px 0px rgba(8, 75, 131, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
 }
 
 .card-header {
@@ -1051,11 +1044,8 @@ body::before {
 }
 
 .card:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 
-        12px 12px 0px rgba(8, 75, 131, 0.3),
-        16px 16px 0px rgba(8, 75, 131, 0.2),
-        20px 20px 0px rgba(8, 75, 131, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
 }
 
 /* Floating Animation for Key Elements */
@@ -1071,7 +1061,7 @@ body::before {
 /* Typewriter Effect for Problem Text */
 .problem-text {
     overflow: hidden;
-    border-right: 2px solid #084b83;
+    border-right: 2px solid #764ba2;
     white-space: nowrap;
     animation: typing 2s steps(40, end), blink-caret 0.75s step-end infinite;
 }
@@ -1083,7 +1073,7 @@ body::before {
 
 @keyframes blink-caret {
     from, to { border-color: transparent; }
-    50% { border-color: #084b83; }
+    50% { border-color: #764ba2; }
 }
 
 /* Shake Animation for Wrong Answers */
@@ -1447,19 +1437,19 @@ body::before {
 
 /* Concept Progress Items - IMPROVED */
 .concept-progress-item {
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-    padding: 18px;
-    border-radius: 15px;
-    border-left: 5px solid #084b83;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    margin-bottom: 15px;
+    background: #ffffff;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border-left: 3px solid #764ba2;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, padding 0.2s ease;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+    margin-bottom: 10px;
 }
 
 .concept-progress-item:hover {
-    background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
-    transform: translateX(8px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(6px) scale(1.02);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    padding: 14px 16px;
 }
 
 .concept-name {
@@ -1476,11 +1466,11 @@ body::before {
 }
 
 .mastery-badge {
-    padding: 6px 14px;
-    border-radius: 20px;
+    padding: 4px 10px;
+    border-radius: 16px;
     font-weight: 700;
-    font-size: 0.85rem;
-    border: 2px solid transparent;
+    font-size: 0.8rem;
+    border: 1px solid transparent;
 }
 
 .mastery-excellent {
@@ -1558,15 +1548,15 @@ body::before {
   --danger:  #dc3545;
 
   /* Component defaults (consumed below; can be overridden per element) */
-  --navbar-bg-start: var(--brand-blue);
-  --navbar-bg-end:   var(--brand-mint);
+  --navbar-bg-start: #667eea;
+  --navbar-bg-end:   #764ba2;
 
-  --card-border:        var(--brand-blue);
-  --card-header-start:  var(--brand-blue);
-  --card-header-end:    var(--brand-mint);
+  --card-border:        #764ba2;
+  --card-header-start:  #667eea;
+  --card-header-end:    #764ba2;
 
-  --btn-primary-start: var(--brand-blue);
-  --btn-primary-end:   var(--brand-mint);
+  --btn-primary-start: #667eea;
+  --btn-primary-end:   #764ba2;
 
   /* Progress defaults */
   --progress-bar-color: var(--success);
@@ -1805,4 +1795,15 @@ body::before {
         font-size: 0.75rem;
         padding: 0.35rem 0.6rem;
     }
+}
+.concept-details {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.25s ease;
+}
+
+.concept-progress-item:hover .concept-details {
+    max-height: 220px;
+    opacity: 1;
 }

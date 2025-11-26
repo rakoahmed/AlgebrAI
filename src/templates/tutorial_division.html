@@ -9,592 +9,915 @@
     </div>
 </div>
 
+<!-- Tutorial Progress Tracker -->
 <div class="row mb-4">
     <div class="col-12">
-        <div class="card tutorial-card">
-            <div class="card-header bg-warning text-dark">
-                <h4>➗ Division Tutorial - Step by Step</h4>
-            </div>
+        <div class="card progress-tracker-card">
             <div class="card-body">
-                <div class="tutorial-section">
-                    <h5>🎯 Lesson 1: Division as Sharing</h5>
-                    <div class="interactive-example">
-                        <p><strong>12 ÷ 3</strong> means "Share 12 among 3 groups"</p>
-                        <div class="example-visual">
-                            <div class="share-group">
-                                <p>Group 1:</p>
-                                <div>🎁🎁🎁🎁</div>
-                            </div>
-                            <div class="share-group">
-                                <p>Group 2:</p>
-                                <div>🎁🎁🎁🎁</div>
-                            </div>
-                            <div class="share-group">
-                                <p>Group 3:</p>
-                                <div>🎁🎁🎁🎁</div>
-                            </div>
-                        </div>
-                        <p class="text-center mt-3"><strong>Each group gets 4</strong></p>
-                        <p class="text-center"><strong>So, 12 ÷ 3 = 4</strong></p>
+                <h5 class="mb-3">Your Progress</h5>
+                <div class="progress" style="height: 30px;">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" 
+                         role="progressbar" 
+                         id="tutorial-progress-bar"
+                         style="width: 0%;" 
+                         aria-valuenow="0" 
+                         aria-valuemin="0" 
+                         aria-valuemax="100">
                     </div>
                 </div>
-
-                <div class="tutorial-section">
-                    <h5>📝 Lesson 2: Division Facts from Multiplication</h5>
-                    <div class="fact-family-card">
-                        <h6>Fact Family: 3, 4, 12</h6>
-                        <p class="mb-3">These numbers are related! If you know one fact, you know them all.</p>
-                        <div class="facts">
-                            <span>3 × 4 = 12</span>
-                            <span>4 × 3 = 12</span>
-                            <span>12 ÷ 3 = 4</span>
-                            <span>12 ÷ 4 = 3</span>
-                        </div>
-                        <p class="tip">💡 If you know multiplication, you know division!</p>
-                    </div>
-
-                    <div class="fact-family-card mt-3">
-                        <h6>Another Example: 5, 6, 30</h6>
-                        <div class="facts">
-                            <span>5 × 6 = 30</span>
-                            <span>6 × 5 = 30</span>
-                            <span>30 ÷ 5 = 6</span>
-                            <span>30 ÷ 6 = 5</span>
-                        </div>
-                        <p class="tip">💡 Think: "What times 5 equals 30?" Answer: 6!</p>
-                    </div>
-                </div>
-
-                <div class="tutorial-section">
-                    <h5>🚀 Lesson 3: Division Strategies</h5>
-                    <div class="step-guide">
-                        <div class="step">
-                            <span class="step-num">1</span>
-                            <div class="step-content">
-                                <p><strong>Use Multiplication Facts:</strong> Division is the opposite of multiplication</p>
-                                <div class="example-box">
-                                    <p>Problem: 24 ÷ 4 = ?</p>
-                                    <p>Think: <strong>4 × ? = 24</strong></p>
-                                    <p>You know: 4 × 6 = 24</p>
-                                    <p class="mt-2">Answer: <strong>24 ÷ 4 = 6</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">2</span>
-                            <div class="step-content">
-                                <p><strong>Skip Counting Backwards:</strong> Count down by the divisor</p>
-                                <div class="example-box">
-                                    <p>Problem: 20 ÷ 5 = ?</p>
-                                    <p>Count by 5s backwards from 20:</p>
-                                    <p><strong>20, 15, 10, 5, 0</strong> (4 jumps)</p>
-                                    <p class="mt-2">Answer: <strong>20 ÷ 5 = 4</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="step">
-                            <span class="step-num">3</span>
-                            <div class="step-content">
-                                <p><strong>Equal Groups:</strong> Make equal groups to find the answer</p>
-                                <div class="example-box">
-                                    <p>Problem: 18 ÷ 3 = ?</p>
-                                    <p>Make groups of 3:</p>
-                                    <div class="groups-visual">
-                                        <div class="mini-group">⭐⭐⭐</div>
-                                        <div class="mini-group">⭐⭐⭐</div>
-                                        <div class="mini-group">⭐⭐⭐</div>
-                                        <div class="mini-group">⭐⭐⭐</div>
-                                        <div class="mini-group">⭐⭐⭐</div>
-                                        <div class="mini-group">⭐⭐⭐</div>
-                                    </div>
-                                    <p class="mt-2">Answer: <strong>6 groups, so 18 ÷ 3 = 6</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tutorial-section">
-                    <h5>💡 Division Rules to Remember</h5>
-                    <div class="rules-list">
-                        <div class="rule-item">
-                            <span class="rule-number">1</span>
-                            <div class="rule-text">
-                                <strong>Any number ÷ 1 = itself</strong>
-                                <p class="small">Example: 7 ÷ 1 = 7</p>
-                            </div>
-                        </div>
-                        <div class="rule-item">
-                            <span class="rule-number">2</span>
-                            <div class="rule-text">
-                                <strong>Any number ÷ itself = 1</strong>
-                                <p class="small">Example: 9 ÷ 9 = 1</p>
-                            </div>
-                        </div>
-                        <div class="rule-item">
-                            <span class="rule-number">3</span>
-                            <div class="rule-text">
-                                <strong>0 ÷ any number = 0</strong>
-                                <p class="small">Example: 0 ÷ 5 = 0</p>
-                            </div>
-                        </div>
-                        <div class="rule-item">
-                            <span class="rule-number">4</span>
-                            <div class="rule-text">
-                                <strong>You cannot divide by 0!</strong>
-                                <p class="small">Example: 8 ÷ 0 = undefined (not possible)</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Practice Problems for Division -->
-                <div class="tutorial-section">
-                    <h5>✏️ Practice What You Learned!</h5>
-                    <p>Try these division problems:</p>
-                    
-                    <!-- Problem 1 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 1</span>
-                            <span class="problem-difficulty">Easy</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 20 ÷ 4?</h6>
-                            <p class="small text-muted">Hint: Think "4 times what equals 20?"</p>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="div-q1" placeholder="Your answer">
-                                <button class="btn btn-warning check-btn" onclick="checkAnswer('div-q1', 5, 'div-feedback-1')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="div-feedback-1"></div>
-                        </div>
-                    </div>
-
-                    <!-- Problem 2 -->
-                    <div class="practice-problem">
-                        <div class="problem-header">
-                            <span class="problem-badge">Problem 2</span>
-                            <span class="problem-difficulty">Medium</span>
-                        </div>
-                        <div class="problem-content">
-                            <h6>What is 48 ÷ 6?</h6>
-                            <p class="small text-muted">Hint: Use the multiplication fact family with 6</p>
-                            <div class="answer-input-group">
-                                <input type="number" class="form-control practice-input" id="div-q2" placeholder="Your answer">
-                                <button class="btn btn-warning check-btn" onclick="checkAnswer('div-q2', 8, 'div-feedback-2')">Check</button>
-                            </div>
-                            <div class="feedback-area" id="div-feedback-2"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="practice-prompt">
-                    <p>Ready for more practice?</p>
-                    <a href="{{ url_for('main.practice') }}" class="btn btn-warning">Start Full Practice</a>
-                </div>
+                <p class="text-center mt-2 mb-0" id="tutorial-progress-text">0 / 5 Activities Completed</p>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Main Tutorial Content -->
+<div class="row">
+    <div class="col-12">
+        <div class="card tutorial-main-card">
+            <div class="card-header bg-info text-white">
+                <h3>÷ Interactive Division Tutorial</h3>
+                <p class="mb-0">Learn division through fun, hands-on activities!</p>
+            </div>
+            <div class="card-body">
+                
+                <!-- Activity 1: Sharing Visualizer -->
+                <div class="activity-card" id="activity-1">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 1</span>
+                        <h4>🎁 Equal Sharing</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>See division as sharing equally!</strong><br>
+                            Enter numbers to share items into equal groups and see remainders visually.
+                        </p>
+                        
+                        <div id="sharing-visualizer"></div>
+                        
+                        <div class="activity-hint">
+                            💡 <strong>Hint:</strong> Try different numbers to explore division with and without remainders!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 2: Repeated Subtraction Demo -->
+                <div class="activity-card" id="activity-2">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 2</span>
+                        <h4>➖ Repeated Subtraction</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Division is repeated subtraction!</strong><br>
+                            Watch how division works by subtracting the same number over and over.
+                        </p>
+                        
+                        <div class="repeated-subtraction-demo">
+                            <div class="demo-explanation">
+                                <h6>Example: 15 ÷ 3 = ?</h6>
+                                <p>How many times can we subtract 3 from 15?</p>
+                            </div>
+                            
+                            <div class="subtraction-steps">
+                                <div class="step-item">15 − 3 = 12 <span class="step-count">(1st time)</span></div>
+                                <div class="step-item">12 − 3 = 9 <span class="step-count">(2nd time)</span></div>
+                                <div class="step-item">9 − 3 = 6 <span class="step-count">(3rd time)</span></div>
+                                <div class="step-item">6 − 3 = 3 <span class="step-count">(4th time)</span></div>
+                                <div class="step-item">3 − 3 = 0 <span class="step-count">(5th time)</span></div>
+                            </div>
+                            
+                            <div class="demo-result">
+                                <p><strong>We subtracted 3 exactly <span class="highlight">5 times</span></strong></p>
+                                <p class="final-answer">So, 15 ÷ 3 = 5 ✓</p>
+                            </div>
+                            
+                            <button class="btn btn-info mt-3" onclick="DivisionTutorialState.completeActivity('repeated_subtraction', 3); celebrateDivSuccess(3);">
+                                ✓ I Understand Repeated Subtraction!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 3: Long Division Walkthrough -->
+                <div class="activity-card" id="activity-3">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 3</span>
+                        <h4>📝 Long Division Steps</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Master long division step by step!</strong><br>
+                            Follow the guided walkthrough to learn the process.
+                        </p>
+                        
+                        <div id="div-step-walkthrough-container"></div>
+                    </div>
+                </div>
+
+                <!-- Activity 4: Practice Problems -->
+                <div class="activity-card" id="activity-4">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 4</span>
+                        <h4>⭐ Practice Challenge</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>Time to practice division!</strong><br>
+                            Solve these division problems to earn stars.
+                        </p>
+                        
+                        <div id="div-practice-container"></div>
+                    </div>
+                </div>
+
+                <!-- Activity 5: Division with Remainders -->
+                <div class="activity-card" id="activity-5">
+                    <div class="activity-header">
+                        <span class="activity-number">Activity 5</span>
+                        <h4>🎯 Understanding Remainders</h4>
+                        <div class="completion-badge" style="display: none;"></div>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-instruction">
+                            <strong>What happens when numbers don't divide evenly?</strong><br>
+                            Learn about remainders with visual examples!
+                        </p>
+                        
+                        <div class="remainder-demo">
+                            <div class="remainder-example">
+                                <h6>Example 1: Division with NO Remainder</h6>
+                                <div class="visual-group">
+                                    <div class="dots-container">
+                                        <div class="dot-group">●●●●</div>
+                                        <div class="dot-group">●●●●</div>
+                                        <div class="dot-group">●●●●</div>
+                                    </div>
+                                    <div class="equation-display">12 ÷ 3 = 4 (no remainder)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="remainder-example">
+                                <h6>Example 2: Division WITH a Remainder</h6>
+                                <div class="visual-group">
+                                    <div class="dots-container">
+                                        <div class="dot-group">●●●●</div>
+                                        <div class="dot-group">●●●●</div>
+                                        <div class="dot-group">●●●●</div>
+                                        <div class="leftover-group">●</div>
+                                    </div>
+                                    <div class="equation-display">13 ÷ 3 = 4 R1</div>
+                                    <p class="explanation-text">We can make 3 groups of 4, with <strong>1 left over</strong>!</p>
+                                </div>
+                            </div>
+                            
+                            <div class="key-takeaway">
+                                <h6>📌 Key Takeaway:</h6>
+                                <p>The remainder is what's <strong>left over</strong> after dividing into equal groups.</p>
+                                <p>The remainder must always be <strong>smaller</strong> than the divisor!</p>
+                            </div>
+                            
+                            <button class="btn btn-info mt-3" onclick="DivisionTutorialState.completeActivity('remainders_demo', 3); celebrateDivSuccess(3); setTimeout(() => window.location.href = '{{ url_for('main.tutorials') }}', 2000);">
+                                ✓ I Understand Remainders!
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completion Section -->
+                <div class="completion-section" id="tutorial-completion" style="display: none;">
+                    <div class="completion-content">
+                        <h2>🎊 Congratulations!</h2>
+                        <p>You've completed the Division Tutorial!</p>
+                        <div class="completion-badges">
+                            <span class="badge">🏆 Division Expert</span>
+                            <span class="badge">⭐ All Stars Collected</span>
+                            <span class="badge">🎯 Ready for Practice</span>
+                        </div>
+                        <a href="{{ url_for('main.practice', concepts='mult_div') }}" class="btn btn-info btn-lg mt-3">
+                            🚀 Practice Division Problems
+                        </a>
+                        <a href="{{ url_for('main.tutorials') }}" class="btn btn-outline-light btn-lg mt-3">
+                            📚 Back to Tutorials
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Interactive JavaScript -->
+<script src="{{ url_for('static', filename='tutorial_division_interactive.js') }}"></script>
+
+<!-- Styles -->
 <style>
-.tutorial-section {
-    margin-bottom: 30px;
-    padding: 20px;
-    background: #f8f9fa;
-    border-radius: 12px;
+/* Core Styles - Reused from previous tutorials */
+.progress-tracker-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border: 2px solid #17a2b8;
+    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.15);
 }
 
-.interactive-example {
+.progress-tracker-card h5 {
+    color: #17a2b8;
+    font-weight: 700;
+}
+
+.activity-card {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
 }
 
-.example-visual {
+.activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(23, 162, 184, 0.2);
+    border-color: #17a2b8;
+}
+
+.activity-card.activity-complete {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+}
+
+.activity-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.activity-number {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.activity-header h4 {
+    margin: 0;
+    flex: 1;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.completion-badge {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #28a745;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    animation: badgePop 0.5s ease;
+}
+
+@keyframes badgePop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.activity-instruction {
+    background: #d1ecf1;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 4px solid #17a2b8;
+    margin-bottom: 25px;
+}
+
+.activity-hint {
+    background: #fff3cd;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border-left: 4px solid #ffc107;
+    margin-top: 20px;
+}
+
+/* Sharing Visualizer */
+.sharing-controls {
+    display: flex;
+    align-items: center;
     justify-content: center;
     gap: 20px;
     flex-wrap: wrap;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.sharing-controls .control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.sharing-controls label {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.sharing-controls .form-control {
+    width: 100px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: 3px solid #17a2b8;
+}
+
+.divide-symbol {
+    font-size: 2.5rem;
+    color: #17a2b8;
+    font-weight: 700;
+}
+
+.sharing-area {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
     margin: 20px 0;
 }
 
 .share-group {
-    text-align: center;
-    padding: 15px;
-    background: #fff3cd;
-    border-radius: 12px;
-    border: 2px solid #ffc107;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 150px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-.share-group p {
-    font-weight: 600;
+.remainder-box {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 150px;
+    box-shadow: 0 2px 10px rgba(220, 53, 69, 0.2);
+}
+
+.group-label {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2c3e50;
     margin-bottom: 10px;
-    color: #856404;
-}
-
-.share-group div {
-    font-size: 1.5rem;
-}
-
-.fact-family-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.fact-family-card h6 {
-    color: #856404;
-    margin-bottom: 15px;
-    font-weight: bold;
-}
-
-.facts {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 15px 0;
-}
-
-.facts span {
-    background: #fff3cd;
-    padding: 12px;
-    border-radius: 8px;
     text-align: center;
-    font-weight: 600;
-    border: 2px solid #ffc107;
 }
 
-.tip {
-    color: #856404;
-    font-style: italic;
-    margin-top: 10px;
-    font-weight: 600;
-}
-
-.step-guide {
+.items-container {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.step {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-}
-
-.step-num {
-    min-width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
-    color: #333;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    flex-shrink: 0;
-}
-
-.step-content {
-    flex: 1;
-}
-
-.example-box {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    border-left: 4px solid #ffc107;
-    margin-top: 10px;
-}
-
-.groups-visual {
-    display: flex;
+    gap: 8px;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 10px 0;
+    justify-content: center;
 }
 
-.mini-group {
-    background: #fff3cd;
-    padding: 8px;
-    border-radius: 6px;
-    border: 2px solid #ffc107;
+.share-item {
+    font-size: 2rem;
+    animation: popIn 0.3s ease;
 }
 
-.rules-list {
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.sharing-equation {
+    text-align: center;
+    font-size: 1.8rem;
+    color: #17a2b8;
+    background: #d1ecf1;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.sharing-equation small {
+    font-size: 1rem;
+    display: block;
+    margin-top: 10px;
+    color: #2c3e50;
+}
+
+/* Repeated Subtraction Demo */
+.repeated-subtraction-demo {
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 15px;
+}
+
+.demo-explanation {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border-left: 4px solid #17a2b8;
+}
+
+.subtraction-steps {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.step-item {
     background: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.rule-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    padding: 15px;
-    background: #fff3cd;
-    border-radius: 8px;
-    border-left: 4px solid #ffc107;
-}
-
-.rule-number {
-    min-width: 35px;
-    height: 35px;
-    background: #ffc107;
-    color: #333;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    flex-shrink: 0;
-}
-
-.rule-text {
-    flex: 1;
-}
-
-.rule-text strong {
-    color: #856404;
-}
-
-.practice-problem {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.practice-problem:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-.problem-header {
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    font-weight: 600;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f0f0f0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    animation: slideIn 0.5s ease;
 }
 
-.problem-badge {
-    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
-    color: #333;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 600;
-    font-size: 0.9rem;
+.step-count {
+    color: #17a2b8;
+    font-size: 1rem;
 }
 
-.problem-difficulty {
-    padding: 4px 10px;
+.demo-result {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    padding: 20px;
     border-radius: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    background: #e3f2fd;
-    color: #1976d2;
+    text-align: center;
 }
 
-.problem-content h6 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: #333;
+.demo-result .highlight {
+    background: #28a745;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 8px;
 }
 
-.answer-input-group {
+.final-answer {
+    font-size: 1.5rem;
+    color: #28a745;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* Step Walkthrough */
+.step-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.step-header {
     display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
 }
 
-.practice-input {
-    flex: 1;
-    max-width: 200px;
+.step-number {
+    font-weight: 700;
+    color: #17a2b8;
     font-size: 1.1rem;
-    padding: 10px;
-    border: 2px solid #ddd;
-    border-radius: 8px;
-    transition: border-color 0.2s;
 }
 
-.practice-input:focus {
-    border-color: #ffc107;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.1);
+.step-progress-dots {
+    display: flex;
+    gap: 8px;
 }
 
-.check-btn {
-    padding: 10px 25px;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: transform 0.2s;
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e9ecef;
+    transition: all 0.3s ease;
 }
 
-.check-btn:hover {
-    transform: scale(1.05);
+.dot.completed {
+    background: #28a745;
+}
+
+.dot.active {
+    background: #17a2b8;
+    transform: scale(1.3);
+}
+
+.step-content h5 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.step-visual {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.explanation-box {
+    background: #d1ecf1;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #17a2b8;
+}
+
+.example-visual {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.long-div-visual {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.division-bracket {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    display: inline-block;
+    text-align: left;
+    line-height: 1.8;
+}
+
+.division-bracket.highlighted {
+    border: 3px solid #17a2b8;
+}
+
+.quotient {
+    color: #28a745;
+}
+
+.dividend-highlight {
+    background: #ffc107;
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+
+.subtract-line {
+    color: #dc3545;
+}
+
+.remainder-line {
+    color: #fd7e14;
+}
+
+.success-box {
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #28a745;
+    text-align: center;
+}
+
+.success-box h4 {
+    color: #28a745;
+    font-size: 2rem;
+}
+
+.step-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* Practice Problems */
+.practice-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.practice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.problem-counter {
+    font-weight: 700;
+    color: #17a2b8;
+    font-size: 1.1rem;
+}
+
+.problem-text {
+    font-size: 2rem;
+    color: #2c3e50;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #d1ecf1 0%, #ffffff 100%);
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.answer-section {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.answer-input {
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 15px;
+    border: 3px solid #17a2b8;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.hint-area {
+    background: #e3f2fd;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border-left: 4px solid #17a2b8;
+    margin-top: 15px;
 }
 
 .feedback-area {
-    min-height: 40px;
-    margin-top: 10px;
-    padding: 12px;
-    border-radius: 8px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-top: 15px;
     font-weight: 600;
-    display: none;
-    animation: slideIn 0.3s ease-out;
+    text-align: center;
 }
 
-.feedback-area.show {
-    display: block;
-}
-
-.feedback-correct {
+.feedback-success {
     background: #d4edda;
     border: 2px solid #28a745;
     color: #155724;
 }
 
-.feedback-incorrect {
+.feedback-error {
     background: #f8d7da;
     border: 2px solid #dc3545;
     color: #721c24;
 }
 
+.feedback-warning {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    color: #856404;
+}
+
+.stars-inline {
+    font-size: 1.3rem;
+}
+
+.completion-card {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+    border: 3px solid #28a745;
+    border-radius: 20px;
+}
+
+.completion-card h3 {
+    color: #28a745;
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.completion-stats p {
+    font-size: 1.3rem;
+    color: #2c3e50;
+    margin: 15px 0;
+}
+
+.stars-display {
+    font-size: 3rem;
+    margin: 20px 0;
+}
+
+.score {
+    font-size: 2rem;
+    color: #17a2b8;
+    font-weight: 700;
+}
+
+/* Remainder Demo */
+.remainder-demo {
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 15px;
+}
+
+.remainder-example {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.remainder-example h6 {
+    color: #17a2b8;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.dots-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.dot-group {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
+}
+
+.leftover-group {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.equation-display {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 15px 0;
+}
+
+.explanation-text {
+    text-align: center;
+    color: #6c757d;
+}
+
+.key-takeaway {
+    background: linear-gradient(135deg, #fff3e0 0%, #ffffff 100%);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #ff9800;
+}
+
+.key-takeaway h6 {
+    color: #ff9800;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Animations */
 @keyframes slideIn {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateX(-20px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0);
     }
 }
 
-.practice-prompt {
+.confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    z-index: 9999;
+    animation: confettiFall 3s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    0% {
+        top: -10%;
+        opacity: 1;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+        transform: translateX(calc(-50vw + 100vw * var(--random))) rotate(720deg);
+    }
+}
+
+.screen-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 9998;
+    animation: flash 0.5s ease-out;
+    pointer-events: none;
+}
+
+@keyframes flash {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Completion Section */
+.completion-section {
     text-align: center;
-    padding: 30px;
-    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
-    border-radius: 12px;
-    color: #333;
+    padding: 60px 30px;
+    background: linear-gradient(135deg, #f8fff9 0%, #ffffff 100%);
+    border-radius: 20px;
+    border: 3px solid #28a745;
+    margin-top: 40px;
 }
 
-.practice-prompt p {
+.completion-content h2 {
+    font-size: 3rem;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.completion-content p {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+
+.completion-badges {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.completion-badges .badge {
     font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: #333;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(23, 162, 184, 0.3);
 }
 
+/* Responsive */
 @media (max-width: 768px) {
-    .answer-input-group {
+    .sharing-controls {
         flex-direction: column;
     }
     
-    .practice-input {
-        max-width: 100%;
+    .sharing-area {
+        padding: 20px;
     }
     
-    .example-visual {
-        flex-direction: column;
+    .share-group,
+    .remainder-box {
+        min-width: 120px;
     }
     
-    .facts {
-        grid-template-columns: 1fr;
+    .division-bracket {
+        font-size: 1.5rem;
+        padding: 20px;
+    }
+    
+    .problem-text {
+        font-size: 1.5rem;
+        padding: 20px;
     }
 }
 </style>
-
-<script>
-function checkAnswer(inputId, correctAnswer, feedbackId) {
-    const input = document.getElementById(inputId);
-    const feedback = document.getElementById(feedbackId);
-    const userAnswer = parseInt(input.value);
-    
-    if (!input.value || isNaN(userAnswer)) {
-        feedback.className = 'feedback-area feedback-incorrect show';
-        feedback.innerHTML = '⚠️ Please enter a number!';
-        return;
-    }
-    
-    if (userAnswer === correctAnswer) {
-        feedback.className = 'feedback-area feedback-correct show';
-        feedback.innerHTML = '🎉 Correct! Great job! You got it right!';
-        confetti(input);
-    } else {
-        feedback.className = 'feedback-area feedback-incorrect show';
-        feedback.innerHTML = `❌ Not quite. The correct answer is ${correctAnswer}. Try again!`;
-    }
-}
-
-function confetti(element) {
-    const rect = element.getBoundingClientRect();
-    for (let i = 0; i < 15; i++) {
-        const particle = document.createElement('div');
-        particle.style.position = 'fixed';
-        particle.style.left = rect.left + rect.width / 2 + 'px';
-        particle.style.top = rect.top + 'px';
-        particle.style.width = '8px';
-        particle.style.height = '8px';
-        particle.style.borderRadius = '50%';
-        particle.style.background = ['#ffc107', '#ff9800', '#28a745', '#17a2b8', '#667eea'][Math.floor(Math.random() * 5)];
-        particle.style.pointerEvents = 'none';
-        particle.style.zIndex = '9999';
-        document.body.appendChild(particle);
-        
-        const angle = (Math.random() * 360) * Math.PI / 180;
-        const velocity = 100 + Math.random() * 100;
-        const vx = Math.cos(angle) * velocity;
-        const vy = Math.sin(angle) * velocity - 200;
-        
-        let x = rect.left + rect.width / 2;
-        let y = rect.top;
-        let gravity = 500;
-        let startTime = Date.now();
-        
-        function animate() {
-            const elapsed = (Date.now() - startTime) / 1000;
-            x += vx * elapsed;
-            y += (vy * elapsed + 0.5 * gravity * elapsed * elapsed);
-            
-            particle.style.left = x + 'px';
-            particle.style.top = y + 'px';
-            particle.style.opacity = Math.max(0, 1 - elapsed * 2);
-            
-            if (elapsed < 1) {
-                requestAnimationFrame(animate);
-            } else {
-                particle.remove();
-            }
-            
-            startTime = Date.now();
-        }
-        
-        animate();
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    const inputs = document.querySelectorAll('.practice-input');
-    inputs.forEach(input => {
-        input.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                const checkBtn = this.nextElementSibling;
-                if (checkBtn) checkBtn.click();
-            }
-        });
-    });
-});
-</script>
 
 {% endblock %}
