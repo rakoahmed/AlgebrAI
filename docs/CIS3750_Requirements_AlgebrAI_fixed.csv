@@ -23,10 +23,10 @@ ReqID,Category,User,Requirement,Dependencies,Priority,TimeEstimate
 22,Must,Student,The student must be able to receive comprehensive tests made up of exercises/word problems at the end of a unit.,"18, 20, 21",10,14
 23,Must,Student,The student must be able to be effectively tested on material that was previously taught.,N/A,10,1
 24,Must,Student,The student must have their previously taught material tracked by the system.,N/A,10,1
-25,Must,Student,The student must have their previous test results tracked by the system.,22,20,1
+25,Must,Student,The student must have their previous test results tracked by the system.,22,10,1
 26,Must,Student,The student must be able to receive short exercises based on previously taught material.,24,10,1
-27,Must,Student,The student must receive real time feedback on exercises after answering given questions.,"20, 21",20,1
-28,Must,Student,The student must be able to receive exercises with several levels of difficulty.,"13, 20, 21",20,1
+27,Must,Student,The student must receive real time feedback on exercises after answering given questions.,"20, 21",10,1
+28,Must,Student,The student must be able to receive exercises with several levels of difficulty.,"13, 20, 21",10,1
 29,Must,Student,The student must be taught subjects in the order they should be understood in.,10,10,5
 30,Must,Student,The student must have their progress in overarching subjects tracked by the system.,N/A,10,1
 31,Must,Student,The student must be able to see their progress in learning a certain topic.,N/A,10,1
@@ -35,11 +35,11 @@ ReqID,Category,User,Requirement,Dependencies,Priority,TimeEstimate
 34,Must,System,The system must be able to log certain given questions on-demand.,N/A,10,1
 35,Must,Student,The student must be able to report issues in certain exercises to an administrator/teacher with the press of a button.,N/A,10,5
 36,Must,Student,The student must be able to receive a new exercise if they report issues with a previous exercise.,35,10,14
-37,Must,System,The system must inform the user that they're using an invalid login if they attempt to login with invalid credentials.,9,20,1
+37,Must,System,The system must inform the user that they're using an invalid login if they attempt to login with invalid credentials.,9,10,1
 38,Must,System,The system must have an options menu.,N/A,10,1
 39,Must,Student,The student must have the option to toggle exercises off.,38,10,1
 40,Must,Student,The student must have the option to skip content they already know.,N/A,10,3
-41,Must,Student,The student must have exercises graded with a certain margin of error for considering answers correct.,"20, 21",20,1
+41,Must,Student,The student must have exercises graded with a certain margin of error for considering answers correct.,"20, 21",10,1
 42,Must,System,The system must provide step-by-step reasoning for the given answers.,"21, 27",10,20
 43,Must,Student,The student must have their level of knowledge on the subject being taught gauged by the system.,N/A,10,1
 44,Must,Student,The student must receive different tests based on their estimated knowledge level in a given subject.,"22, 43",10,5
@@ -62,7 +62,7 @@ ReqID,Category,User,Requirement,Dependencies,Priority,TimeEstimate
 61,Should,System,The system should be able to keep track of how often a user is utilizing it.,N/A,20,1
 62,Should,Parent,The parent should be able to check how often a user is using the system.,61,40,14
 63,Should,Parent,The parent should be able to receive notifications when a specific student completes a milestone.,N/A,40,35
-64,Should,Teacher,The teacher should be able to see an average score on subjects based on all of the students linked to them.,"58, 59",40,5
+64,Should,Teacher,The teacher should be able to see an average score on subjects based on all of the students linked to them.,"58, 59",30,5
 65,Should,Parent,The parent should be able to see how a specific user's score compares to the average.,64,40,7
 66,Should,System,The system should be usable on Windows devices.,N/A,20,1
 67,Should,Student,The student should have the option to change font sizes.,38,30,1
