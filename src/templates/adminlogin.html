@@ -1,36 +1,14 @@
 {% extends "base.html" %}
-
+{% set ground = 'butter' %}
+{% block title %}Admin log in{% endblock %}
+{% block body_class %}quiet{% endblock %}
+{% block guest_links %}{% endblock %}
 {% block content %}
-{# Removed top-right back button; users now land on selection first #}
-
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header d-flex align-items-center justify-content-between">
-                <h3 class="text-center flex-grow-1 mb-0">Welcome to AlgebrAI...</h3>
-                <a href="{{ url_for('main.selection') }}" class="btn btn-back">← Back</a>
-            </div>
-            <div class="card-body">
-                <p class="text-center text-muted">Login to start learning</p>
-
-                <form method="POST">
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username</label>
-                        <input type="text" class="form-control" id="username" name="username"
-                            placeholder="Enter your username" required autofocus>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password"
-                            placeholder="Enter your password" required>
-                    </div>
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary">Admin Login</button>
-                    </div>
-                    <p class="text-center text-muted">Looking to make an admin account? Contact the administrators at rako@uoguelph.ca.</h3>
-                </form>
-            </div>
-        </div>
-    </div>
+<div class="wrap gate alone">
+  <div class="card">
+    <h1>Admin log in</h1>
+    <form method="POST" class="form">{{ ui.login_fields('Log in as admin') }}</form>
+    <a class="btn alt" href="mailto:rako@uoguelph.ca?subject=AlgebrAI%20admin%20account">Ask for an admin account</a>
+  </div>
 </div>
 {% endblock %}

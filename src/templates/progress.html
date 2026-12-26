@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% set ground = 'wine' %}
+{% block title %}Progress | AlgebrAI{% endblock %}
+{% block content %}
+{% set a = analytics %}
+<div class="wrap page">
+  <h1 class="sr">Learning Dashboard</h1>
+  <div class="score">
+    <div>
+      {% if a.total_attempts %}
+      <p class="huge">{{ '%.0f'|format(a.overall_accuracy * 100) }}%</p>
+      <p>{{ a.total_correct }} of {{ a.total_attempts }} problem{{ '' if a.total_attempts == 1 else 's' }} right.{% if a.best_streak > 1 %} Your best run is {{ a.best_streak }} in a row{% if a.current_streak > 1 %}, and you’re on {{ a.current_streak }} now{% endif %}.{% endif %}</p>
+      {% else %}
+      <h2 style="font-size:clamp(2.6rem,6vw,5rem);line-height:1">Nothing to show yet</h2>
+      <p style="margin:1.4rem 0 1.8rem;font-size:1.2rem">Solve a few problems and your progress will fill in here.</p>
+      <a class="btn" href="{{ url_for('main.practice') }}">Start practicing</a>
+      {% endif %}
+    </div>
+    <section class="gauges" aria-label="Your skills">
+      {% for c, p in mastery|order_mastery %}<a class="gauge" href="{{ url_for('main.practice', concepts=c) }}"><span>{{ c|skill_name }}</span>{{ ui.meter(p) }}<span>{{ '%.0f'|format(p * 100) }}%</span></a>{% endfor %}
+      <p class="soft">The line marks 80%, the goal for each skill. Tap a skill to practice it.</p>
+    </section>
+  </div>
+
+  <div class="report">
+    <div class="split">
+      <section class="card">
+        <h2>What to do next</h2>
+        <p>{{ a.next_recommendation }}</p>
+        {% if a.focus_areas %}<div class="row">{% for c in a.focus_areas %}<a class="btn small alt" href="{{ url_for('main.practice', concepts=c) }}">Practice {{ c|skill_name|lower }}</a>{% endfor %}</div>{% endif %}
+      </section>
+      <section class="card">
+        <h2>How you’re learning</h2>
+        {% if a.total_attempts %}<p>{{ a.learning_pattern }} {{ a.optimal_time }}</p>{% endif %}
+        <ul class="ticks">{% for t in a.study_tips %}<li>{{ t }}</li>{% endfor %}</ul>
+      </section>
+    </div>
+
+    {% if recent_attempts %}
+    <section class="card">
+      <h2>Time on your last {% if recent_attempts|length == 1 %}answer{% else %}{{ [30, recent_attempts|length]|min }} answers{% endif %}</h2>
+      <div class="key"><span style="--c:var(--right)">Right, above the line</span><span style="--c:var(--wrong)">Wrong, below the line</span></div>
+      <div class="strip" id="strip"></div>
+      <script type="application/json" id="strip-data">[{% for t in recent_attempts[:30]|reverse %}{{ {'q': t.item.prompt if t.item else 'Removed problem', 'ok': t.correct, 's': t.time_sec, 'h': t.hints_used}|tojson }}{% if not loop.last %},{% endif %}{% endfor %}]</script>
+    </section>
+    <section class="card">
+      <h2>Recent answers</h2>
+      <div class="scroll"><table class="table">
+        <thead><tr><th>Problem</th><th>Result</th><th class="r">Time</th><th class="r">Hints</th><th>When</th></tr></thead>
+        <tbody>{% for t in recent_attempts[:10] %}
+          <tr><td>{{ t.item.prompt if t.item else 'Removed problem' }}</td><td><b style="color:var(--{{ 'right' if t.correct else 'wrong' }})">{{ 'Right' if t.correct else 'Wrong' }}</b></td><td class="r">{{ '%.0f'|format(t.time_sec) }} s</td><td class="r">{{ t.hints_used }}</td><td><time datetime="{{ t.ts.isoformat() }}Z">{{ t.ts.strftime('%b %d, %H:%M') }}</time></td></tr>
+        {% endfor %}</tbody>
+      </table></div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/progress.js') }}"></script>{% endblock %}

@@ -2,58 +2,42 @@
 Tests for Flask routes and endpoints
 """
 import pytest
-import tempfile
-import os
-from src import create_app
+from src import create_app, routes
 from src.models import Student, Item, Attempt, Mastery
-from src.db import get_db_session
+from src.db import get_db_session, create_student
+
+STUDENT = {'username': 'testuser', 'password': 'test-password'}
 
 @pytest.fixture
-def app():
-    """Create test app with temporary database"""
-    db_fd, db_path = tempfile.mkstemp()
-    
+def client(tmp_path, monkeypatch):
+    """A test client on its own temporary database"""
+    monkeypatch.setenv('DATABASE_URL', f'sqlite:///{tmp_path}/test.db')
+    # Problem edits rewrite data/items.csv, so keep them away from the real file
+    monkeypatch.setattr(routes, '_export_items_to_csv', lambda session: None)
     app = create_app()
     app.config['TESTING'] = True
-    app.config['DATABASE_URL'] = f'sqlite:///{db_path}'
-    app.config['WTF_CSRF_ENABLED'] = False  # Disable CSRF for testing
-    
-    with app.app_context():
-        # Create test data
-        session = get_db_session()
-        
-        # Create test items
-        test_items = [
-            Item(id=1, prompt="Test 1", answer="1", concepts="basic", difficulty=0.3, hint1="Hint 1", hint2="Hint 2", solution="Solution 1"),
-            Item(id=2, prompt="Test 2", answer="2", concepts="advanced", prereqs="basic", difficulty=0.7, hint1="Hint 1", hint2="Hint 2", solution="Solution 2")
-        ]
-        
-        for item in test_items:
-            session.add(item)
-        session.commit()
-        session.close()
-    
-    yield app
-    
-    # Cleanup
-    os.close(db_fd)
-    os.unlink(db_path)
 
-@pytest.fixture
-def client(app):
-    """Create test client"""
+    session = get_db_session()
+    session.add_all([
+        Item(id=1, prompt="Test 1", answer="1", concepts="basic", difficulty=0.3, hint1="Hint 1", hint2="Hint 2", solution="Solution 1"),
+        Item(id=2, prompt="Test 2", answer="2", concepts="advanced", prereqs="basic", difficulty=0.7, hint1="Hint 1", hint2="Hint 2", solution="Solution 2"),
+    ])
+    session.commit()
+    session.close()
+    create_student(STUDENT['username'], STUDENT['password'], 'Test', 'User')
     return app.test_client()
 
-@pytest.fixture
-def runner(app):
-    """Create test CLI runner"""
-    return app.test_cli_runner()
-
-def test_index_redirect_to_login(client):
-    """Test that index redirects to login when not authenticated"""
+def test_index_redirects_to_landing_page(client):
+    """Test that index sends signed-out visitors to the landing page"""
     rv = client.get('/')
     assert rv.status_code == 302
-    assert '/login' in rv.location
+    assert '/selection' in rv.location
+
+def test_landing_page(client):
+    """Test that the landing page is public"""
+    rv = client.get('/selection')
+    assert rv.status_code == 200
+    assert b'Get x on its own' in rv.data
 
 def test_login_get(client):
     """Test login page loads"""
@@ -62,16 +46,19 @@ def test_login_get(client):
     assert b'Welcome to AlgebrAI' in rv.data
 
 def test_login_post_success(client):
-    """Test successful login creates/finds student"""
-    rv = client.post('/login', data={'username': 'testuser'})
-    assert rv.status_code == 302  # Redirect after successful login
-    
-    # Check that student was created
-    with client.application.app_context():
-        session = get_db_session()
-        student = session.query(Student).filter_by(username='testuser').first()
-        assert student is not None
-        session.close()
+    """Test that a student with the right password gets in"""
+    rv = client.post('/login', data=STUDENT)
+    assert rv.status_code == 302
+    assert client.get('/practice').status_code == 200
+
+@pytest.mark.parametrize('data', [
+    {'username': 'testuser', 'password': 'wrong'},
+    {'username': 'nobody', 'password': 'test-password'},
+])
+def test_login_post_rejected(client, data):
+    """Test that a wrong password or unknown username stays out"""
+    assert client.post('/login', data=data).status_code == 200
+    assert '/login' in client.get('/practice').location
 
 def test_login_post_empty_username(client):
     """Test login with empty username"""
@@ -88,17 +75,17 @@ def test_practice_requires_login(client):
 def test_practice_with_login(client):
     """Test practice page when logged in"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Access practice page
     rv = client.get('/practice')
     assert rv.status_code == 200
-    assert b'Problem' in rv.data
+    assert b'Check answer' in rv.data
 
 def test_submit_answer_correct(client):
     """Test submitting a correct answer"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Submit correct answer
     rv = client.post('/submit', data={
@@ -118,10 +105,20 @@ def test_submit_answer_correct(client):
         assert attempt.correct == True
         session.close()
 
+def test_submit_in_place(client):
+    """Test that the practice page can check an answer without reloading"""
+    client.post('/login', data=STUDENT)
+    rv = client.post('/submit', headers={'X-Requested-With': 'fetch'}, data={
+        'item_id': 1, 'answer': '1', 'time_sec': 10.0, 'hints_used': 0
+    })
+    assert rv.status_code == 200
+    assert rv.json['correct'] is True
+    assert rv.json['mastery']['basic']['after'] > rv.json['mastery']['basic']['before']
+
 def test_submit_answer_incorrect(client):
     """Test submitting an incorrect answer"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Submit incorrect answer
     rv = client.post('/submit', data={
@@ -145,7 +142,7 @@ def test_submit_answer_incorrect(client):
 def test_submit_numeric_answer(client):
     """Test numeric answer comparison"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Submit numeric answer with extra spaces
     rv = client.post('/submit', data={
@@ -167,7 +164,7 @@ def test_submit_numeric_answer(client):
 def test_get_hint(client):
     """Test hint endpoint"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Request hint
     rv = client.post('/hint', data={
@@ -177,15 +174,14 @@ def test_get_hint(client):
     assert rv.status_code == 200
     
     # Should return JSON with hint
-    import json
-    data = json.loads(rv.data)
+    data = rv.json
     assert 'hint' in data
     assert data['hint'] == 'Hint 1'  # First hint
 
 def test_get_second_hint(client):
     """Test getting second hint"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Request second hint
     rv = client.post('/hint', data={
@@ -194,8 +190,7 @@ def test_get_second_hint(client):
     })
     assert rv.status_code == 200
     
-    import json
-    data = json.loads(rv.data)
+    data = rv.json
     assert data['hint'] == 'Hint 2'  # Second hint
 
 def test_dashboard_requires_login(client):
@@ -207,7 +202,7 @@ def test_dashboard_requires_login(client):
 def test_dashboard_with_login(client):
     """Test dashboard when logged in"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     rv = client.get('/dashboard')
     assert rv.status_code == 200
@@ -216,7 +211,7 @@ def test_dashboard_with_login(client):
 def test_logout(client):
     """Test logout functionality"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Verify we can access protected page
     rv = client.get('/practice')
@@ -232,15 +227,15 @@ def test_logout(client):
     assert '/login' in rv.location
 
 def test_admin_page(client):
-    """Test admin page loads"""
+    """Test that admin page requires an admin login"""
     rv = client.get('/admin')
-    assert rv.status_code == 200
-    assert b'Admin Panel' in rv.data
+    assert rv.status_code == 302
+    assert '/adminlogin' in rv.location
 
 def test_mastery_updates_after_submission(client):
     """Test that mastery is updated after answer submission"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Submit correct answer
     client.post('/submit', data={
@@ -265,7 +260,7 @@ def test_mastery_updates_after_submission(client):
 def test_invalid_item_submission(client):
     """Test submitting answer for non-existent item"""
     # Login first
-    client.post('/login', data={'username': 'testuser'})
+    client.post('/login', data=STUDENT)
     
     # Submit answer for invalid item
     rv = client.post('/submit', data={
@@ -276,9 +271,10 @@ def test_invalid_item_submission(client):
     })
     assert rv.status_code == 302
     
-    # Should redirect back to practice with error message
-    rv = client.get('/practice', follow_redirects=True)
-    # Note: Would need to check for flash message in a real test
+    with client.application.app_context():
+        session = get_db_session()
+        assert session.query(Attempt).count() == 0
+        session.close()
 
 if __name__ == '__main__':
     pytest.main([__file__])

@@ -1,0 +1,27 @@
+{# Shared pieces: mastery bars, sign-in fields, admin tabs. #}
+{% macro meter(p) -%}
+<div class="meter" role="img" aria-label="{{ '%.0f'|format(p * 100) }} percent. The goal is 80 percent."><i style="--p:{{ p }}"></i></div>
+{%- endmacro %}
+
+{% macro login_fields(label) -%}
+<div class="field"><label for="username">Username</label><input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" value="{{ request.form.get('username', '') }}" required autofocus></div>
+<div class="field"><label for="password">Password</label><input class="input" type="password" id="password" name="password" autocomplete="current-password" required></div>
+<button class="btn" type="submit">{{ label }}</button>
+{%- endmacro %}
+
+{% macro admin_tabs(current) -%}
+<nav class="glass tabs" aria-label="Admin">
+  {% for key, endpoint, label in [('upload', 'main.admin', 'Upload'), ('problems', 'main.admin_problems', 'Problems'), ('add', 'main.admin_add_problem', 'Add a problem'), ('students', 'main.admin_students', 'Students')] %}
+  <a href="{{ url_for(endpoint) }}"{% if key == current %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{%- endmacro %}
+
+{# A worked example: columns of digits, or lines that meet at their equals sign #}
+{% macro example(text) -%}
+{% if '──' in text %}
+<div class="sum" role="img" aria-label="{{ text|replace('─', '')|replace('\n', ' ') }}">{% for line in text.split('\n') %}{% if '──' in line %}<hr>{% else %}<div>{% for ch in line %}<span>{{ ch }}</span>{% endfor %}</div>{% endif %}{% endfor %}</div>
+{% else %}
+<div class="lines">{% for line in text.split('\n') %}{% set l, r = line.split('=', 1) %}<span>{{ l|trim }}</span><span>= {{ r|trim }}</span>{% endfor %}</div>
+{% endif %}
+{%- endmacro %}

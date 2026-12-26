@@ -1,53 +1,25 @@
 {% extends "base.html" %}
-
+{% set ground = 'pink' %}
+{% block title %}Create an AlgebrAI account{% endblock %}
+{% block body_class %}quiet{% endblock %}
+{% block guest_links %}{% endblock %}
 {% block content %}
-
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header">
-                <h3 class="text-center">Signing up for the first time?</h3>
-            </div>
-            <div class="card-body">
-                <form method="POST" action="{{ url_for('main.register') }}">
-                    <div class="mb-3">
-                        <label for="firstname" class="form-label">First Name</label>
-                        <input type="text" class="form-control" id="firstname" name="firstname"
-                            placeholder="Enter your first name" required autofocus>
-                    </div>
-                    <div class="mb-3">
-                        <label for="lastname" class="form-label">Last Name</label>
-                        <input type="text" class="form-control" id="lastname" name="lastname"
-                            placeholder="Enter your last name" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username</label>
-                        <input type="text" class="form-control" id="username" name="username"
-                            placeholder="Enter your username" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password"
-                            placeholder="Enter your password" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password2" class="form-label">Confirm Your Password</label>
-                        <input type="password" class="form-control" id="password2" name="password2"
-                            placeholder="Confirm your password" required>
-                    </div>
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary">Sign Up</button>
-                    </div>
-
-                    <p class="text-center text-muted mb-1 mt-3">Already have an account?</p>
-                    <div class="d-grid">
-                        <a href="{{ url_for('main.login') }}" class="btn btn-primary">
-                            Log in instead!
-                        </a>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+{% set f = request.form %}
+<div class="wrap gate">
+  <div class="card">
+    <h1 class="one-line">Create an account</h1>
+    <form method="POST" action="{{ url_for('main.register') }}" class="form" data-signup>
+      <div class="two">
+        <div class="field"><label for="firstname">First name</label><input class="input" id="firstname" name="firstname" autocomplete="given-name" value="{{ f.get('firstname', '') }}" required autofocus></div>
+        <div class="field"><label for="lastname">Last name</label><input class="input" id="lastname" name="lastname" autocomplete="family-name" value="{{ f.get('lastname', '') }}" required></div>
+      </div>
+      <div class="field"><label for="username">Username</label><input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="50" value="{{ f.get('username', '') }}" required></div>
+      <div class="field"><label for="password">Password</label><input class="input" type="password" id="password" name="password" autocomplete="new-password" maxlength="50" required></div>
+      <div class="field"><label for="password2">Password again</label><input class="input" type="password" id="password2" name="password2" autocomplete="new-password" maxlength="50" required></div>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+    <a class="btn alt" href="{{ url_for('main.login') }}">I already have an account</a>
+  </div>
+  <div data-scale></div>
 </div>
 {% endblock %}
