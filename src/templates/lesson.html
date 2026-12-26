@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% set ground = skill.color %}
+{% block title %}{{ skill.name }} lesson | AlgebrAI{% endblock %}
+{% block content %}
+<div class="wrap page" id="lesson" data-slug="{{ skill.slug }}">
+  <div class="lesson-top"><div><h1>{{ skill.name }}</h1><p>{{ skill.idea }}</p></div><a class="btn small alt" href="{{ url_for('main.tutorials') }}">All lessons</a></div>
+  <ol class="steps" aria-label="Activities">
+    {% for a in skill.activities %}<li><button type="button" data-step="{{ loop.index0 }}" data-i="{{ loop.index }}">{{ a }}</button></li>{% endfor %}
+  </ol>
+  <section class="card stage" id="stage" aria-live="polite"></section>
+  <div class="finish" id="finish" hidden>
+    <div class="stack"><h2>Lesson finished</h2><p>You did all five. Now try it on real problems.</p></div>
+    <a class="btn" href="{{ url_for('main.practice', concepts=skill.key) }}">Practice {{ skill.name|lower }}</a>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/lesson.js') }}"></script>{% endblock %}

@@ -277,7 +277,7 @@ def check_advancement(mastery: dict, attempt_counts: dict = None, target_concept
 def get_mastery_summary(mastery: dict) -> dict:
     """Return mastery summary stats"""
     if not mastery:
-        return {'total_concepts': 0, 'mastered': 0, 'avg_mastery': 0.0}
+        return {'total_concepts': 0, 'mastered': 0, 'avg_mastery': 0.0, 'ready_to_advance': False}
     mastered_count = sum(1 for p in mastery.values() if p >= ADVANCE_THRESH)
     avg_mastery = sum(mastery.values()) / len(mastery)
     return {

@@ -7,15 +7,21 @@ from datetime import datetime, timedelta
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, jsonify
 from .models import Student, Item, Attempt
 from .db import get_db_session, get_or_create_student, get_student_mastery, update_student_mastery, get_student_attempt_counts, student_exists, create_student, attempt_login, proper_login, is_admin, get_student_attempted_items
-from .auth import login_required, login_student, logout_student, get_current_student_id
-from .policy import choose_next_item, check_advancement, get_mastery_summary
+from .auth import login_required, admin_required, redirect_after_login, login_student, logout_student, get_current_student_id
+from .policy import choose_next_item, check_advancement, get_mastery_summary, PREREQ_THRESH, ADVANCE_THRESH
 from .bkt import update_mastery_from_attempt
 from .constants import DEFAULT_INITIAL_MASTERY
 from .services import get_hint_for_item, rewrite_hint_friendly, generate_multiple_choice_options
 from .csv_loader import load_items_from_csv
 from .feedback import feedback_generator
+from .content import SKILLS, SKILL_BY_KEY, skill_name, order_mastery, difficulty_word
+from . import bkt as bkt_model
 number_of_questions_into_repeat=6
 main_bp = Blueprint('main', __name__)
+
+main_bp.add_app_template_filter(skill_name)
+main_bp.add_app_template_filter(order_mastery)
+main_bp.add_app_template_filter(difficulty_word)
 
 @main_bp.app_context_processor
 def inject_user():
@@ -103,16 +109,36 @@ def login():
         student_id = proper_login(username)
         login_student(student_id)
         
-        next_page = request.args.get('next')
-        if next_page:
-            return redirect(next_page)
-        return redirect(url_for('main.practice'))
+        return redirect_after_login('main.practice')
     
     return render_template('login.html')
 
 @main_bp.route('/selection')
 def selection():
-    return render_template('selection.html')
+    """Public landing page"""
+    with get_db_session() as db:
+        items = sorted(db.query(Item).all(), key=lambda i: i.difficulty or 0)
+        by_skill = {}
+        for item in items:
+            for concept in item.get_concepts_list():
+                by_skill.setdefault(concept, []).append(item)
+
+        # The landing page demos use real problems and the tutor's own settings
+        def short(item):
+            return item.prompt.replace('Compute ', '').replace('Solve: ', '')
+
+        ladder = {c: {'count': len(found), 'first': short(found[0]), 'last': short(found[-1])}
+                  for c, found in by_skill.items()}
+        demo = {c: [{'q': short(i), 'a': i.answer, 'w': i.solution or '',
+                     'options': generate_multiple_choice_options(i)} for i in found[:4]]
+                for c, found in by_skill.items() if c in SKILL_BY_KEY}
+        nudge = next(({'q': short(i), 'steps': [i.hint1, i.hint2, i.solution]}
+                      for i in by_skill.get('linear_equations', []) if i.hint1 and i.hint2 and i.solution), None)
+    bkt = {'guess': bkt_model.GUESS, 'slip': bkt_model.SLIP, 'learn': bkt_model.LEARN,
+           'cap': bkt_model.MAX_CHANGE_PER_UPDATE, 'start': 0.30,
+           'opens': PREREQ_THRESH, 'goal': ADVANCE_THRESH}
+    return render_template('selection.html', skills=SKILLS, ladder=ladder, total_items=len(items),
+                           demo=demo, nudge=nudge, bkt=bkt)
 
 @main_bp.route('/adminlogin', methods=['GET', 'POST'])
 def adminlogin():
@@ -139,10 +165,7 @@ def adminlogin():
         student_id = proper_login(username)
         login_student(student_id)
 
-        next_page = request.args.get('next')
-        if next_page:
-            return redirect(next_page)
-        return redirect(url_for('main.admin'))
+        return redirect_after_login('main.admin')
     return render_template('adminlogin.html')
 
 @main_bp.route('/logout')
@@ -306,36 +329,49 @@ def submit_answer(con=None):
         updated_mastery = get_student_mastery(student_id)
         updated_attempt_counts = get_student_attempt_counts(student_id)
         
-        # Flash result with smart feedback
+        # Collect feedback. Shown in place for fetch requests, flashed otherwise.
+        messages = []
         if is_correct:
             smart_message = feedback_generator.get_success_feedback(
                 student_id, item_id, hints_used, time_sec, updated_mastery
             )
-            flash(smart_message, 'success')
+            messages.append((smart_message, 'success'))
             
             # Check for concept mastery milestones
             for concept, mastery_level in mastery_changes.items():
                 milestone_msg = feedback_generator.get_milestone_feedback(
                     'concept_mastery', 
-                    concept=concept.replace('_', ' ').title(),
+                    concept=skill_name(concept).lower(),
                     mastery=mastery_level
                 )
-                flash(milestone_msg, 'success')
+                messages.append((milestone_msg, 'success'))
             
             # Check for overall advancement milestone using intelligent criteria
             if check_advancement(updated_mastery, updated_attempt_counts):
                 milestone_msg = feedback_generator.get_milestone_feedback(
                     'ready_advance'
                 )
-                flash(milestone_msg, 'info')
+                messages.append((milestone_msg, 'info'))
         else:
             # Use encouraging feedback for incorrect answers
             encouraging_feedback = feedback_generator.get_incorrect_answer_feedback(item.answer)
-            # Show incorrect feedback in red (error category maps to Bootstrap danger)
-            flash(encouraging_feedback, 'error')
+            messages.append((encouraging_feedback, 'error'))
             if hints_used > 0:
                 encouragement = feedback_generator.get_encouragement_feedback('hint_used')
-                flash(encouragement, 'info')     
+                messages.append((encouragement, 'info'))
+
+        if request.headers.get('X-Requested-With') == 'fetch':
+            return jsonify({
+                'correct': is_correct,
+                'answer': item.answer,
+                'solution': item.solution or '',
+                'messages': [text for text, _ in messages],
+                'mastery': {c: {'before': current_mastery.get(c, DEFAULT_INITIAL_MASTERY),
+                                'after': updated_mastery.get(c, 0.0)} for c in concepts}
+            })
+
+        for text, category in messages:
+            flash(text, category)
         if con2==None:
             return redirect(url_for('main.practice'))
         return redirect(url_for('main.practice')+str(con2))
@@ -380,37 +416,8 @@ def get_hint():
 @main_bp.route('/dashboard')
 @login_required
 def dashboard():
-    """Student dashboard showing progress"""
-    student_id = get_current_student_id()
-    session_obj = get_db_session()
-    
-    try:
-        # Get mastery data
-        mastery = get_student_mastery(student_id)
-        mastery_summary = get_mastery_summary(mastery)
-        
-        # Get recent attempts
-        recent_attempts = session_obj.query(Attempt)\
-            .filter_by(student_id=student_id)\
-            .order_by(Attempt.ts.desc())\
-            .limit(10)\
-            .all()
-        
-        # Add item info to attempts
-        attempts_with_items = []
-        for attempt in recent_attempts:
-            item = session_obj.query(Item).filter_by(id=attempt.item_id).first()
-            attempts_with_items.append({
-                'attempt': attempt,
-                'item': item
-            })
-        
-        return render_template('dashboard.html',
-                             mastery=mastery,
-                             mastery_summary=mastery_summary,
-                             recent_attempts=attempts_with_items)
-    finally:
-        session_obj.close()
+    """Same page as /analytics, kept for existing links"""
+    return analytics()
 
 @main_bp.route('/analytics')
 @login_required
@@ -443,7 +450,7 @@ def analytics():
         analytics = calculate_learning_analytics(all_attempts, mastery)
         print(f"DEBUG Analytics: Calculated analytics: {analytics}")
         
-        return render_template('analytics.html', 
+        return render_template('progress.html', 
                              mastery=mastery,
                              analytics=analytics,
                              recent_attempts=all_attempts)
@@ -459,12 +466,12 @@ def calculate_learning_analytics(attempts, mastery):
             'total_attempts': 0,
             'current_streak': 0,
             'best_streak': 0,
-            'learning_pattern': 'Start practicing to see your learning pattern!',
+            'learning_pattern': 'Solve a few problems to see how you learn.',
             'trend': 'stable',
-            'optimal_time': 'Practice more to determine your optimal study time',
-            'next_recommendation': 'Begin with basic problems to build confidence',
+            'optimal_time': 'Solve a few more to see your pace.',
+            'next_recommendation': 'Start with addition and subtraction. They open up the rest.',
             'focus_areas': [],
-            'study_tips': ['Start with easier problems', 'Use hints when needed', 'Practice regularly']
+            'study_tips': ['Read the problem twice', 'Use a hint when you are stuck', 'Do a little often']
         }
     
     total_attempts = len(attempts)
@@ -492,13 +499,13 @@ def calculate_learning_analytics(attempts, mastery):
     
     # Determine learning pattern
     if overall_accuracy >= 0.8:
-        learning_pattern = "🌟 Excellent learner! You consistently solve problems correctly."
+        learning_pattern = "You get most problems right."
     elif overall_accuracy >= 0.6:
-        learning_pattern = "📈 Steady progress! You're building strong understanding."
+        learning_pattern = "You get more right than wrong, and it is building."
     elif current_streak >= 3:
-        learning_pattern = "🔥 Hot streak! You're in the zone right now."
+        learning_pattern = "You are on a good run right now."
     else:
-        learning_pattern = "🌱 Growing learner! Keep practicing to build momentum."
+        learning_pattern = "This is still new, so expect some misses."
     
     # Determine trend
     if len(attempts) >= 10:
@@ -517,14 +524,15 @@ def calculate_learning_analytics(attempts, mastery):
         trend = 'stable'
     
     # Calculate average response time
-    avg_time = sum(a.time_sec for a in attempts if a.time_sec > 0) / len([a for a in attempts if a.time_sec > 0]) if attempts else 0
+    timed = [a.time_sec for a in attempts if a.time_sec and a.time_sec > 0]
+    avg_time = sum(timed) / len(timed) if timed else 0
     
     if avg_time < 20:
-        optimal_time = "⚡ You work quickly! Consider slowing down to double-check answers."
+        optimal_time = "You work fast. Take a second look before you check an answer."
     elif avg_time < 60:
-        optimal_time = "🎯 Great pacing! You balance speed with accuracy well."
+        optimal_time = "Your pace is steady."
     else:
-        optimal_time = "🤔 Take your time to think through problems carefully."
+        optimal_time = "You take your time, which is fine."
     
     # Focus areas (concepts with lowest mastery)
     focus_areas = []
@@ -534,26 +542,26 @@ def calculate_learning_analytics(attempts, mastery):
     
     # Next recommendation
     if overall_accuracy >= 0.8:
-        next_recommendation = "🚀 Ready for advanced challenges! Try harder problems."
+        next_recommendation = "Go for harder problems. You are ready for them."
     elif current_streak >= 3:
-        next_recommendation = "🔥 Keep the momentum! Continue with similar difficulty."
+        next_recommendation = "Keep going with problems like the last few."
     elif overall_accuracy < 0.5:
-        next_recommendation = "🌱 Focus on fundamentals. Use hints liberally."
+        next_recommendation = "Stay with the basics for now, and use the hints."
     else:
-        next_recommendation = "📈 You're improving! Mix easy and medium problems."
+        next_recommendation = "Mix easy and medium problems."
     
     # Study tips
     study_tips = []
     if overall_accuracy < 0.6:
-        study_tips.append("Use hints to understand problem-solving steps")
-        study_tips.append("Review incorrect answers to learn from mistakes")
+        study_tips.append("Open the hints to see how a problem breaks down")
+        study_tips.append("Look back at the ones you missed below")
     if avg_time > 90:
-        study_tips.append("Practice mental math to improve speed")
+        study_tips.append("Do some quick sums in your head to get faster")
     if current_streak == 0:
-        study_tips.append("Start with easier problems to build confidence")
+        study_tips.append("Do one easy problem to get going again")
     
     if not study_tips:
-        study_tips = ["Keep up the excellent work!", "Challenge yourself with harder problems"]
+        study_tips = ["Try typing answers instead of choosing them", "Do a lesson on your lowest skill"]
     
     return {
         'overall_accuracy': overall_accuracy,
@@ -570,11 +578,13 @@ def calculate_learning_analytics(attempts, mastery):
     }
 
 @main_bp.route('/admin')
+@admin_required
 def admin():
     """Admin page for managing items"""
     return render_template('admin.html')
 
 @main_bp.route('/admin/upload', methods=['POST'])
+@admin_required
 def admin_upload():
     """Upload CSV file with new items"""
     if 'file' not in request.files:
@@ -610,6 +620,7 @@ def admin_upload():
     return redirect(url_for('main.admin'))
 
 @main_bp.route('/admin/create-sample')
+@admin_required
 def admin_create_sample():
     """Create sample CSV file"""
     flash('Sample CSV creation removed. Use your existing data/items.csv file.', 'info')
@@ -628,13 +639,14 @@ def concepts():
         mastery_summary = get_mastery_summary(mastery)
         
         return render_template('concepts.html',
+                             skills=SKILLS,
                              mastery=mastery,
                              mastery_summary=mastery_summary)
     finally:
         session_obj.close()
 
 @main_bp.route('/admin/problems')
-@login_required
+@admin_required
 def admin_problems():
     """View and manage all problems"""
     session_obj = get_db_session()
@@ -645,7 +657,7 @@ def admin_problems():
         session_obj.close()
 
 @main_bp.route('/admin/problem/add', methods=['GET', 'POST'])
-@login_required
+@admin_required
 def admin_add_problem():
     """Add a new problem"""
     if request.method == 'POST':
@@ -681,7 +693,7 @@ def admin_add_problem():
     return render_template('admin_problem_form.html', item=None)
 
 @main_bp.route('/admin/problem/<int:item_id>/edit', methods=['GET', 'POST'])
-@login_required
+@admin_required
 def admin_edit_problem(item_id):
     """Edit an existing problem"""
     session_obj = get_db_session()
@@ -714,7 +726,7 @@ def admin_edit_problem(item_id):
         session_obj.close()
 
 @main_bp.route('/admin/problem/<int:item_id>/delete', methods=['POST'])
-@login_required
+@admin_required
 def admin_delete_problem(item_id):
     """Delete a problem"""
     session_obj = get_db_session()
@@ -738,7 +750,7 @@ def admin_delete_problem(item_id):
     return redirect(url_for('main.admin_problems'))
 
 @main_bp.route('/admin/students')
-@login_required
+@admin_required
 def admin_students():
     """View all registered students"""
     session_obj = get_db_session()
@@ -792,44 +804,34 @@ def tutorials():
     """Landing page for tutorials"""
     student_id = get_current_student_id()
     mastery = get_student_mastery(student_id)
-    return render_template('tutorials.html', mastery=mastery)
+    return render_template('tutorials.html', mastery=mastery, skills=SKILLS)
 
 @main_bp.route('/tutorials/addition')
 @login_required
 def tutorial_addition():
     """Addition tutorial page"""
-    student_id = get_current_student_id()
-    mastery = get_student_mastery(student_id)
-    return render_template('tutorial_addition.html', mastery=mastery)
+    return render_template('lesson.html', skill=SKILL_BY_KEY['add'])
 
 @main_bp.route('/tutorials/subtraction')
 @login_required
 def tutorial_subtraction():
     """Subtraction tutorial page"""
-    student_id = get_current_student_id()
-    mastery = get_student_mastery(student_id)
-    return render_template('tutorial_subtraction.html', mastery=mastery)
+    return render_template('lesson.html', skill=SKILL_BY_KEY['subtract'])
 
 @main_bp.route('/tutorials/multiplication')
 @login_required
 def tutorial_multiplication():
     """Multiplication tutorial page"""
-    student_id = get_current_student_id()
-    mastery = get_student_mastery(student_id)
-    return render_template('tutorial_multiplication.html', mastery=mastery)
+    return render_template('lesson.html', skill=SKILL_BY_KEY['multiply'])
 
 @main_bp.route('/tutorials/division')
 @login_required
 def tutorial_division():
     """Division tutorial page"""
-    student_id = get_current_student_id()
-    mastery = get_student_mastery(student_id)
-    return render_template('tutorial_division.html', mastery=mastery)
+    return render_template('lesson.html', skill=SKILL_BY_KEY['divide'])
 
 @main_bp.route('/tutorials/equations')
 @login_required
 def tutorial_equations():
     """Equations tutorial page"""
-    student_id = get_current_student_id()
-    mastery = get_student_mastery(student_id)
-    return render_template('tutorial_equations.html', mastery=mastery)
+    return render_template('lesson.html', skill=SKILL_BY_KEY['linear_equations'])

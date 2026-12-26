@@ -1,452 +1,63 @@
 {% extends "base.html" %}
-
+{% set ground = 'blue' %}
+{% block title %}Practice | AlgebrAI{% endblock %}
+{% block body_class %}practice{% endblock %}
 {% block content %}
-<div class="row">
-    <div class="col-lg-8">
-        {% if mastery_summary.ready_to_advance %}
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <div class="d-flex align-items-center gap-2">
-                <span class="fw-bold">🎉 Congratulations!</span>
-                <span>You've mastered all concepts! You're ready to advance to the next level.</span>
-            </div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+<div class="wrap page">
+  <h1 class="sr">Practice</h1>
+  <div class="work">
+    <div>
+      {% if item %}
+      {% set main = item.get_concepts_list()[0] if item.get_concepts_list() else '' %}
+      <div class="card sheet" id="sheet">
+        <div class="sheet-top">
+          <span>{{ item.get_concepts_list()|map('skill_name')|join(', ') }}, {{ item.difficulty|difficulty_word|lower }}</span>
+          {% if main in mastery %}
+          <details class="pop"><summary><span>Why<span class="wide"> this problem</span>?</span></summary><p>The tutor puts you at {{ '%.0f'|format(mastery[main] * 100) }}% on {{ main|skill_name|lower }}. It looks for problems on skills you still need, at a difficulty near your level, and skips the ones you just saw.</p></details>
+          {% endif %}
         </div>
-        {% endif %}
+        <p class="prompt{% if item.prompt|length > 26 %} long{% endif %}" id="prompt">{{ item.prompt }}</p>
+        <div class="picture" id="model" aria-hidden="true" hidden></div>
 
-        {% if item %}
-        <div class="card">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <h4>🎯 Challenge Time!</h4>
-                <div class="d-flex align-items-center gap-2">
-                    <span class="difficulty-badge 
-                        {% if item.difficulty <= 0.2 %}difficulty-easy
-                        {% elif item.difficulty <= 0.4 %}difficulty-medium
-                        {% else %}difficulty-hard{% endif %}">
-                        {% if item.difficulty <= 0.2 %}🟢 Easy Peasy
-                        {% elif item.difficulty <= 0.4 %}🟡 Just Right
-                        {% else %}🔴 Challenge Mode{% endif %}
-                    </span>
-                    <div class="ai-indicator" title="AI picked this just for you!">
-                        <span class="ai-brain">🤖</span>
-                        <small class="ai-text">AI Picked</small>
-                    </div>
-                </div>
-            </div>
-            <div class="card-body">
-                <h5 class="mb-4">{{ item.prompt }}</h5>
-
-                <!-- Answer Mode Toggle -->
-                <div class="d-flex justify-content-start mb-3 align-items-center gap-3 answer-mode-row">
-                    <span class="answer-mode-label">Answer mode</span>
-                    <div id="answer-mode-toggle" class="mode-toggle" aria-label="Answer mode toggle">
-                        <button type="button" class="toggle-btn" id="mode-mcq-btn" onclick="setAnswerMode('mcq')">MCQ</button>
-                        <button type="button" class="toggle-btn" id="mode-text-btn" onclick="setAnswerMode('text')">Typing</button>
-                    </div>
-                </div>
-
-                <div id="hint-area" class="mb-3" style="display: none;">
-                    <div class="alert alert-info">
-                        <strong>Hint:</strong> <span id="hint-text"></span>
-                    </div>
-                </div>
-
-                <!-- Encouraging Message -->
-                <div class="encouragement-banner">
-                    <span class="encouragement-emoji">💪</span>
-                    <span class="encouragement-text">You've got this! Take your time and think it through.</span>
-                    <span class="encouragement-emoji">🌟</span>
-                </div>
-
-                <form method="POST" action="{{ url_for('main.submit_answer')+concepts }}" id="answer-form">
-                    <input type="hidden" name="item_id" value="{{ item.id }}">
-                    <input type="hidden" name="time_sec" id="time_sec" value="0">
-                    <input type="hidden" name="hints_used" id="hints_used" value="0">
-                    <input type="hidden" name="mode" id="answer_mode" value="mcq">
-
-                    <!-- MCQ Block -->
-                    <div class="mb-3" id="mcq-block">
-                        <label class="form-label">
-                            <span class="answer-icon">📝</span>
-                            Choose an answer:
-                        </label>
-                        <div class="list-group">
-                            {% for opt in options %}
-                            <label class="list-group-item d-flex align-items-center gap-2">
-                                <input class="form-check-input me-2 mcq-input" type="radio" name="answer" value="{{ opt }}">
-                                <span>{{ opt }}</span>
-                            </label>
-                            {% endfor %}
-                        </div>
-                    </div>
-
-                    <!-- Text Block -->
-                    <div class="mb-3" id="text-block" style="display: none;">
-                        <label for="answer-text" class="form-label">
-                            <span class="answer-icon">✏️</span>
-                            Your Answer:
-                        </label>
-                        <div class="answer-input-container">
-                            <input type="text" class="form-control answer-input" id="answer-text" name="answer"
-                                placeholder="Type your answer here... 🤔">
-                            <div class="input-decoration"></div>
-                        </div>
-                    </div>
-
-                    <div class="button-container">
-                        <button type="submit" class="btn btn-primary submit-btn">
-                            <span class="btn-icon">🚀</span>
-                            Submit Answer
-                        </button>
-                        <button type="button" class="btn btn-outline-info hint-btn" id="hint-btn" onclick="getHint()">
-                            <span class="btn-icon">💡</span>
-                            Get Hint
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Success Messages (hidden by default) -->
-                <div class="success-celebration" id="success-celebration" style="display: none;">
-                    <div class="celebration-content">
-                        <div class="celebration-emoji">🎉</div>
-                        <div class="celebration-text">Awesome job!</div>
-                        <div class="celebration-stars">⭐⭐⭐</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {% if mastery %}
-        <!-- Stats Section (moved from progress card) -->
-        <div class="card mt-3">
-            <div class="card-body">
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <div class="stat-icon">🎯</div>
-                        <div class="stat-value">{{ mastery_summary.mastered }}</div>
-                        <div class="stat-label">Mastered</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">📚</div>
-                        <div class="stat-value">{{ mastery_summary.total_concepts }}</div>
-                        <div class="stat-label">Total</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">⏱️</div>
-                        <div class="stat-value" id="session-timer">0m</div>
-                        <div class="stat-label">Study Time</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {% endif %}
-
-        
-
-        {% else %}
-        <div class="alert alert-warning">
-            <h5>No problems available</h5>
-            <p>Please contact your instructor.</p>
-        </div>
-        {% endif %}
+        <form method="POST" action="{{ url_for('main.submit_answer') + concepts }}" id="answer-form" class="form">
+          <input type="hidden" name="item_id" value="{{ item.id }}">
+          <input type="hidden" name="time_sec" value="0">
+          <input type="hidden" name="hints_used" value="0">
+          <fieldset class="answers" id="mcq"><legend class="sr">Choose an answer</legend>
+            {% for opt in options %}
+            <label><input type="radio" name="answer" value="{{ opt }}" required><span>{{ opt|replace('-', '−') }}</span></label>
+            {% endfor %}
+          </fieldset>
+          <fieldset class="type" id="typed" hidden disabled>
+            <label for="answer-text">{% if 'x' in item.prompt %}<span class="x">x</span> {% endif %}=</label>
+            <input class="input" id="answer-text" name="answer" inputmode="decimal" autocomplete="off" required aria-label="Your answer">
+            <button class="btn alt sign" type="button" id="sign" aria-label="Switch between positive and negative">+/−</button>
+          </fieldset>
+          <ul class="hints" id="hints" aria-live="polite"></ul>
+          <div class="row" id="actions">
+            <button class="btn" type="submit">Check answer</button>
+            <button class="btn alt" type="button" id="hint" data-url="{{ url_for('main.get_hint') }}">Get a hint</button>
+            <button class="btn ghost" type="button" id="mode">Type my answer</button>
+          </div>
+        </form>
+        <div id="verdict" role="status"></div>
+      </div>
+      {% else %}
+      <div class="card stack"><h2>No problems here yet</h2><p>Ask your teacher to add some problems for this skill.</p></div>
+      {% endif %}
     </div>
 
-    <div class="col-lg-4">
-        <div class="sticky-sidebar">
-        <!-- Quick Tips Card (relocated to right column for visibility) -->
-        <div class="card mb-3">
-            <div class="card-header">
-                <h6>💡 Quick Tips</h6>
-            </div>
-            <div class="card-body">
-                <div class="tip-item">
-                    <span class="tip-emoji">🎯</span>
-                    <small>Take your time to think through each problem</small>
-                </div>
-                <div class="tip-item">
-                    <span class="tip-emoji">💡</span>
-                    <small>Use hints when you're stuck - that's how you learn!</small>
-                </div>
-                <div class="tip-item">
-                    <span class="tip-emoji">⏰</span>
-                    <small>Take breaks every 20 minutes to stay focused</small>
-                </div>
-            </div>
-        </div>
-        <!-- Progress Card with Fun Elements -->
-        <div class="card">
-            <div class="card-header">
-                <h6>🚀 Your Learning Journey</h6>
-            </div>
-            <div class="card-body">
-                {% if mastery %}
-                <!-- Overall Progress Circle -->
-                <div class="text-center mb-4">
-                    <div class="progress-circle-container">
-                        <div class="progress-circle" data-percentage="{{ (mastery_summary.avg_mastery * 100)|round }}">
-                            <div class="progress-circle-inner">
-                                <span class="progress-percentage">{{ (mastery_summary.avg_mastery * 100)|round }}%</span>
-                                <small class="progress-label">Complete!</small>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-2">
-                        {% if mastery_summary.avg_mastery >= 0.8 %}
-                        <span class="achievement-badge">🏆 Math Champion!</span>
-                        {% elif mastery_summary.avg_mastery >= 0.6 %}
-                        <span class="achievement-badge">⭐ Great Progress!</span>
-                        {% elif mastery_summary.avg_mastery >= 0.4 %}
-                        <span class="achievement-badge">🌟 Keep Going!</span>
-                        {% else %}
-                        <span class="achievement-badge">🌱 Just Started!</span>
-                        {% endif %}
-                    </div>
-                    <!-- Motivation moved up for visibility -->
-                    <div class="motivation-box mt-3">
-                        <div class="motivation-icon">🤖</div>
-                        <div class="motivation-text">
-                            <small>AI is tracking your learning patterns to help you succeed!</small>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Concept Progress with Emojis -->
-                <div class="concept-list">
-                {% for concept, p_mastery in mastery.items() %}
-                <div class="concept-progress-item mb-3">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="concept-name">
-                            {% set c = concept.lower() %}
-                            {% set emoji = '🧮' %}
-                            {% if 'add' in c %}{% set emoji = '➕' %}
-                            {% elif 'sub' in c or 'minus' in c %}{% set emoji = '➖' %}
-                            {% elif 'mul' in c or 'times' in c %}{% set emoji = '✖️' %}
-                            {% elif 'div' in c or '÷' in c %}{% set emoji = '➗' %}
-                            {% elif 'eq' in c or 'equation' in c %}{% set emoji = '📐' %}{% endif %}
-                            {{ emoji }}
-                            <span class="concept-emoji">{{ concept.replace('_', ' ').title() }}</span>
-                        </span>
-                        <span class="mastery-badge 
-                                {% if p_mastery >= 0.8 %}mastery-excellent
-                                {% elif p_mastery >= 0.6 %}mastery-good
-                                {% else %}mastery-learning{% endif %}">
-                            {{ "%.0f"|format(p_mastery * 100) }}%
-                        </span>
-                    </div>
-                    <div class="concept-details">
-                        <div class="progress concept-progress">
-                            <div class="progress-bar 
-                                    {% if p_mastery >= 0.8 %}bg-success
-                                    {% elif p_mastery >= 0.6 %}bg-warning
-                                    {% else %}bg-info{% endif %}"
-                                 data-width="{{ (p_mastery * 100)|round }}"
-                                 data-concept="{{ concept }}">
-                            </div>
-                        </div>
-                        {% if p_mastery >= 0.8 %}
-                        <small class="mastery-status">✅ Mastered!</small>
-                        {% elif p_mastery >= 0.6 %}
-                        <small class="mastery-status">📈 Almost there!</small>
-                        {% else %}
-                        <small class="mastery-status">💪 Keep practicing!</small>
-                        {% endif %}
-                    </div>
-                </div>
-                {% endfor %}
-                </div>
-
-                
-                {% else %}
-                <div class="no-progress-state">
-                    <div class="no-progress-icon">🌟</div>
-                    <h6>Ready to Start Learning?</h6>
-                    <p class="text-muted">Your progress will appear here as you practice!</p>
-                    <div class="encouragement-emoji">💪📚🎯</div>
-                </div>
-                {% endif %}
-            </div>
-        </div>
-        </div>
-    </div>
+    <aside class="skills" aria-label="Your skills">
+      <a class="skill" href="{{ url_for('main.practice') }}"{% if not concepts %} aria-current="page"{% endif %}><span>All skills</span><small>The tutor picks for you</small></a>
+      {% for c, p in mastery|order_mastery %}
+      <a class="skill" href="{{ url_for('main.practice', concepts=c) }}" data-concept="{{ c }}"{% if concepts == '/' + c %} aria-current="page"{% endif %}>
+        <span>{{ c|skill_name }}</span><span class="num"><span data-pct>{{ '%.0f'|format(p * 100) }}%</span></span>
+        <i class="level"><i class="fill" style="--p:{{ p }}"></i></i>
+      </a>
+      {% endfor %}
+      <p>{% if mastery_summary.ready_to_advance %}Every skill is past 80%. You’re ready to move on.{% else %}Get every bar past the 80% mark to move on.{% endif %} <span id="timer" hidden></span></p>
+    </aside>
+  </div>
 </div>
 {% endblock %}
-
-{% block scripts %}
-<script>
-    let startTime = new Date().getTime();
-    let hintsUsed = 0;
-    let sessionStartTime = new Date().getTime();
-    let studyTimeMinutes = 0;
-
-    // Answer mode toggle logic
-    function setAnswerMode(mode) {
-        const mcqBlock = document.getElementById('mcq-block');
-        const textBlock = document.getElementById('text-block');
-        const answerMode = document.getElementById('answer_mode');
-        const textInput = document.getElementById('answer-text');
-        const mcqInputs = document.querySelectorAll('.mcq-input');
-
-        if (!mcqBlock || !textBlock || !answerMode) return;
-
-        answerMode.value = mode;
-
-        if (mode === 'mcq') {
-            mcqBlock.style.display = '';
-            textBlock.style.display = 'none';
-            // Make MCQ required and text not required
-            mcqInputs.forEach((el, idx) => {
-                el.required = idx === 0; // group required by setting on first radio
-            });
-            if (textInput) textInput.required = false;
-            const mcqBtn = document.getElementById('mode-mcq-btn');
-            const textBtn = document.getElementById('mode-text-btn');
-            if (mcqBtn && textBtn) {
-                mcqBtn.classList.add('active');
-                textBtn.classList.remove('active');
-            }
-        } else {
-            mcqBlock.style.display = 'none';
-            textBlock.style.display = '';
-            // Remove required from MCQ radios and set on text input
-            mcqInputs.forEach((el) => { el.required = false; });
-            if (textInput) {
-                textInput.required = true;
-                textInput.focus();
-            }
-            const mcqBtn = document.getElementById('mode-mcq-btn');
-            const textBtn = document.getElementById('mode-text-btn');
-            if (mcqBtn && textBtn) {
-                mcqBtn.classList.remove('active');
-                textBtn.classList.add('active');
-            }
-        }
-    }
-
-    // Initialize progress circle animation
-    document.addEventListener('DOMContentLoaded', function() {
-        // Initialize default mode to MCQ on load
-        try { setAnswerMode('mcq'); } catch (e) { /* noop */ }
-
-        // Fill concept progress bars based on data-width set via Jinja
-        const progressBars = document.querySelectorAll('.concept-progress .progress-bar');
-        progressBars.forEach(bar => {
-            const pct = bar.getAttribute('data-width');
-            if (pct !== null && pct !== undefined) {
-                bar.style.width = pct + '%';
-            }
-        });
-
-        const progressCircle = document.querySelector('.progress-circle');
-        if (progressCircle) {
-            const percentage = progressCircle.getAttribute('data-percentage');
-            progressCircle.style.setProperty('--percentage', percentage);
-            
-            // Animate the circle
-            setTimeout(() => {
-                progressCircle.style.background = `conic-gradient(
-                    from 0deg,
-                    #667eea 0deg,
-                    #764ba2 ${percentage * 3.6}deg,
-                    #e9ecef ${percentage * 3.6}deg,
-                    #e9ecef 360deg
-                )`;
-            }, 500);
-        }
-        
-        // Add hover effects to concept progress items
-        const conceptItems = document.querySelectorAll('.concept-progress-item');
-        conceptItems.forEach(item => {
-            item.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateX(5px) scale(1.02)';
-            });
-            
-            item.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateX(0) scale(1)';
-            });
-        });
-    });
-
-    // Session timer and break reminder
-    function updateSessionTimer() {
-        const currentTime = new Date().getTime();
-        studyTimeMinutes = Math.floor((currentTime - sessionStartTime) / 60000);
-        
-        // Show break reminder every 20 minutes
-        if (studyTimeMinutes > 0 && studyTimeMinutes % 20 === 0) {
-            showBreakReminder();
-        }
-        
-        // Update timer display if element exists
-        const timerElement = document.getElementById('session-timer');
-        if (timerElement) {
-            timerElement.textContent = `${studyTimeMinutes}m`;
-        }
-    }
-
-    function showBreakReminder() {
-        if (!document.getElementById('break-reminder')) {
-            const reminder = document.createElement('div');
-            reminder.id = 'break-reminder';
-            reminder.className = 'alert alert-info alert-dismissible fade show position-fixed';
-            reminder.style.cssText = 'top: 20px; right: 20px; z-index: 1050; max-width: 300px;';
-            reminder.innerHTML = `
-                <strong>🧠 Smart Break Reminder</strong><br>
-                You've been studying for ${studyTimeMinutes} minutes. Consider taking a 5-minute break to maintain focus!
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            `;
-            document.body.appendChild(reminder);
-            
-            // Auto-dismiss after 10 seconds
-            setTimeout(() => {
-                if (reminder.parentNode) {
-                    reminder.remove();
-                }
-            }, 10000);
-        }
-    }
-
-    // Update timer every minute
-    setInterval(updateSessionTimer, 60000);
-
-    function getHint() {
-        const itemId = document.querySelector('input[name="item_id"]').value;
-
-        fetch('{{ url_for("main.get_hint") }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: new URLSearchParams({
-                'item_id': itemId,
-                'hints_used': hintsUsed
-            })
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.hint) {
-                    document.getElementById('hint-text').textContent = data.hint;
-                    document.getElementById('hint-area').style.display = 'block';
-                    hintsUsed++;
-                    document.getElementById('hints_used').value = hintsUsed;
-
-                    // Update button text
-                    const hintBtn = document.getElementById('hint-btn');
-                    if (hintsUsed === 1) {
-                        hintBtn.textContent = 'Get Another Hint';
-                    } else if (hintsUsed >= 2) {
-                        hintBtn.textContent = 'Show Solution';
-                    }
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Error getting hint. Please try again.');
-            });
-    }
-
-    // Update time when form is submitted
-    document.getElementById('answer-form').addEventListener('submit', function () {
-        const elapsed = (new Date().getTime() - startTime) / 1000;
-        document.getElementById('time_sec').value = elapsed;
-    });
-</script>
-{% endblock %}
+{% block scripts %}{% if item %}<script type="module" src="{{ url_for('static', filename='js/practice.js') }}"></script>{% endif %}{% endblock %}

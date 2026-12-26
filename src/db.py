@@ -5,6 +5,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, scoped_session
 from .models import Base, Student, Item, Mastery, Attempt
 from .csv_loader import load_items_from_csv
+from werkzeug.security import check_password_hash, generate_password_hash
+import hmac
 import os
 
 engine = None
@@ -39,11 +41,39 @@ def init_db(app):
                 load_items_from_csv(csv_path, session)
                 session.commit()
                 print(f"Loaded seed data from {csv_path}")
-        if session.query(Student).count() == 0:
-            create_admin("admin", "admin123", "John", "Doe")
-            session.commit()
+        _ensure_admin(session, app.config.get('ADMIN_USERNAME'), app.config.get('ADMIN_PASSWORD'))
     finally:
         session.close()
+
+def _ensure_admin(session, username, password):
+    """Make the admin account match ADMIN_USERNAME and ADMIN_PASSWORD.
+
+    Creates the account if it is missing and updates its password if the
+    variable changed. With the variables unset, existing accounts are untouched.
+    """
+    # The login forms strip both fields, so strip here too
+    username = (username or '').strip()
+    password = (password or '').strip()
+    if not username or not password:
+        if username or password:
+            print("Set both ADMIN_USERNAME and ADMIN_PASSWORD; ignoring the one that is set")
+        if session.query(Student).filter_by(is_admin=True).count() == 0:
+            print("No admin account yet. Set ADMIN_USERNAME and ADMIN_PASSWORD to create one.")
+        return
+
+    student = session.query(Student).filter_by(username=username).first()
+    if student is None:
+        create_admin(username, password, "Admin", "User")
+    elif not student.is_admin:
+        # Anyone can sign up with any name, so never promote an existing account
+        print("ADMIN_USERNAME belongs to a student account. Choose another name.")
+    elif not _is_hashed(student.password) or not check_password_hash(student.password, password):
+        student.password = generate_password_hash(password)
+        session.commit()
+
+def _is_hashed(stored):
+    """Tell a werkzeug hash from a plain-text password saved by older versions"""
+    return stored.startswith(('scrypt:', 'pbkdf2:')) and stored.count('$') == 2
 
 def get_db_session():
     """Get database session"""
@@ -103,9 +133,17 @@ def attempt_login(username, password):
     try:
         student = session.query(Student).filter_by(username=username).first()
 
-        if student and student.password == password:
-            return True 
-        return False  
+        if not student:
+            return False
+        if _is_hashed(student.password):
+            return check_password_hash(student.password, password)
+
+        # Row from before passwords were hashed: check it, then upgrade it
+        if not hmac.compare_digest(student.password.encode(), password.encode()):
+            return False
+        student.password = generate_password_hash(password)
+        session.commit()
+        return True
     finally:
         session.close()
 
@@ -122,7 +160,7 @@ def create_student(username, password, firstname, lastname):
     """Creates a new student in database based on signup sheet."""
     session = get_db_session()
     # Create new student
-    student = Student(username=username, password=password, firstname=firstname, lastname=lastname)
+    student = Student(username=username, password=generate_password_hash(password), firstname=firstname, lastname=lastname)
     session.add(student)
     session.commit()
             
@@ -142,7 +180,7 @@ def create_admin(username, password, firstname, lastname):
     """Creates a new admin in database."""
     session = get_db_session()
     # Create new student
-    student = Student(username=username, password=password, firstname=firstname, lastname=lastname, is_admin=True)
+    student = Student(username=username, password=generate_password_hash(password), firstname=firstname, lastname=lastname, is_admin=True)
     session.add(student)
     session.commit()
             
@@ -168,6 +206,15 @@ def is_admin(username):
             return False
         else:
             return True
+    finally:
+        session.close()
+
+def get_admin_flag(student_id):
+    """True or False for an account's admin flag, None if there is no such account."""
+    session = get_db_session()
+    try:
+        student = session.query(Student).filter_by(id=student_id).first()
+        return None if student is None else bool(student.is_admin)
     finally:
         session.close()
 

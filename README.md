@@ -7,8 +7,8 @@ An Intelligent Tutoring System for early algebra that adapts to student learning
 - **Adaptive Problem Selection**: Uses Bayesian Knowledge Tracing (BKT) to model student knowledge and select optimal next problems
 - **Tiered Hints**: Provides progressive hints with optional LLM enhancement (LLM is NOT integrated)
 - **Progress Tracking**: Persistent student progress with concept-level mastery visualization
-- **Simple Authentication**: Username-only login system (password and sign up page to be implemented!)
-- **Admin Interface**: CSV upload for problem management
+- **Accounts**: Sign up and log in with a username and password. Passwords are stored as salted hashes
+- **Admin Interface**: CSV upload, problem editing and a student list, open to admin accounts only
 
 ## Quick Start
 
@@ -23,11 +23,13 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r dependecies.txt
 ```
 
-2. **Configure environment (optional):**
+2. **Set the admin account:** create a file named `.env` in the project root (git ignores it):
 ```
-cp .env.example .env
-# Edit .env to add LLM API keys if confirmed later by the team
+ADMIN_USERNAME=choose-a-name
+ADMIN_PASSWORD=choose-a-strong-password
+SECRET_KEY=a-long-random-string
 ```
+See [Environment variables](#environment-variables) for what each one does.
 
 3. **Run the application:**
 ```
@@ -39,9 +41,27 @@ Navigate to [http://localhost:8080](http://localhost:8080) -- Or navigate to `ap
 
 ### Demo Script (3 Steps)
 
-1. **Login:** Enter any username (e.g., "student1") to create a new account
+1. **Sign up:** Create an account, then log in with it
 2. **Practice:** Solve problems - the system adapts based on your performance
 3. **Dashboard:** View your progress and mastery levels for different concepts
+
+## Environment Variables
+
+Set these in `.env` or in the shell. The app reads them when it starts.
+
+| Variable | Purpose |
+| --- | --- |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | The admin account. Set both. There is no default admin |
+| `SECRET_KEY` | Signs login sessions. If unset, the app makes a random key each time it starts, so everyone is logged out on restart. Set it when deploying, and always when running more than one worker process. Generate one with `python -c "import secrets; print(secrets.token_hex(32))"` |
+| `DATABASE_URL` | SQLAlchemy URL. Defaults to `sqlite:///src.db` |
+
+How the admin account works:
+
+- On start, the app creates the account if it does not exist. If it does, its password is set to `ADMIN_PASSWORD`, so change the variable and restart to change the password.
+- If the username already belongs to a student, the app leaves that account alone and prints a message. Choose another name.
+- Admins log in at `/adminlogin`. Signed-out visitors to an `/admin` page are sent there, and students get a 403.
+
+**Upgrading an older database:** earlier versions created an admin named `admin` with a password that is in this repository's history. That account still works until you replace its password: start the app once with `ADMIN_USERNAME=admin` and a new `ADMIN_PASSWORD`. Passwords saved as plain text are hashed the next time each user logs in.
 
 ## System Overview
 
@@ -112,7 +132,7 @@ LLM_PROVIDER=openai
 project-setup-group9/             # Intelligent Tutoring System - AlgebrAI --> project's root directory
 ├── app.py                        # Flask application entry point & server startup
 ├── requirements.txt              # Python dependencies (Flask, SQLAlchemy, python-dotenv, etc.)
-├── .env.example                  # Environment variables template
+├── .env                          # Your environment variables (you create this; not in git)
 ├── .gitignore                    # Git ignore rules (includes .env, __pycache__, etc.)
 ├── README.md                     # Project documentation & setup instructions
 │
@@ -129,13 +149,28 @@ project-setup-group9/             # Intelligent Tutoring System - AlgebrAI --> p
 │   ├── routes.py                 # Flask routes & API endpoints
 │   ├── services.py               # Hint generation & LLM services
 │   ├── csv_loader.py             # CSV data loading utilities
+│   ├── content.py                # Lesson outlines and reference notes for the five skills
 │   └── templates/                # Jinja2 HTML templates
-│       ├── base.html             # Base template with navigation & common layout
-│       ├── login.html            # User authentication form
-│       ├── practice.html         # Main practice interface with AJAX hints & timer
-│       ├── dashboard.html        # Student progress dashboard & mastery visualization
-│       └── admin.html            # Admin interface for system management
-├── static/                       # CSS and static assets
+│       ├── base.html             # Shared layout and navigation
+│       ├── _ui.html              # Macros: score bars, worked examples, admin tabs
+│       ├── selection.html        # Landing page
+│       ├── practice.html         # Practice, answered in place
+│       ├── tutorials.html        # Lesson index
+│       ├── lesson.html           # One template for all five lessons
+│       ├── concepts.html         # Reference
+│       ├── progress.html         # Progress (/analytics and /dashboard)
+│       └── admin*.html, login.html, signup.html
+├── static/
+│   ├── styles.css                # Design system: yellow is ones, red is tens, blue is x
+│   ├── logo/                     # Logo and icons
+│   ├── vendor/                   # three.js, bundled for the 3D scale (MIT)
+│   └── js/                       # ES modules, no build step
+│       ├── scale.js              # The 3D balance scale
+│       ├── kit.js                # Blocks, number line, arrays, column work, quizzes
+│       ├── activities.js         # Activities used only in lessons
+│       ├── picture.js            # Block drawings on the practice page
+│       └── home, practice, lesson, concepts, progress, app
+├── docs/logo/                    # Full logo set and usage guide
 ├── src.db/                       # SQLite database file (created at runtime)
 └── tests/                        # Unit tests
 
@@ -145,13 +180,14 @@ project-setup-group9/             # Intelligent Tutoring System - AlgebrAI --> p
 
 - `GET /` - Home page (redirects to practice or login)
 - `GET/POST /login` - User authentication
+- `GET/POST /adminlogin` - Admin authentication
 - `GET /logout` - User logout
 - `GET /practice` - Main practice interface
 - `POST /submit` - Submit problem answers
 - `POST /hint` - Request hints
 - `GET /dashboard` - Progress dashboard
-- `GET /admin` - Admin interface
-- `POST /admin/upload` - Upload CSV problems
+- `GET /admin` - Admin interface (admin only, like every `/admin/...` route)
+- `POST /admin/upload` - Upload CSV problems (admin only)
 
 ## Testing
 
@@ -165,6 +201,10 @@ Tests cover:
 - **BKT Algorithm**: Probability bounds, monotonicity, learning effects
 - **Policy Logic**: Prerequisite checking, need scoring, item selection
 - **Routes**: Authentication, submission flow, database updates
+- **Access control**: Admin-only routes, password hashing, login redirects
+- **Answer choices**: Four different options for every problem, always including the right one
+
+Each test runs on its own temporary database, so your data is never touched.
 
 ## Database Schema
 

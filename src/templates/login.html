@@ -1,41 +1,15 @@
 {% extends "base.html" %}
-
+{% set ground = 'pink' %}
+{% block title %}Log in to AlgebrAI{% endblock %}
+{% block body_class %}quiet{% endblock %}
+{% block guest_links %}{% endblock %}
 {% block content %}
-{# Removed top-right back button; users now land on selection first #}
-
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card">
-            <div class="card-header d-flex align-items-center justify-content-between">
-                <h3 class="text-center flex-grow-1 mb-0">Welcome to AlgebrAI...</h3>
-                <a href="{{ url_for('main.selection') }}" class="btn btn-back">← Back</a>
-            </div>
-            <div class="card-body">
-                <p class="text-center text-muted">Login to start learning</p>
-
-                <form method="POST">
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username</label>
-                        <input type="text" class="form-control" id="username" name="username"
-                            placeholder="Enter your username" required autofocus>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password"
-                            placeholder="Enter your password" required>
-                    </div>
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary">Start Learning</button>
-                    </div>
-                </form>
-                
-                <!-- I changed the text-muted class to text-primary to match the colour of the sign-up link as well as to make the signup component a little smaller and adjusted positions to follow common convention -->
-                <p class="text-center text-muted mb-2 mt-3">Don't have an account?</p>
-                <div class="text-center">
-                    <a href="{{ url_for('main.signup') }}" class="btn btn-outline-primary btn-sm">Sign up</a>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="wrap gate">
+  <div class="card">
+    <h1>Welcome to AlgebrAI</h1>
+    <form method="POST" class="form">{{ ui.login_fields('Log in') }}</form>
+    <a class="btn alt" href="{{ url_for('main.signup') }}">Create an account</a>
+  </div>
+  <div data-scale></div>
 </div>
 {% endblock %}

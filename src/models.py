@@ -13,7 +13,7 @@ class Student(Base):
     
     id = Column(Integer, primary_key=True)
     username = Column(String(50), unique=True, nullable=False)
-    password = Column(String(50), unique=False, nullable=False)
+    password = Column(String(255), unique=False, nullable=False)  # werkzeug hash
     firstname = Column(String(50), unique=False, nullable=False)
     lastname = Column(String(50), unique=False, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)

@@ -1,71 +1,28 @@
 {% extends "base.html" %}
-
+{% block title %}Admin | AlgebrAI{% endblock %}
 {% block content %}
-<h2 class="text-white">Admin Panel</h2>
-
-<div class="admin-nav-tabs mb-4">
-    <a class="nav-link{% if request.endpoint == 'main.admin_problems' %} active{% endif %}" href="{{ url_for('main.admin_problems') }}">
-        <i class="fas fa-tasks"></i> Manage Problems
-    </a>
-    <a class="nav-link{% if request.endpoint == 'main.admin_students' %} active{% endif %}" href="{{ url_for('main.admin_students') }}">
-        <i class="fas fa-users"></i> Manage Students
-    </a>
-    <a class="nav-link" href="{{ url_for('main.admin_add_problem') }}">
-        <i class="fas fa-plus-circle"></i> Add Problem
-    </a>
-</div>
-
-<div class="row">
-    <div class="col-lg-6">
-        <div class="card">
-            <div class="card-header">
-                <h5>Upload Items CSV</h5>
-            </div>
-            <div class="card-body">
-                <p class="text-muted">Upload a CSV file with practice problems.</p>
-
-                <form method="POST" action="{{ url_for('main.admin_upload') }}" enctype="multipart/form-data">
-                    <div class="mb-3">
-                        <label for="file" class="form-label">CSV File</label>
-                        <input type="file" class="form-control" id="file" name="file" accept=".csv" required>
-                        <div class="form-text">
-                            File must be in CSV format with required headers.
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">Upload Items</button>
-                </form>
-            </div>
-        </div>
+<div class="wrap page">
+  <h1>Admin Panel</h1>
+  {{ ui.admin_tabs('upload') }}
+  <div class="split">
+    <div class="card stack">
+      <h2>Upload problems</h2>
+      <p>Add problems in bulk from a CSV file.</p>
+      <form method="POST" action="{{ url_for('main.admin_upload') }}" enctype="multipart/form-data" class="form wide">
+        <label class="drop"><input type="file" id="file" name="file" accept=".csv" required><b>Drop a CSV file here</b><span>or click to choose one</span></label>
+        <button class="btn" type="submit" style="justify-self:start">Upload problems</button>
+      </form>
     </div>
-
-    <div class="col-lg-6">
-        <div class="card">
-            <div class="card-header">
-                <h5>CSV Format Requirements</h5>
-            </div>
-            <div class="card-body">
-                <p><strong>Required headers (exact):</strong></p>
-                <code>id,prompt,answer,concepts,prereqs,difficulty,hint1,hint2,solution</code>
-
-                <p class="mt-3"><strong>Field descriptions:</strong></p>
-                <ul class="small">
-                    <li><strong>id:</strong> Unique integer identifier</li>
-                    <li><strong>prompt:</strong> Problem statement</li>
-                    <li><strong>answer:</strong> Correct answer</li>
-                    <li><strong>concepts:</strong> Comma-separated concept tags</li>
-                    <li><strong>prereqs:</strong> Comma-separated prerequisite concepts</li>
-                    <li><strong>difficulty:</strong> Number between 0 and 1</li>
-                    <li><strong>hint1:</strong> First hint text</li>
-                    <li><strong>hint2:</strong> Second hint text</li>
-                    <li><strong>solution:</strong> Complete solution explanation</li>
-                </ul>
-
-                <p class="mt-3"><strong>Your existing data:</strong></p>
-                <p class="small text-muted">The system will automatically load from <code>data/items.csv</code> on
-                    startup.</p>
-            </div>
-        </div>
+    <div class="card stack">
+      <h2>What the file needs</h2>
+      <p>The first line has to be exactly this:</p>
+      <pre class="wide" tabindex="0">id,prompt,answer,concepts,prereqs,difficulty,hint1,hint2,solution</pre>
+      <div class="scroll wide"><table class="table"><tbody>
+        {% for k, v in [('id', 'A whole number no other problem uses'), ('prompt', 'The problem as students will read it'), ('answer', 'The correct answer'), ('concepts', 'Skill tags, separated by commas'), ('prereqs', 'Skills to learn first, separated by commas'), ('difficulty', 'From 0 (easiest) to 1 (hardest)'), ('hint1, hint2', 'Shown one at a time'), ('solution', 'The worked answer, shown last')] %}
+        <tr><td><b>{{ k }}</b></td><td>{{ v }}</td></tr>{% endfor %}
+      </tbody></table></div>
+      <p class="soft">An empty database fills itself from data/items.csv when the app starts.</p>
     </div>
+  </div>
 </div>
 {% endblock %}

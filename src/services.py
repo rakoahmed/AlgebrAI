@@ -39,9 +39,15 @@ def generate_multiple_choice_options(item, num_options: int = 4) -> List[str]:
         base = correct_num
         # Create distinct numeric distractors near the correct value
         candidates = set()
-        deltas = [1, -1, 2, -2, 0.5, -0.5]
+        # Whole answers get whole distractors (off by a little, or by a lost ten).
+        # A stray 82.5 next to 64 + 18 would rule itself out.
+        whole = base == round(base)
+        deltas = [1, -1, 2, -2, 10, -10] if whole else [1, -1, 2, -2, 0.5, -0.5]
+        # Below zero is only a believable miss when solving for x
+        floor = 0 if base >= 0 and 'x' not in (item.prompt or '') else float('-inf')
         for d in deltas:
-            candidates.add(_format_number(base + d))
+            if base + d >= floor:
+                candidates.add(_format_number(base + d))
 
         # Ensure we have enough distractors
         while len(candidates) < max(3, num_options - 1):
@@ -49,6 +55,7 @@ def generate_multiple_choice_options(item, num_options: int = 4) -> List[str]:
             candidates.add(_format_number(base + jitter))
 
         distractors = [c for c in candidates if c != _format_number(base)]
+        random.shuffle(distractors)
         distractors = distractors[: max(3, num_options - 1)]
         options = [_format_number(base)] + distractors
     else:
@@ -89,10 +96,10 @@ def generate_multiple_choice_options(item, num_options: int = 4) -> List[str]:
                 if len(options) >= num_options:
                     break
 
-    # Shuffle options so correct isn't always first
+    # Trim before shuffling, so the correct answer (first) is never dropped
+    options = options[:num_options]
     random.shuffle(options)
-    # Limit to requested number
-    return options[:num_options]
+    return options
 
 def get_hint_for_item(item, hints_used: int) -> str:
     """

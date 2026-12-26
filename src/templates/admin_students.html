@@ -1,79 +1,23 @@
 {% extends "base.html" %}
-
+{% block title %}Students | AlgebrAI admin{% endblock %}
 {% block content %}
-<h2 class="text-white mb-4">Student Management</h2>
-
-<div class="mb-3">
-    <a href="{{ url_for('main.admin') }}" class="btn btn-secondary">
-        <i class="fas fa-arrow-left"></i> Back to Admin Panel
-    </a>
-</div>
-
-<div class="card">
-    <div class="card-header">
-        <h5><i class="fas fa-users"></i> Registered Students ({{ students_data|length }})</h5>
-    </div>
-    <div class="card-body">
-        {% if students_data %}
-        <div class="table-responsive">
-            <table class="table table-hover">
-                <thead class="table-light">
-                    <tr>
-                        <th>ID</th>
-                        <th>Username</th>
-                        <th>Joined</th>
-                        <th>Total Attempts</th>
-                        <th>Concepts Mastered</th>
-                        <th>Overall Progress</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for data in students_data %}
-                    <tr>
-                        <td><strong>{{ data.student.id }}</strong></td>
-                        <td><strong>{{ data.student.username }}</strong></td>
-                        <td>{{ data.student.created_at.strftime('%Y-%m-%d') }}</td>
-                        <td class="text-center">
-                            <span class="badge bg-info text-dark">{{ data.attempt_count }}</span>
-                        </td>
-                        <td>
-                            <strong>{{ data.mastery_summary.concepts_mastered }}</strong> / {{ data.mastery_summary.total_concepts }}
-                        </td>
-                        <td>
-                            <div class="progress" style="height: 20px;">
-                                <div class="progress-bar 
-                                    {% if data.mastery_summary.avg_mastery >= 0.8 %}bg-success
-                                    {% elif data.mastery_summary.avg_mastery >= 0.6 %}bg-warning
-                                    {% else %}bg-danger{% endif %}"
-                                    role="progressbar" 
-                                    style="width: {{ data.mastery_summary.avg_mastery * 100 }}%"
-                                    aria-valuenow="{{ data.mastery_summary.avg_mastery * 100 }}" 
-                                    aria-valuemin="0" 
-                                    aria-valuemax="100">
-                                    <strong>{{ "%.0f"|format(data.mastery_summary.avg_mastery * 100) }}%</strong>
-                                </div>
-                            </div>
-                        </td>
-                        <td>
-                            {% if data.mastery_summary.ready_to_advance %}
-                            <span class="badge bg-success">✓ Ready to Advance</span>
-                            {% elif data.attempt_count == 0 %}
-                            <span class="badge bg-secondary">⊘ No Activity</span>
-                            {% else %}
-                            <span class="badge bg-primary">📚 Learning</span>
-                            {% endif %}
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        {% else %}
-        <div class="alert alert-info">
-            <i class="fas fa-info-circle"></i> No students registered yet. Students will appear here after they log in.
-        </div>
-        {% endif %}
-    </div>
+<div class="wrap page">
+  <h1>Students</h1>
+  {{ ui.admin_tabs('students') }}
+  {% if students_data %}
+  <div class="scroll"><table class="table">
+    <thead><tr><th>Username</th><th>Joined</th><th class="r">Answers</th><th class="r">Skills at 80%</th><th>Average mastery</th><th>Status</th></tr></thead>
+    <tbody>{% for d in students_data %}{% set m = d.mastery_summary %}
+      <tr>
+        <td><b>{{ d.student.username }}</b>{% if d.student.is_admin %} <span class="soft">(admin)</span>{% endif %}</td>
+        <td class="num">{{ d.student.created_at.strftime('%Y-%m-%d') }}</td>
+        <td class="r num">{{ d.attempt_count }}</td>
+        <td class="r num">{{ m.mastered }} of {{ m.total_concepts }}</td>
+        <td><div class="row" style="flex-wrap:nowrap">{{ ui.meter(m.avg_mastery) }}<span class="num">{{ '%.0f'|format(m.avg_mastery * 100) }}%</span></div></td>
+        <td>{{ 'Ready to move on' if m.ready_to_advance else ('Not started' if d.attempt_count == 0 else 'Practicing') }}</td>
+      </tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p>No students yet. They will show up here once they sign up.</p>{% endif %}
 </div>
 {% endblock %}

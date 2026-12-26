@@ -14,79 +14,65 @@ class SmartFeedbackGenerator:
     def __init__(self):
         self.success_messages = {
             'streak': [
-                "🔥 You're on fire! {streak} correct in a row!",
-                "⚡ Amazing streak! Keep the momentum going!",
-                "🌟 Fantastic! You're really mastering this concept!",
-                "🚀 Incredible! Your understanding is really taking off!"
+                "That's {streak} in a row.",
+                "{streak} right, one after another. Keep going.",
+                "{streak} straight. This is sinking in."
             ],
             'improvement': [
-                "📈 Great progress! You're getting stronger at this!",
-                "💪 Nice improvement! Your hard work is paying off!",
-                "🎯 You're getting more accurate! Keep it up!",
-                "✨ Excellent growth! You're becoming a math wizard!"
+                "You're getting more of these right than you were.",
+                "Your last few are better than the ones before.",
+                "The practice is paying off."
             ],
             'mastery': [
-                "🏆 Outstanding! You've mastered this concept!",
-                "👑 Brilliant! You're ready for the next challenge!",
-                "🎉 Congratulations! You've conquered this topic!",
-                "⭐ Perfect! You've achieved mastery level!"
+                "You know this well.",
+                "You're well past the goal here.",
+                "Solid. Time for something harder."
             ],
             'first_try': [
-                "🎯 Bullseye! Perfect on the first try!",
-                "⚡ Lightning fast and correct! Impressive!",
-                "🌟 Nailed it! Your understanding is solid!",
-                "🔥 First attempt success! You're really getting this!"
+                "Quick, and no hints.",
+                "Straight to it, no help needed.",
+                "Fast and correct."
             ],
             'standard': [
-                "✅ Correct! Well done!",
-                "👍 Great job! Keep going!",
-                "🎉 Nice work! You got it!",
-                "💯 Excellent! Moving forward!"
+                "Well worked out.",
+                "That's the one.",
+                "On to the next one."
             ]
         }
-        
+
         self.encouragement_messages = {
             'hint_used': [
-                "💡 Smart move using the hint! Learning is about getting help when needed.",
-                "🤝 Good strategy! Hints are there to guide your learning.",
-                "🧠 Wise choice! Using hints shows you're thinking strategically.",
-                "📚 Perfect! Hints help build understanding step by step."
+                "Using a hint was a good call.",
+                "Hints are part of learning this.",
+                "Good thinking to ask for a hint."
             ],
             'multiple_attempts': [
-                "🎯 Persistence pays off! You didn't give up and that's what matters!",
-                "💪 Great determination! Every attempt teaches you something new.",
-                "🌱 Learning takes practice! You're building stronger understanding.",
-                "🔄 Excellent perseverance! This is how real learning happens!"
+                "You stuck with it.",
+                "Each try tells you something.",
+                "Slow going is still going."
             ],
             'difficulty_jump': [
-                "🚀 Ready for a challenge? This next problem will stretch your skills!",
-                "⬆️ Level up! You've earned a more challenging problem.",
-                "🎢 Time to climb higher! Your mastery has unlocked harder problems.",
-                "🏔️ Adventure time! Let's tackle something more advanced!"
+                "The next one is a bit harder.",
+                "You've earned a tougher problem.",
+                "Time to step up."
             ],
             'concept_switch': [
-                "🔄 New concept ahead! Let's explore a different area of math.",
-                "🌈 Variety time! Switching to a new mathematical concept.",
-                "🎭 Plot twist! Time to practice a different skill.",
-                "🗺️ New territory! Let's venture into a fresh concept."
+                "Next up, a different skill.",
+                "Switching skills now.",
+                "Something different next."
             ],
             'incorrect_answer': [
-                "🤔 Not quite there yet, but you get there!",
-                "💭 Close! Every attempt helps you understand better.",
-                "🎯 Good effort! Learning happens through practice.",
-                "🌟 Keep going! You're building your math skills with each try.",
-                "💪 Nice try! Each mistake is a step toward mastery.",
-                "🧠 Great attempt! Your brain is working hard to learn this.",
-                "🔍 Almost there! Take another look and try again.",
-                "⭐ Good thinking! Let's work through this together."
+                "Not this time.",
+                "Not quite.",
+                "That one got away."
             ]
         }
-        
+
         self.milestone_messages = {
-            'first_correct': "🎊 First success! You're off to a great start!",
-            'concept_mastery': "🏅 Concept mastered! You've achieved {mastery:.0%} proficiency in {concept}!",
-            'overall_progress': "📊 Amazing progress! You've mastered {mastered} out of {total} concepts!",
-            'ready_advance': "🎓 Outstanding! You're ready to advance to the next level!"
+            'first_correct': "Your first right answer.",
+            'concept_mastery': "You just passed 80% in {concept}. You're at {mastery:.0%}.",
+            'overall_progress': "You've passed 80% in {mastered} of {total} skills.",
+            'ready_advance': "Every skill is past 80%. You're ready to move on."
         }
 
     def get_success_feedback(self, student_id: int, item_id: int, hints_used: int, 
@@ -129,13 +115,13 @@ class SmartFeedbackGenerator:
         if context in self.encouragement_messages:
             message = random.choice(self.encouragement_messages[context])
             return message.format(**kwargs)
-        return "Keep going! You're doing great!"
+        return "Keep going."
 
     def get_milestone_feedback(self, milestone_type: str, **kwargs) -> str:
         """Get celebration feedback for milestones."""
         if milestone_type in self.milestone_messages:
             return self.milestone_messages[milestone_type].format(**kwargs)
-        return "🎉 Milestone achieved! Keep up the excellent work!"
+        return "You reached a milestone."
 
     def get_incorrect_answer_feedback(self, correct_answer: str) -> str:
         """Get encouraging feedback for incorrect answers with the correct answer."""
